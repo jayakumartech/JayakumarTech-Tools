@@ -1,0 +1,55 @@
+name: JK PDF Studio checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/jk-pdf-studio/**"
+      - ".github/workflows/pdf-studio-check.yml"
+  pull_request:
+    paths:
+      - "tools/jk-pdf-studio/**"
+      - ".github/workflows/pdf-studio-check.yml"
+
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check tools/jk-pdf-studio/js/app.js
+          node --check tools/jk-pdf-studio/js/pdf-viewer.js
+      - name: Validate viewer integration
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          html = Path("tools/jk-pdf-studio/index.html").read_text(encoding="utf-8")
+          required = [
+              'id="files"',
+              'id="pdf-preview"',
+              'pdf.min.js',
+              'js/app.js',
+              'js/pdf-viewer.js',
+          ]
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit("Missing PDF viewer integration: " + ", ".join(missing))
+
+          if html.index("pdf.min.js") > html.index("js/pdf-viewer.js"):
+              raise SystemExit("PDF.js must load before the viewer script")
+
+          class MarkupCheck(HTMLParser):
+              def error(self, message):
+                  raise SystemExit(message)
+
+          MarkupCheck().feed(html)
+          print("PDF Studio viewer integration checks passed.")
+          PY
