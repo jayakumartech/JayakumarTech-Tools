@@ -7,12 +7,20 @@ on:
       - "index.html"
       - "css/style.css"
       - "js/app.js"
+      - "js/view-toggle.js"
+      - "shared/tool-shell.js"
+      - "shared/tool-shell.css"
+      - "tools/**/index.html"
       - ".github/workflows/dashboard-check.yml"
   pull_request:
     paths:
       - "index.html"
       - "css/style.css"
       - "js/app.js"
+      - "js/view-toggle.js"
+      - "shared/tool-shell.js"
+      - "shared/tool-shell.css"
+      - "tools/**/index.html"
       - ".github/workflows/dashboard-check.yml"
 
 jobs:
@@ -25,9 +33,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Check dashboard JavaScript syntax
-        run: node --check js/app.js
-      - name: Validate dashboard structure and responsive design
+      - name: Check dashboard and shared UI JavaScript syntax
+        run: |
+          node --check js/app.js
+          node --check js/view-toggle.js
+          node --check shared/tool-shell.js
+      - name: Validate dashboard, tool shell and responsive design
         run: |
           python - <<'PY'
           from html.parser import HTMLParser
@@ -37,13 +48,14 @@ jobs:
           html = Path("index.html").read_text(encoding="utf-8")
           css = Path("css/style.css").read_text(encoding="utf-8")
           js = Path("js/app.js").read_text(encoding="utf-8")
+          view_js = Path("js/view-toggle.js").read_text(encoding="utf-8")
+          shell_js = Path("shared/tool-shell.js").read_text(encoding="utf-8")
 
           class MarkupCheck(HTMLParser):
               def error(self, message):
                   raise SystemExit(message)
 
           MarkupCheck().feed(html)
-
           required_ids = [
               'id="grid"', 'id="last-used"', 'id="favorites-grid"',
               'id="theme"', 'id="lang"', 'id="search"', 'id="filters"'
@@ -52,20 +64,34 @@ jobs:
           if missing:
               raise SystemExit("Missing dashboard elements: " + ", ".join(missing))
 
+          if 'js/view-toggle.js' not in html or 'data-view-choice' not in view_js:
+              raise SystemExit("Dashboard grid/list view controls are missing.")
           if len(re.findall(r"path:'[^']+'", js)) != 20:
               raise SystemExit("Expected exactly 20 registered tool paths.")
 
           for marker in [
               ':root[data-theme=light]', ':root[data-theme=grey]',
               '@media(max-width:700px)', '@media(max-width:390px)',
-              '@media(min-width:1500px)', '@media(min-width:1900px)'
+              '@media(min-width:1500px)', '@media(min-width:1900px)',
+              'Dashboard grid/list preference'
           ]:
               if marker not in css:
                   raise SystemExit("Missing responsive/theme rule: " + marker)
 
+          tool_pages = sorted(Path("tools").glob("*/index.html"))
+          if len(tool_pages) != 20:
+              raise SystemExit(f"Expected 20 tool pages, found {len(tool_pages)}.")
+          for page in tool_pages:
+              content = page.read_text(encoding="utf-8")
+              if '../../shared/tool-shell.css' not in content or '../../shared/tool-shell.js' not in content:
+                  raise SystemExit(f"Shared header integration missing: {page}")
+              MarkupCheck().feed(content)
+
+          if 'jt-global-header' not in shell_js or 'prefetch' not in shell_js:
+              raise SystemExit("Shared navigation shell or prefetch support is missing.")
           for key in ['jk-tools-last-used', 'jk-tools-favorites']:
               if key not in js:
                   raise SystemExit("Missing local preference storage: " + key)
 
-          print("JK Tools dashboard structure and responsive checks passed.")
+          print("Dashboard, 20 shared tool headers, grid/list controls and responsive checks passed.")
           PY

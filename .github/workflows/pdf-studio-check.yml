@@ -25,6 +25,7 @@ jobs:
         run: |
           node --check tools/jk-pdf-studio/js/app.js
           node --check tools/jk-pdf-studio/js/pdf-viewer.js
+          node --check shared/tool-shell.js
       - name: Validate viewer integration
         run: |
           python - <<'PY'
@@ -42,6 +43,9 @@ jobs:
           missing = [item for item in required if item not in html]
           if missing:
               raise SystemExit("Missing PDF viewer integration: " + ", ".join(missing))
+
+          if 'pdf-category-nav' not in Path("tools/jk-pdf-studio/js/app.js").read_text(encoding="utf-8"):
+              raise SystemExit("PDF categories are missing")
 
           if html.index("pdf.min.js") > html.index("js/pdf-viewer.js"):
               raise SystemExit("PDF.js must load before the viewer script")
