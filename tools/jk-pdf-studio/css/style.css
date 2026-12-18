@@ -5,3 +5,10 @@
 body.light .pdf-preview{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(233,238,249,.7));border-color:#d7deeb;box-shadow:inset 0 1px 0 #fff,0 12px 30px #25345412}
 body.light .page-thumb{background:#f4f6fb;border-color:#d7deeb;color:#172033}body.light .viewer-stage{background:#e7ebf3}body.light .viewer-controls span{color:#33415a}
 @media(max-width:560px){.pdf-preview{padding:10px;margin-left:-4px;margin-right:-4px}.viewer-layout{grid-template-columns:66px minmax(0,1fr);gap:8px}.viewer-thumbs{max-height:440px}.viewer-stage{min-height:190px;padding:7px}.viewer-head{align-items:flex-start}.viewer-head small{max-width:180px}.viewer-controls{gap:4px}.viewer-controls button{min-width:32px;padding:6px 8px}}
+
+/* Compact PDF category navigation */
+.pdf-category-nav{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin;overscroll-behavior-inline:contain}
+.pdf-category-nav button{flex:0 0 auto;padding:8px 13px;border:1px solid rgba(151,169,205,.2);border-radius:999px;background:rgba(255,255,255,.035);color:inherit;font:600 12px system-ui;cursor:pointer}
+.pdf-category-nav button.active{border-color:transparent;background:linear-gradient(110deg,#9287ff,#42d6d0);color:#09101d}
+.pdf-category-nav button:focus-visible{outline:2px solid #42d6d0;outline-offset:3px}
+@media(max-width:560px){.pdf-category-nav{margin-inline:-2px;padding-bottom:10px}.pdf-category-nav button{padding:8px 11px;font-size:11px}}

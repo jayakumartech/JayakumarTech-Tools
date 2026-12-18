@@ -9,3 +9,19 @@
 @media(max-width:390px){.shell,.topbar{width:calc(100% - 24px)}.hero h1{font-size:48px}.hero-meta{gap:9px}.tool-grid,.quick-grid{grid-template-columns:1fr}.tool-card{min-height:130px}.tool-card p{font-size:10px}.tool-card h3{font-size:12px}.theme-button{padding-inline:8px}.github-link{padding-inline:8px}}
 @media(hover:hover) and (pointer:fine){.tool-card,.text-button,.theme-button,.github-link,.filter,.favorite-toggle,.hero-cta{transition:background-color .14s ease,border-color .14s ease,transform .14s ease}.tool-card:hover{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Dashboard grid/list preference */
+.view-switch{display:inline-flex;align-items:center;gap:3px;margin-left:12px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.view-switch button{min-height:32px;padding:5px 9px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:700 10px "DM Sans",system-ui;cursor:pointer}
+.view-switch button.active{background:var(--surface-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.tool-grid.is-list,.quick-grid.is-list{grid-template-columns:minmax(0,1fr);gap:8px}
+.is-list .tool-card{min-height:78px;flex-direction:row;align-items:center;padding:10px 48px 10px 12px}
+.is-list .tool-card-main{display:grid;grid-template-columns:40px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:3px 12px}
+.is-list .card-top{display:contents}
+.is-list .tool-icon{grid-column:1;grid-row:1 / span 2}
+.is-list .tool-status{display:none}
+.is-list .tool-card h3{grid-column:2;grid-row:1;margin:0;font-size:12px}
+.is-list .tool-card p{grid-column:2;grid-row:2;margin:0;font-size:10px}
+.is-list .card-bottom{grid-column:3;grid-row:1 / span 2;margin:0;align-self:center}
+.is-list .favorite-toggle{right:9px;top:50%;bottom:auto;transform:translateY(-50%)}
+@media(max-width:700px){.view-switch{margin-left:4px}.view-switch button{padding-inline:7px}.view-switch button span{display:none}.is-list .tool-card{min-height:72px}.is-list .card-bottom{font-size:7px}}
