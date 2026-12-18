@@ -1,62 +1,42 @@
-const tools=[
-['JK PDF Studio','ஜெயா PDF ஸ்டுடியோ','Merge, split, compress, rotate and manage PDF files.','PDF இணைத்தல், பிரித்தல், சுருக்குதல் மற்றும் பல.','documents','▤','JayaKumar-PDF-Studio'],
-['FormFit India','FormFit India','Prepare passport photos and signatures for online forms.','விண்ணப்பங்களுக்கான புகைப்படம் மற்றும் கையொப்பம் தயார் செய்யுங்கள்.','image','▧','JayaKumar-FormFit-India'],
-['ImageKit Pro','ImageKit Pro','Resize, crop and compress images.','படங்களை resize, crop மற்றும் compress செய்யுங்கள்.','image','▧','JayaKumar-ImageKit'],
-['Smart QR India','Smart QR India','Create UPI, Wi-Fi, contact and website QR codes.','UPI, Wi-Fi, contact மற்றும் website QR உருவாக்குங்கள்.','business','▦','JayaKumar-Smart-QR'],
-['GST Invoice Maker','GST Invoice Maker','Create invoices with Indian GST calculations.','இந்திய GST கணக்கீட்டுடன் invoice உருவாக்குங்கள்.','business','₹','JayaKumar-GST-Invoice'],
-['Pocket Finance','Pocket Finance','Track income, expenses, budgets and savings.','வருமானம், செலவுகள், பட்ஜெட் மற்றும் சேமிப்பைக் கண்காணியுங்கள்.','business','◉','JayaKumar-Pocket-Finance'],
-['India Tax Calculator','India Tax Calculator','Estimate income tax and compare tax regimes.','வருமான வரியை மதிப்பிட்டு tax regime ஒப்பிடுங்கள்.','business','％','JayaKumar-India-Tax'],
-['VideoKit','VideoKit','Browser-based video utilities and basic editing.','Browser-ல் வீடியோ பயன்பாடுகள் மற்றும் editing.','media','▶','JayaKumar-VideoKit'],
-['AudioKit','AudioKit','Trim, join and adjust audio files.','Audio கோப்புகளை trim, join செய்யுங்கள்.','media','♫','JayaKumar-AudioKit'],
-['TextMaster','TextMaster','Count words, format text and remove duplicates.','சொற்களை எண்ணி text format செய்து duplicates நீக்குங்கள்.','text','T','JayaKumar-TextMaster'],
-['Tamil Typing Studio','Tamil Typing Studio','Tamil typing and Unicode text utilities.','தமிழ் தட்டச்சு மற்றும் Unicode கருவிகள்.','text','அ','JayaKumar-Tamil-Typing'],
-['JSON Toolkit','JSON Toolkit','Format, validate and minify JSON data.','JSON தரவை format, validate செய்யுங்கள்.','developer','{}','JayaKumar-JSON-Toolkit'],
-['WebDev Toolbox','WebDev Toolbox','Color, Base64, URL encoding and developer helpers.','Color, Base64, URL encoding கருவிகள்.','developer','⌘','JayaKumar-WebDev-Toolbox'],
-['India Unit Converter','India Unit Converter','Convert land, length, weight and everyday units.','நிலம், நீளம், எடை உள்ளிட்ட அலகுகளை மாற்றுங்கள்.','utilities','⇄','JayaKumar-Unit-Converter'],
-['EMI & Loan Calculator','EMI & Loan Calculator','Calculate EMI, interest and repayment schedules.','EMI, வட்டி மற்றும் கடன் கணக்கீடு.','utilities','₹','JayaKumar-EMI-Calculator'],
-['Electricity Calculator India','Electricity Calculator India','Estimate appliance usage and electricity costs.','மின்சார பயன்பாடு மற்றும் செலவை மதிப்பிடுங்கள்.','utilities','ϟ','JayaKumar-Electricity-Calculator'],
-['Secure Password Toolkit','Secure Password Toolkit','Generate strong passwords and check strength locally.','வலுவான password உருவாக்கி வலிமையைச் சரிபாருங்கள்.','productivity','◇','JayaKumar-Password-Toolkit'],
-['File Utility Box','File Utility Box','Inspect files, calculate hashes and compare checksums.','கோப்பு விவரங்கள், hash மற்றும் checksum.','productivity','▣','JayaKumar-File-Utility'],
-['Quick Notes & Tasks','Quick Notes & Tasks','Keep simple notes and to-do lists in your browser.','Browser-ல் குறிப்புகள் மற்றும் செய்யவேண்டிய பட்டியல்.','productivity','☷','JayaKumar-Quick-Notes'],
-['Barcode & Label Studio','Barcode & Label Studio','Create printable product barcodes and labels.','Product barcode மற்றும் label உருவாக்குங்கள்.','business','▥','JayaKumar-Barcode-Studio']
-];
-let lang='en',cat='all';const grid=document.querySelector('#grid'),search=document.querySelector('#search');
-function render(){let q=search.value.toLowerCase().trim(),items=tools.filter(t=>(cat==='all'||t[4]===cat)&&t.join(' ').toLowerCase().includes(q));grid.innerHTML=items.map(t=>`<article class="card ${['JK PDF Studio','FormFit India','GST Invoice Maker','Pocket Finance','India Tax Calculator','VideoKit','AudioKit','TextMaster', 'Tamil Typing Studio', 'JSON Toolkit', 'WebDev Toolbox', 'India Unit Converter', 'EMI & Loan Calculator', 'Electricity Calculator India', 'Secure Password Toolkit', 'File Utility Box', 'Barcode & Label Studio', 'Quick Notes & Tasks'].includes(t[0])?'available':''}" ${t[0]==='JK PDF Studio'?'onclick="location.href=\'tools/jk-pdf-studio/index.html\'" role="link" tabindex="0"':t[0]==='FormFit India'?'onclick="location.href=\'tools/formfit-india/index.html\'" role="link" tabindex="0"':''}><div class="cardhead"><span class="ico">${t[5]}</span><span class="badge">${['JK PDF Studio','FormFit India','GST Invoice Maker','Pocket Finance','India Tax Calculator','VideoKit','AudioKit','TextMaster', 'JSON Toolkit', 'WebDev Toolbox', 'India Unit Converter', 'EMI & Loan Calculator', 'Electricity Calculator India', 'Secure Password Toolkit', 'File Utility Box', 'Barcode & Label Studio', 'Quick Notes & Tasks'].includes(t[0])?(lang==='ta'?'திறக்கவும்':'Open tool'):(lang==='ta'?'விரைவில்':'Coming soon')}</span></div><h3>${t[lang==='ta'?1:0]}</h3><p>${t[lang==='ta'?3:2]}</p><div class="cardfoot">${t[4]} · ${lang==='ta'?'திட்டமிடப்பட்டது':'In roadmap'}</div></article>`).join('');
-grid.querySelectorAll('.card').forEach(card => {
-  const displayedTitle = card.querySelector('h3')?.textContent.trim();
-  const title = tools.find(t => t[lang === 'ta' ? 1 : 0] === displayedTitle)?.[0] || displayedTitle;
-  if (['ImageKit Pro', 'Smart QR India', 'GST Invoice Maker', 'Pocket Finance', 'India Tax Calculator', 'VideoKit', 'AudioKit', 'TextMaster', 'Tamil Typing Studio', 'JSON Toolkit', 'WebDev Toolbox', 'India Unit Converter', 'EMI & Loan Calculator', 'Electricity Calculator India', 'Secure Password Toolkit', 'File Utility Box', 'Barcode & Label Studio', 'Quick Notes & Tasks'].includes(title)) {
-    card.classList.add('available');
-    card.setAttribute('role', 'link');
-    card.tabIndex = 0;
-    card.addEventListener('click', () => {
-      location.href = ({
-          'ImageKit Pro': 'tools/imagekit-pro/index.html',
-          'Smart QR India': 'tools/smart-qr-india/index.html',
-          'GST Invoice Maker': 'tools/gst-invoice-maker/index.html',
-          'Pocket Finance': 'tools/pocket-finance/index.html',
-          'India Tax Calculator': 'tools/india-tax-calculator/index.html',
-          'VideoKit': 'tools/videokit/index.html',
-          'AudioKit': 'tools/audiokit/index.html',
-          'TextMaster': 'tools/textmaster/index.html',
-          'EMI & Loan Calculator': 'tools/emi-loan-calculator/index.html',
-          'Electricity Calculator India': 'tools/electricity-calculator-india/index.html',
-          'Secure Password Toolkit': 'tools/secure-password-toolkit/index.html',
-          'File Utility Box': 'tools/file-utility-box/index.html',
-          'Quick Notes & Tasks': 'tools/quick-notes-tasks/index.html',
-          'Barcode & Label Studio': 'tools/barcode-label-studio/index.html',
-          'India Unit Converter': 'tools/india-unit-converter/index.html',
-          'Tamil Typing Studio': 'tools/tamil-typing-studio/index.html',
-          'WebDev Toolbox': 'tools/webdev-toolbox/index.html',
-          'JSON Toolkit': 'tools/json-toolkit/index.html'
-        })[title];
-    });
-    const badge = card.querySelector('.badge');
-    if (badge) badge.textContent = lang === 'ta' ? 'திறக்கவும்' : 'Open tool';
-  }
-});
-
-document.querySelector('#count').textContent=items.length;document.querySelector('#empty').hidden=items.length>0}
-document.querySelector('#filters').addEventListener('click',e=>{let b=e.target.closest('button[data-cat]');if(!b)return;cat=b.dataset.cat;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));render()});search.addEventListener('input',render);
-document.querySelector('#lang').addEventListener('click',()=>{lang=lang==='en'?'ta':'en';document.querySelector('#lang').textContent=lang==='en'?'தமிழ்':'English';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);search.placeholder=lang==='en'?'Search tools...':'கருவிகளைத் தேடுங்கள்...';document.querySelectorAll('.filters button').forEach(b=>{let map={all:['All','அனைத்தும்'],documents:['Documents','ஆவணங்கள்'],image:['Image','படங்கள்'],business:['Business','வணிகம்'],media:['Media','மீடியா'],text:['Text','உரை'],developer:['Developer','டெவலப்பர்'],utilities:['Utilities','பயன்பாடுகள்'],productivity:['Productivity','உற்பத்தித்திறன்']};b.textContent=map[b.dataset.cat][lang==='en'?0:1]});render()});
-document.querySelector('#theme').addEventListener('click',()=>{document.body.classList.toggle('light');localStorage.setItem('jt-theme',document.body.classList.contains('light')?'light':'dark')});if(localStorage.getItem('jt-theme')==='light')document.body.classList.add('light');document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}});document.querySelector('#year').textContent=new Date().getFullYear();render();
+(() => {
+  'use strict';
+  const tools = [
+    {name:'JK PDF Studio',ta:'JK PDF Studio',desc:'Merge, split, organise and manage PDF files.',descTa:'PDF கோப்புகளை இணைக்கவும், பிரிக்கவும், ஒழுங்குபடுத்தவும்.',cat:'documents',icon:'▤',path:'jk-pdf-studio'},
+    {name:'FormFit India',ta:'FormFit India',desc:'Prepare passport photos and signatures for forms.',descTa:'விண்ணப்பங்களுக்கான பாஸ்போர்ட் புகைப்படம், கையொப்பம் தயார் செய்யுங்கள்.',cat:'image',icon:'▧',path:'formfit-india'},
+    {name:'ImageKit Pro',ta:'ImageKit Pro',desc:'Resize, crop and compress images in your browser.',descTa:'படங்களை resize, crop மற்றும் compress செய்யுங்கள்.',cat:'image',icon:'▧',path:'imagekit-pro'},
+    {name:'Smart QR India',ta:'Smart QR India',desc:'Create QR codes for UPI, Wi-Fi, contacts and links.',descTa:'UPI, Wi-Fi, contacts மற்றும் links-க்கு QR உருவாக்குங்கள்.',cat:'business',icon:'▦',path:'smart-qr-india'},
+    {name:'GST Invoice Maker',ta:'GST Invoice Maker',desc:'Create invoices with Indian GST calculations.',descTa:'இந்திய GST கணக்கீட்டுடன் invoice உருவாக்குங்கள்.',cat:'business',icon:'₹',path:'gst-invoice-maker'},
+    {name:'Pocket Finance',ta:'Pocket Finance',desc:'Track income, expenses, budgets and savings.',descTa:'வருமானம், செலவுகள், பட்ஜெட், சேமிப்பைக் கண்காணியுங்கள்.',cat:'business',icon:'◉',path:'pocket-finance'},
+    {name:'India Tax Calculator',ta:'India Tax Calculator',desc:'Estimate income tax and compare tax regimes.',descTa:'வருமான வரியை மதிப்பிட்டு tax regime ஒப்பிடுங்கள்.',cat:'business',icon:'％',path:'india-tax-calculator'},
+    {name:'VideoKit',ta:'VideoKit',desc:'Browser-based video utilities and editing tools.',descTa:'Browser-ல் வீடியோ பயன்பாடுகள் மற்றும் editing கருவிகள்.',cat:'media',icon:'▶',path:'videokit'},
+    {name:'AudioKit',ta:'AudioKit',desc:'Trim, convert and manage audio files.',descTa:'Audio கோப்புகளை trim, convert செய்து நிர்வகியுங்கள்.',cat:'media',icon:'♫',path:'audiokit'},
+    {name:'TextMaster',ta:'TextMaster',desc:'Format text, count words and clean content.',descTa:'Text format செய்யவும், சொற்களை எண்ணவும், சுத்தம் செய்யவும்.',cat:'text',icon:'T',path:'textmaster'},
+    {name:'Tamil Typing Studio',ta:'Tamil Typing Studio',desc:'Tamil typing and Unicode text utilities.',descTa:'தமிழ் தட்டச்சு மற்றும் Unicode உரைக் கருவிகள்.',cat:'text',icon:'அ',path:'tamil-typing-studio'},
+    {name:'JSON Toolkit',ta:'JSON Toolkit',desc:'Format, validate and minify JSON data.',descTa:'JSON தரவை format, validate மற்றும் minify செய்யுங்கள்.',cat:'developer',icon:'{}',path:'json-toolkit'},
+    {name:'WebDev Toolbox',ta:'WebDev Toolbox',desc:'Useful utilities for everyday web development.',descTa:'Web development-க்கான அன்றாட பயன்பாட்டுக் கருவிகள்.',cat:'developer',icon:'⌘',path:'webdev-toolbox'},
+    {name:'India Unit Converter',ta:'India Unit Converter',desc:'Convert land, length, weight and everyday units.',descTa:'நிலம், நீளம், எடை உள்ளிட்ட அலகுகளை மாற்றுங்கள்.',cat:'utilities',icon:'⇄',path:'india-unit-converter'},
+    {name:'EMI & Loan Calculator',ta:'EMI & Loan Calculator',desc:'Calculate EMI, interest and repayment schedules.',descTa:'EMI, வட்டி மற்றும் கடன் தவணைகளைக் கணக்கிடுங்கள்.',cat:'utilities',icon:'₹',path:'emi-loan-calculator'},
+    {name:'Electricity Calculator India',ta:'Electricity Calculator India',desc:'Estimate appliance usage and electricity costs.',descTa:'மின்சார பயன்பாடு மற்றும் செலவை மதிப்பிடுங்கள்.',cat:'utilities',icon:'ϟ',path:'electricity-calculator-india'},
+    {name:'Secure Password Toolkit',ta:'Secure Password Toolkit',desc:'Generate strong passwords and check strength locally.',descTa:'வலுவான password உருவாக்கி அதன் வலிமையைச் சரிபாருங்கள்.',cat:'productivity',icon:'◇',path:'secure-password-toolkit'},
+    {name:'File Utility Box',ta:'File Utility Box',desc:'Inspect files and calculate file hashes.',descTa:'கோப்புகளை ஆய்வு செய்து file hash கணக்கிடுங்கள்.',cat:'productivity',icon:'▣',path:'file-utility-box'},
+    {name:'Quick Notes & Tasks',ta:'Quick Notes & Tasks',desc:'Keep notes and to-do lists in your browser.',descTa:'Browser-ல் குறிப்புகள் மற்றும் செய்யவேண்டிய பட்டியலை வைத்துக்கொள்ளுங்கள்.',cat:'productivity',icon:'☷',path:'quick-notes-tasks'},
+    {name:'Barcode & Label Studio',ta:'Barcode & Label Studio',desc:'Create printable product barcodes and labels.',descTa:'அச்சிடக்கூடிய product barcode மற்றும் label உருவாக்குங்கள்.',cat:'business',icon:'▥',path:'barcode-label-studio'}
+  ];
+  const root=document.documentElement, grid=document.getElementById('grid'), search=document.getElementById('search');
+  const count=document.getElementById('count'), empty=document.getElementById('empty'), clear=document.getElementById('clear-search');
+  let language='en', category='all';
+  const labels={all:['All tools','அனைத்தும்'],documents:['Documents','ஆவணங்கள்'],image:['Image','படங்கள்'],business:['Business','வணிகம்'],media:['Media','மீடியா'],text:['Text','உரை'],developer:['Developer','டெவலப்பர்'],utilities:['Utilities','பயன்பாடுகள்'],productivity:['Productivity','உற்பத்தித்திறன்']};
+  const themeNames={dark:['Dark','Dark'],light:['Light','Light'],grey:['Grey','Grey']};
+  function safeGet(key,fallback){try{return localStorage.getItem(key)||fallback}catch{return fallback}}
+  function safeSet(key,value){try{localStorage.setItem(key,value)}catch{}}
+  function applyTheme(theme){const value=['dark','light','grey'].includes(theme)?theme:'dark';root.dataset.theme=value;const label=document.querySelector('.theme-label');if(label)label.textContent=themeNames[value][language==='en'?0:1];const btn=document.getElementById('theme');if(btn)btn.setAttribute('aria-label','Current theme: '+value+'. Tap to change.');safeSet('jk-tools-theme',value);safeSet('jt-theme',value)}
+  function setLanguage(next){language=next;root.lang=next==='ta'?'ta':'en';document.getElementById('lang').textContent=next==='en'?'தமிழ்':'English';document.querySelectorAll('[data-en][data-ta]').forEach(el=>el.textContent=el.dataset[next]);search.placeholder=next==='en'?'Search tools...':'கருவிகளைத் தேடுங்கள்...';search.setAttribute('aria-label',search.placeholder);document.querySelectorAll('.filter').forEach(btn=>{const pair=labels[btn.dataset.cat];if(pair)btn.textContent=pair[next==='en'?0:1]});document.querySelector('.theme-label').textContent=themeNames[root.dataset.theme][next==='en'?0:1];render()}
+  function render(){const query=search.value.trim().toLocaleLowerCase();const filtered=tools.filter(t=>(category==='all'||t.cat===category)&&[t.name,t.ta,t.desc,t.descTa,t.cat].join(' ').toLocaleLowerCase().includes(query));grid.innerHTML=filtered.map(t=>{const name=language==='ta'?t.ta:t.name,desc=language==='ta'?t.descTa:t.desc;const href='tools/'+t.path+'/index.html';return '<a class="tool-card" href="'+href+'" aria-label="'+name+' — '+(language==='ta'?'கருவியைத் திறக்கவும்':'Open tool')+'"><div class="card-top"><span class="tool-icon" aria-hidden="true">'+t.icon+'</span><span class="tool-status">'+(language==='ta'?'திறக்கவும்':'OPEN TOOL')+'</span></div><h3>'+name+'</h3><p>'+desc+'</p><span class="card-bottom"><span>'+t.cat+'</span><span class="card-arrow" aria-hidden="true">↗</span></span></a>'}).join('');count.textContent=filtered.length;empty.hidden=filtered.length!==0;clear.hidden=!search.value}
+  document.getElementById('filters').addEventListener('click',event=>{const button=event.target.closest('button[data-cat]');if(!button)return;category=button.dataset.cat;document.querySelectorAll('.filter').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});render()});
+  search.addEventListener('input',render);clear.addEventListener('click',()=>{search.value='';render();search.focus()});
+  document.getElementById('lang').addEventListener('click',()=>setLanguage(language==='en'?'ta':'en'));
+  document.getElementById('theme').addEventListener('click',()=>{const order=['dark','light','grey'];applyTheme(order[(order.indexOf(root.dataset.theme)+1)%order.length])});
+  document.addEventListener('keydown',event=>{if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){event.preventDefault();search.focus()}if(event.key==='Escape'&&document.activeElement===search){search.value='';render();search.blur()}});
+  document.getElementById('year').textContent=new Date().getFullYear();
+  applyTheme(safeGet('jk-tools-theme',safeGet('jt-theme','dark')));render();
+})();
