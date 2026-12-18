@@ -13,9 +13,11 @@
   if (oldHeader) oldHeader.replaceWith(header);
   else document.body.prepend(header);
 
-  const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = '../../shared/tool-shell.css';
-  document.head.appendChild(css);
+  if (!document.querySelector('link[href="../../shared/tool-shell.css"]')) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = '../../shared/tool-shell.css';
+    document.head.appendChild(css);
+  }
   const progress = document.createElement('div');
   progress.className = 'jt-nav-progress'; progress.setAttribute('aria-hidden','true');
   const spinner = document.createElement('div');
