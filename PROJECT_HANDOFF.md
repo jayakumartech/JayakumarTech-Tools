@@ -10,23 +10,17 @@ Last updated: 2026-12-18
 - Architecture: free, client-side where practical; no paid backend or cloud database.
 
 ## Latest known commit
-- 29797fee1acfc986f2963144417b6a5bbe90effe — Replace favicon with JK Tools monogram
+- 7f49edde7725ec0acb30ce888a9e8b5f62d8ec2b — responsive dashboard and theme refresh.
 
-Earlier commits in this batch:
-- f3b009359cd3befba0206e79a2d4da52a0265c80 — homepage rebrand and structure
-- ceb1b3b0edbf0ecedf5f6a01246b1c00adf91799 — Liquid Glass design system and themes
-- fa71d5f51a689b17dbeab28145a909ce77e07093 — directory rendering and interactions
-
-## Batch 1 completed
-- Rebranded homepage to JK Tools.
-- Added JK monogram and favicon.
-- Rebuilt responsive Liquid Glass-inspired dashboard.
-- Added Dark, Light and Grey themes saved in local storage.
-- Added Tamil / English interface switching.
-- Added searchable and filterable tool directory.
-- Added direct links to all 20 existing tool folders.
-- Added slash-to-search shortcut, Escape handling, focus-visible styles and reduced-motion support.
-- Updated README.
+## Completed dashboard work
+- Reworked the homepage toward a clean, minimal professional design.
+- Added separate dark, light and grey palettes with local preference persistence.
+- Removed heavy glass/backdrop-filter effects from the dashboard to reduce repaint cost.
+- Added adaptive grid breakpoints for mobile, tablet, desktop and large displays.
+- Added cross-category Last Used and Favorites sections, stored locally in the browser.
+- Preserved all 20 existing tool folders and their direct URLs.
+- Kept English/Tamil switching, search, category filters and keyboard shortcuts.
+- Theme switching updates the page theme without a full-page transition.
 
 ## Tool folders
 audiokit, barcode-label-studio, electricity-calculator-india, emi-loan-calculator, file-utility-box, formfit-india, gst-invoice-maker, imagekit-pro, india-tax-calculator, india-unit-converter, jk-pdf-studio, json-toolkit, pocket-finance, quick-notes-tasks, secure-password-toolkit, smart-qr-india, tamil-typing-studio, textmaster, videokit, webdev-toolbox.
@@ -40,26 +34,24 @@ Previously committed:
 
 Do not add PDF features until website and tool UI design review is complete.
 
-## Verification
-- GitHub fetch confirmed updated homepage, stylesheet and JavaScript on main.
-- Homepage title/rebrand checked.
-- Stylesheet contains three theme variants and glass backdrop effects.
-- Directory script contains 20 tool paths.
-- No GitHub Actions push run was returned for the final favicon commit.
-- GitHub Pages deployment and real Android browser behavior have NOT been independently verified.
-- No real-device manual test has been performed.
+## Verification status
+- GitHub Pages build for the prior dashboard state succeeded.
+- New dashboard commit has been pushed to main; its Pages deployment is pending verification.
+- Source checks confirm the dashboard includes Last Used, Favorites, responsive breakpoints, three theme palettes and all 20 tool paths.
+- Real Android, tablet, laptop and TV manual testing has NOT been performed. The owner must review the live deployment on their devices.
+- The screenshots supplied during the review had Chrome Desktop site enabled; verify again with Desktop site turned off for the normal mobile layout.
 
 ## Next steps
-1. Check GitHub Pages deployment and open the site on Android mobile browser.
-2. Owner reviews layout, Tamil text, theme cycle, search, filters and all tool links.
-3. Fix feedback.
+1. Confirm the new GitHub Pages deployment succeeds.
+2. Owner reviews the homepage on Android with Desktop site disabled; test theme cycling, favorites, recent tool, search and category filters.
+3. Fix feedback and confirm layout at tablet, laptop and large-screen widths.
 4. Redesign individual tool interfaces one by one; do not implement new features yet.
 5. After all UI designs are reviewed, implement functionality tool by tool.
-6. APK only after web tools are complete.
+6. APK only after the web tools are complete.
 
 ## Rules
 - Continue from actual latest main branch; never restart.
-- Preserve existing code and URLs.
+- Preserve existing tool code and URLs.
 - Do not mix with JayaKumar Bill or Open Retail India.
 - Never claim tests, deployment or feature completion without verification.
 - Owner tests on Android; source checks support, but do not replace, manual review.

@@ -8,19 +8,23 @@ JK Tools is a mobile-first collection of browser-based utilities. The project is
 
 https://jayakumartech.github.io/JayakumarTech-Tools/
 
-## Current experience
+## Current dashboard
 
-- JK Tools brand identity and monogram favicon
-- Mobile-first Liquid Glass-inspired dashboard
-- Dark, Light and Grey themes (saved locally)
+- Clean, minimal professional interface
+- Dark, Light and Grey themes saved locally
 - English and Tamil interface toggle
+- Responsive layout for phones, tablets, laptops and large displays
+- Last Used tool section across all categories
+- Locally saved Favorites (pin or unpin with the star)
 - Search and category filters
-- Responsive navigation cards for the 20 tool folders
 - Reduced-motion support and keyboard-friendly controls
+- Direct links to all 20 existing tool folders
+
+Last Used and Favorites are stored in the browser's local storage on the current device. They are not synced across devices.
 
 ## Tool directory
 
-All 20 tool folders are present in `tools/`. The dashboard links directly to each tool's existing `index.html`:
+All 20 tool folders are present in `tools/`:
 
 1. `jk-pdf-studio`
 2. `formfit-india`
@@ -48,9 +52,9 @@ The dashboard's **Open tool** label means the corresponding tool page exists and
 ## Development direction
 
 1. Complete the shared website design system and dashboard.
-2. Redesign each individual tool interface consistently.
-3. Have the project owner review the site on a real Android mobile browser.
-4. Implement and improve tool functionality one tool at a time.
+2. Have the project owner review the live homepage on a real Android mobile browser and other available screen sizes.
+3. Redesign each individual tool interface consistently.
+4. After UI designs are reviewed, implement and improve tool functionality one tool at a time.
 5. Consider an Android APK only after the web tools are complete.
 
 Do not restart the repository or remove existing working code. Preserve existing tool paths and URLs wherever practical. JayaKumar Bill and Open Retail India are separate projects and must not be mixed into this repository.
