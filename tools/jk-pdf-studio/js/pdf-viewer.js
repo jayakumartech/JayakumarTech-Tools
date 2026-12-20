@@ -13,6 +13,7 @@
   let documentRef = null;
   let activePage = 1;
   let renderToken = 0;
+  let activeRenderTask = null;
 
   host.innerHTML = `
     <div class="viewer-head">
@@ -45,6 +46,10 @@
     const token = ++renderToken;
     activePage = Math.min(Math.max(1, pageNumber), documentRef.numPages);
     setPageControls();
+    if (activeRenderTask) {
+      activeRenderTask.cancel();
+      activeRenderTask = null;
+    }
     const page = await documentRef.getPage(activePage);
     if (token !== renderToken) return;
     const base = page.getViewport({scale: 1});
@@ -56,7 +61,15 @@
     canvas.height = Math.floor(viewport.height * ratio);
     canvas.style.width = viewport.width + "px";
     canvas.style.height = viewport.height + "px";
-    await page.render({canvasContext: context, viewport, transform: ratio === 1 ? null : [ratio,0,0,ratio,0,0]}).promise;
+    activeRenderTask = page.render({canvasContext: context, viewport, transform: ratio === 1 ? null : [ratio,0,0,ratio,0,0]});
+    try {
+      await activeRenderTask.promise;
+    } catch (error) {
+      if (error && error.name === "RenderingCancelledException") return;
+      throw error;
+    } finally {
+      activeRenderTask = null;
+    }
     if (token !== renderToken) return;
     $("viewer-empty").hidden = true;
     thumbs.querySelectorAll(".page-thumb").forEach((button, index) => {
