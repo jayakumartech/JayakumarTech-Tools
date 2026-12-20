@@ -82,7 +82,8 @@ jobs:
               ':root[data-theme=light]', ':root[data-theme=grey]',
               '@media(max-width:700px)', '@media(max-width:390px)',
               '@media(min-width:1500px)', '@media(min-width:1900px)',
-              'Dashboard grid/list preference'
+              'Dashboard grid/list preference', 'overflow-x:clip',
+              'touch-action:manipulation', ':focus-visible', '@media(max-width:560px)'
           ]:
               if marker not in css:
                   raise SystemExit("Missing responsive/theme rule: " + marker)
