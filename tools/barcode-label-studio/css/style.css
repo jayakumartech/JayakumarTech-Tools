@@ -15,3 +15,12 @@
   .actions>*{flex:1 1 130px;text-align:center}
   #print{width:100%;min-height:44px}
 }
+
+/* Extra-narrow phone guardrails (320–360px). */
+@media(max-width:360px){
+  .wrap{padding-inline:8px}
+  .panel{padding:11px}
+  .previewWrap{min-width:0;padding:7px}
+  .actions>*{flex-basis:100%}
+  .label{transform-origin:top left}
+}
