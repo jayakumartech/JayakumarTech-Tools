@@ -62,6 +62,7 @@ jobs:
           js = Path("js/app.js").read_text(encoding="utf-8")
           view_js = Path("js/view-toggle.js").read_text(encoding="utf-8")
           shell_js = Path("shared/tool-shell.js").read_text(encoding="utf-8")
+          shared_css = Path("shared/tool-shell.css").read_text(encoding="utf-8")
 
           dashboard_parser = MarkupCheck()
           dashboard_parser.feed(html)
@@ -82,11 +83,17 @@ jobs:
               ':root[data-theme=light]', ':root[data-theme=grey]',
               '@media(max-width:700px)', '@media(max-width:390px)',
               '@media(min-width:1500px)', '@media(min-width:1900px)',
-              'Dashboard grid/list preference', 'overflow-x:clip',
-              'touch-action:manipulation', ':focus-visible', '@media(max-width:560px)'
+              'Dashboard grid/list preference'
           ]:
               if marker not in css:
                   raise SystemExit("Missing responsive/theme rule: " + marker)
+
+          for marker in [
+              'overflow-x:clip', 'touch-action:manipulation',
+              ':focus-visible', '@media(max-width:560px)'
+          ]:
+              if marker not in shared_css:
+                  raise SystemExit("Missing shared responsive rule: " + marker)
 
           tool_pages = sorted(Path("tools").glob("*/index.html"))
           if len(tool_pages) != 20:
