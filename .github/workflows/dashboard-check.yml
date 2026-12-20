@@ -99,6 +99,17 @@ jobs:
           if len(tool_pages) != 20:
               raise SystemExit(f"Expected 20 tool pages, found {len(tool_pages)}.")
 
+          # Every tool must include an extra-narrow phone layout and valid CSS braces.
+          tool_css = sorted(Path("tools").glob("*/css/style.css"))
+          if len(tool_css) != 20:
+              raise SystemExit(f"Expected 20 tool stylesheets, found {len(tool_css)}.")
+          for stylesheet in tool_css:
+              content = stylesheet.read_text(encoding="utf-8")
+              if not re.search(r"@media\\s*\\(\\s*max-width\\s*:\\s*360px\\s*\\)", content):
+                  raise SystemExit(f"Missing 360px narrow-phone layout: {stylesheet}")
+              if content.count("{") != content.count("}"):
+                  raise SystemExit(f"Unbalanced CSS braces: {stylesheet}")
+
           checked_assets = 0
           for page in [Path("index.html"), *tool_pages]:
               parser = MarkupCheck()
