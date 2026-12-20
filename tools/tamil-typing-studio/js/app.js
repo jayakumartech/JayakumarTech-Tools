@@ -11,7 +11,7 @@ editor.addEventListener('keydown',e=>{if(e.key===' '&&$('phonetic').checked){con
 $('phonetic').addEventListener('change',()=>{$('status').textContent=$('phonetic').checked?'Tanglish mode ON':'Virtual keyboard mode';});
 $('clearBtn').onclick=()=>{editor.value='';suggestions.innerHTML='';update();editor.focus();};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);$('status').textContent='Copied to clipboard';}catch{$('status').textContent='Copy not available; select and copy';}};
-$('downloadBtn').onclick=()=>{const blob=new Blob([editor.value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tamil-text.txt';a.click();URL.revokeObjectURL(a.href);};
+$('downloadBtn').onclick=()=>{const blob=new Blob([editor.value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tamil-text.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);};
 $('selectBtn').onclick=()=>{editor.select();editor.focus();};
 $('backspace').onclick=()=>{const a=editor.selectionStart,b=editor.selectionEnd;if(a!==b)editor.setRangeText('',a,b,'end');else if(a>0){const chars=[...editor.value.slice(0,a)];chars.pop();const start=chars.join('').length;editor.setRangeText('',start,a,'end');}editor.focus();update();};
 const kb=$('keyboard');keys.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='key'+(k==='ஸ்ரீ'||k==='ௐ'?' wide':'');b.textContent=k===' '?'Space':k;b.addEventListener('click',()=>insertAtCursor(k==='Space'?' ':k));kb.appendChild(b);});
