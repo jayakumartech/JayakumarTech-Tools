@@ -1,6 +1,6 @@
 # JK Tools — Project Handoff
 
-Last updated: 2026-12-18
+Last updated: 2026-12-20
 
 ## Repository
 - Repository: https://github.com/jayakumartech/JayakumarTech-Tools
@@ -10,29 +10,30 @@ Last updated: 2026-12-18
 - Architecture: free, browser-first where practical; no paid backend or cloud database.
 
 ## Latest implementation
-- Commit: 760a7e1fd985e6ce068b649d2d1f0701fe2094c1 — shared tool shell and responsive dashboard views.
+- Latest main commit: 39050c7145adc9c5115433e17b5521dca6c8a360 — Pocket Finance local-date and storage resilience fixes.
+- Shared UI foundation commit: 760a7e1fd985e6ce068b649d2d1f0701fe2094c1.
 - Preserved the existing 20 tool folders, tool functionality and direct URLs.
 - Added a shared global header to all 20 tool pages, retaining their existing action buttons and handlers.
 - Added a reusable mobile-first glass header, theme persistence (Dark / Light / Grey), page-entry motion, cross-page view transitions where supported, link prefetching, and a delayed loading spinner for slower navigation.
 - Added persistent Grid / List view controls to the dashboard. Grid adapts from two columns on mobile to wider layouts on larger screens.
 - Grouped the available PDF actions into Organize, Edit and Convert categories. Unavailable PDF actions are not presented as working options.
-- Added CI checks for dashboard, shared shell and all 20 tool-page integrations.
+- Added CI checks for dashboard, shared shell, all 20 tool-page integrations, JavaScript syntax across tool scripts, and referenced local assets.
+- Pocket Finance: uses local calendar dates (avoids UTC date rollover errors), safely recovers from malformed local storage, and delays CSV object-URL cleanup until after download handoff.
 
 ## Tool folders
 audiokit, barcode-label-studio, electricity-calculator-india, emi-loan-calculator, file-utility-box, formfit-india, gst-invoice-maker, imagekit-pro, india-tax-calculator, india-unit-converter, jk-pdf-studio, json-toolkit, pocket-finance, quick-notes-tasks, secure-password-toolkit, smart-qr-india, tamil-typing-studio, textmaster, videokit, webdev-toolbox.
 
 ## Verification
-- Dashboard GitHub Actions: passed for commit 760a7e1.
-- PDF Studio GitHub Actions: passed for commit 760a7e1.
-- GitHub Pages deployment: queued / pending verification at last check.
+- Dashboard CI and GitHub Pages deployment passed for commit aff0ccd7940a718847cbed550264c821da189aa2.
+- Pocket Finance fix committed as 39050c7145adc9c5115433e17b5521dca6c8a360; its CI/deployment run has not yet appeared in the Actions API at handoff update time.
 - Automated checks do not replace manual testing on Android, tablet and desktop.
 - No live device performance or 60 FPS guarantee has been established; test on real devices before claiming that.
 
 ## Next steps
-1. Confirm GitHub Pages deployment completes.
-2. Review the live dashboard and representative tool pages on Android with Desktop site disabled.
-3. Test theme switching, Grid/List persistence, PDF category navigation, tool navigation and loading transitions.
-4. Continue tool-specific workspace refinement without changing working functionality unless required and tested.
+1. Verify CI and GitHub Pages deployment for latest main commit.
+2. Continue tool-by-tool functional audit, prioritizing finance, invoice, PDF, image, video and audio workflows.
+3. Review live dashboard and representative tool pages on Android with Desktop site disabled.
+4. Test theme switching, Grid/List persistence, tool navigation and loading transitions.
 
 ## Rules
 - Continue from actual latest main branch; never restart.
