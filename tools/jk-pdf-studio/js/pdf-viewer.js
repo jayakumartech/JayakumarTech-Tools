@@ -61,14 +61,15 @@
     canvas.height = Math.floor(viewport.height * ratio);
     canvas.style.width = viewport.width + "px";
     canvas.style.height = viewport.height + "px";
-    activeRenderTask = page.render({canvasContext: context, viewport, transform: ratio === 1 ? null : [ratio,0,0,ratio,0,0]});
+    const renderTask = page.render({canvasContext: context, viewport, transform: ratio === 1 ? null : [ratio,0,0,ratio,0,0]});
+    activeRenderTask = renderTask;
     try {
-      await activeRenderTask.promise;
+      await renderTask.promise;
     } catch (error) {
       if (error && error.name === "RenderingCancelledException") return;
       throw error;
     } finally {
-      activeRenderTask = null;
+      if (activeRenderTask === renderTask) activeRenderTask = null;
     }
     if (token !== renderToken) return;
     $("viewer-empty").hidden = true;
@@ -113,10 +114,14 @@
   }
 
   input.addEventListener("change", async () => {
+    const selectionToken = ++renderToken;
+    if (activeRenderTask) { activeRenderTask.cancel(); activeRenderTask = null; }
+    const previousDocument = documentRef;
+    documentRef = null;
+    if (previousDocument) previousDocument.destroy().catch(() => {});
     const file = Array.from(input.files || []).find(item =>
       item.type === "application/pdf" || item.name.toLowerCase().endsWith(".pdf")
     );
-    documentRef = null;
     thumbs.replaceChildren();
     canvas.width = 0;
     canvas.height = 0;
@@ -131,8 +136,11 @@
     status.textContent = "Loading " + file.name + "…";
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
+      if (selectionToken !== renderToken) return;
       const task = pdfjsLib.getDocument({data: bytes});
-      documentRef = await task.promise;
+      const loadedDocument = await task.promise;
+      if (selectionToken !== renderToken) { loadedDocument.destroy().catch(() => {}); return; }
+      documentRef = loadedDocument;
       activePage = 1;
       status.textContent = file.name + " · " + documentRef.numPages + " pages";
       await renderPage(1);
@@ -143,6 +151,21 @@
     }
   });
 
+  document.addEventListener("jk-pdf-tool-change", event => {
+    renderToken++;
+    if (activeRenderTask) { activeRenderTask.cancel(); activeRenderTask = null; }
+    if (documentRef) documentRef.destroy().catch(() => {});
+    documentRef = null;
+    thumbs.replaceChildren();
+    canvas.width = 0;
+    canvas.height = 0;
+    $("viewer-empty").hidden = false;
+    $("viewer-empty").textContent = event.detail && event.detail.tool === "images"
+      ? "Image to PDF mode — PDF preview is hidden."
+      : "Choose a PDF file to see a page preview.";
+    status.textContent = "Select a PDF to preview its pages.";
+    setPageControls();
+  });
   $("viewer-prev").addEventListener("click", () => renderPage(activePage - 1).catch(showError));
   $("viewer-next").addEventListener("click", () => renderPage(activePage + 1).catch(showError));
   window.addEventListener("resize", () => {
