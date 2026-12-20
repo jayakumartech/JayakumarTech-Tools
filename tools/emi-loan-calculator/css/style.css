@@ -20,3 +20,14 @@
   .table-wrap{max-height:360px}
   th,td{padding:8px}
 }
+
+/* Extra-narrow phone guardrails (320–360px). */
+@media(max-width:360px){
+  .wrap{width:calc(100% - 14px)}
+  .panel{padding:10px}
+  .inline{grid-template-columns:minmax(0,1fr) 84px;gap:6px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .stats b{font-size:12px}
+  .compare{gap:8px}
+  th,td{padding:7px 5px;font-size:11px}
+}
