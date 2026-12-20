@@ -10,7 +10,7 @@ Last updated: 2026-12-20
 - Architecture: free, browser-first where practical; no paid backend or cloud database.
 
 ## Latest implementation
-- Latest main commit at this handoff update: 4f85584d9ec81aef36c7560d1e0c039923ea030a — responsive CSS QA validation.
+- Latest main commit at this handoff update: ff73b349b11f253990c98e910bbd88bd59f29055 — corrected 360px responsive CSS CI matcher.
 - The 20 tool workspaces now have tool-specific mobile layout refinements, including narrow-phone (360px) safeguards.
 - Shared UI foundation commit: 760a7e1fd985e6ce068b649d2d1f0701fe2094c1.
 - Preserved the existing 20 tool folders, tool functionality and direct URLs.
@@ -27,8 +27,8 @@ audiokit, barcode-label-studio, electricity-calculator-india, emi-loan-calculato
 ## Verification
 - Earlier 20-tool responsive CSS refinements are committed to main; all tool CSS files have balanced braces and a 360px breakpoint.
 - Dashboard CI for responsive UI batch commit 6497d7949f35c18d87c0b13477e43ef6d7fc9bcd passed.
-- CI was extended to enforce 20 tool stylesheets, 360px narrow-phone rules and balanced CSS braces; verify the new workflow run before treating the extended checks as passed.
-- GitHub Pages deployment for commit 6497d7949f35c18d87c0b13477e43ef6d7fc9bcd was still running at last check. Verify deployment for the latest main commit.
+- CI was extended to enforce 20 tool stylesheets, 360px narrow-phone rules and balanced CSS braces. The corrected validation workflow passed on commit ff73b349b11f253990c98e910bbd88bd59f29055.
+- GitHub Pages deployment for the latest UI QA commit is still running at last check; verify its terminal result before reporting deployment success.
 - Automated checks do not replace manual testing on Android, tablet and desktop. No real-device visual test has been performed in this batch.
 - No live device performance or 60 FPS guarantee has been established; test on real devices before claiming that.
 
