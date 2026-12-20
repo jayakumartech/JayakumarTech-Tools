@@ -80,15 +80,19 @@
   }
 
   async function makeThumbnails() {
+    const sourceDocument = documentRef;
     thumbs.replaceChildren();
-    const count = Math.min(documentRef.numPages, 100);
+    const count = Math.min(sourceDocument.numPages, 100);
     for (let number = 1; number <= count; number++) {
-      const page = await documentRef.getPage(number);
+      if (documentRef !== sourceDocument) return;
+      const page = await sourceDocument.getPage(number);
+      if (documentRef !== sourceDocument) return;
       const viewport = page.getViewport({scale: 0.19});
       const thumb = document.createElement("canvas");
       thumb.width = Math.ceil(viewport.width);
       thumb.height = Math.ceil(viewport.height);
       await page.render({canvasContext: thumb.getContext("2d"), viewport}).promise;
+      if (documentRef !== sourceDocument) return;
       const button = document.createElement("button");
       button.type = "button";
       button.className = "page-thumb";
