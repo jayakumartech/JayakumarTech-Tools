@@ -35,6 +35,9 @@ jobs:
           html = Path("tools/jk-pdf-studio/index.html").read_text(encoding="utf-8")
           required = [
               'id="files"',
+              'id="galleryInput"',
+              'id="fileInput"',
+              'id="imageQueue"',
               'id="pdf-preview"',
               'pdf.min.js',
               'js/app.js',
@@ -44,7 +47,11 @@ jobs:
           if missing:
               raise SystemExit("Missing PDF viewer integration: " + ", ".join(missing))
 
-          if 'pdf-category-nav' not in Path("tools/jk-pdf-studio/js/app.js").read_text(encoding="utf-8"):
+          app = Path("tools/jk-pdf-studio/js/app.js").read_text(encoding="utf-8")
+          for feature in ['galleryBtn', 'fileBtn', 'imageQueue', 'makeImagesPdf', 'imgQuality', 'imgOrientation', 'dragover', 'data-move']:
+              if feature not in app:
+                  raise SystemExit("Missing Image to PDF feature: " + feature)
+          if 'pdf-category-nav' not in app:
               raise SystemExit("PDF categories are missing")
 
           if html.index("pdf.min.js") > html.index("js/pdf-viewer.js"):
