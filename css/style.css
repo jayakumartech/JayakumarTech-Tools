@@ -27,3 +27,23 @@
 @media(max-width:700px){.view-switch{margin-left:4px}.view-switch button{padding-inline:7px}.view-switch button span{display:none}.is-list .tool-card{min-height:72px}.is-list .card-bottom{font-size:7px}}
 
 @media(max-width:700px){.workspace .section-heading{flex-wrap:wrap;gap:9px}.workspace .section-heading>div{flex:1 1 100%}.view-switch{margin-left:auto}}
+
+
+/* Mobile dashboard category filters: show every category without a horizontal scrollbar. */
+@media(max-width:700px){
+  html{scroll-padding-top:112px}
+  .filter-row{
+    display:flex;
+    flex-wrap:wrap;
+    overflow:visible;
+    margin-right:0;
+    padding:14px 0 16px;
+    scrollbar-width:none;
+  }
+  .filter-row::-webkit-scrollbar{display:none}
+  .filter{padding:9px 12px}
+}
+@media(max-width:390px){
+  .filter-row{gap:7px}
+  .filter{padding:8px 10px;font-size:9px}
+}
