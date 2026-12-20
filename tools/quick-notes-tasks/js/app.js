@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);const KEY='jk-quick-notes-tasks-v1';let data={notes:[],tasks:[]},filter='all',editingNote=null;
 function load(){try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed.notes)&&Array.isArray(parsed.tasks))data=parsed}}catch(e){console.warn('Saved data could not be read.')}render()}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));render()}catch(e){alert('Could not save your notes. Browser storage may be unavailable or full. Export a backup before leaving this page.');console.error('Quick Notes storage error',e);render()}}
 function uid(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){ $('totalCount').textContent=data.tasks.length;$('pendingCount').textContent=data.tasks.filter(t=>!t.done).length;$('doneCount').textContent=data.tasks.filter(t=>t.done).length;
@@ -14,5 +14,5 @@ $('clearNote').onclick=clearNote;$('taskForm').onsubmit=e=>{e.preventDefault();c
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='quick-notes-tasks-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed||!Array.isArray(parsed.notes)||!Array.isArray(parsed.tasks))throw Error('Backup format is not recognized.');if(!confirm('Import will replace the notes and tasks currently saved in this browser. Continue?'))return;data={notes:parsed.notes,tasks:parsed.tasks};save();alert('Backup imported.')}catch(err){alert('Could not import backup: '+err.message)}finally{e.target.value=''}};
-$('theme').onclick=()=>{document.body.classList.toggle('light');$('theme').textContent=document.body.classList.contains('light')?'☀':'☾';localStorage.setItem('jk-notes-theme',document.body.classList.contains('light')?'light':'dark')};if(localStorage.getItem('jk-notes-theme')==='light'){document.body.classList.add('light');$('theme').textContent='☀'}
+$('theme').onclick=()=>{document.body.classList.toggle('light');$('theme').textContent=document.body.classList.contains('light')?'☀':'☾';try{localStorage.setItem('jk-notes-theme',document.body.classList.contains('light')?'light':'dark')}catch{}};try{if(localStorage.getItem('jk-notes-theme')==='light'){document.body.classList.add('light');$('theme').textContent='☀'}}catch{}
 load();
