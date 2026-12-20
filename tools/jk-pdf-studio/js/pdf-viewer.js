@@ -1,7 +1,11 @@
 (()=> {
   const input = document.getElementById("files");
   const host = document.getElementById("pdf-preview");
-  if (!input || !host || !window.pdfjsLib) return;
+  if (!input || !host) return;
+  if (!window.pdfjsLib) {
+    host.textContent = "PDF preview engine could not load. Check your internet connection and reload; PDF processing may still be available.";
+    return;
+  }
 
   pdfjsLib.GlobalWorkerOptions.workerSrc =
     "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
