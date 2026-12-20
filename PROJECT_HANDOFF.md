@@ -10,30 +10,32 @@ Last updated: 2026-12-20
 - Architecture: free, browser-first where practical; no paid backend or cloud database.
 
 ## Latest implementation
-- Latest main commit: 39050c7145adc9c5115433e17b5521dca6c8a360 — Pocket Finance local-date and storage resilience fixes.
+- Latest main commit at this handoff update: 4f85584d9ec81aef36c7560d1e0c039923ea030a — responsive CSS QA validation.
+- The 20 tool workspaces now have tool-specific mobile layout refinements, including narrow-phone (360px) safeguards.
 - Shared UI foundation commit: 760a7e1fd985e6ce068b649d2d1f0701fe2094c1.
 - Preserved the existing 20 tool folders, tool functionality and direct URLs.
 - Added a shared global header to all 20 tool pages, retaining their existing action buttons and handlers.
 - Added a reusable mobile-first glass header, theme persistence (Dark / Light / Grey), page-entry motion, cross-page view transitions where supported, link prefetching, and a delayed loading spinner for slower navigation.
 - Added persistent Grid / List view controls to the dashboard. Grid adapts from two columns on mobile to wider layouts on larger screens.
 - Grouped the available PDF actions into Organize, Edit and Convert categories. Unavailable PDF actions are not presented as working options.
-- Added CI checks for dashboard, shared shell, all 20 tool-page integrations, JavaScript syntax across tool scripts, and referenced local assets.
+- Added CI checks for dashboard, shared shell, all 20 tool-page integrations, JavaScript syntax across tool scripts, referenced local assets, balanced CSS braces, and a 360px responsive rule in all 20 tool stylesheets.
 - Pocket Finance: uses local calendar dates (avoids UTC date rollover errors), safely recovers from malformed local storage, and delays CSV object-URL cleanup until after download handoff.
 
 ## Tool folders
 audiokit, barcode-label-studio, electricity-calculator-india, emi-loan-calculator, file-utility-box, formfit-india, gst-invoice-maker, imagekit-pro, india-tax-calculator, india-unit-converter, jk-pdf-studio, json-toolkit, pocket-finance, quick-notes-tasks, secure-password-toolkit, smart-qr-india, tamil-typing-studio, textmaster, videokit, webdev-toolbox.
 
 ## Verification
-- Dashboard CI and GitHub Pages deployment passed for commit aff0ccd7940a718847cbed550264c821da189aa2.
-- Pocket Finance fix committed as 39050c7145adc9c5115433e17b5521dca6c8a360; its CI/deployment run has not yet appeared in the Actions API at handoff update time.
-- Automated checks do not replace manual testing on Android, tablet and desktop.
+- Earlier 20-tool responsive CSS refinements are committed to main; all tool CSS files have balanced braces and a 360px breakpoint.
+- Dashboard CI for responsive UI batch commit 6497d7949f35c18d87c0b13477e43ef6d7fc9bcd passed.
+- CI was extended to enforce 20 tool stylesheets, 360px narrow-phone rules and balanced CSS braces; verify the new workflow run before treating the extended checks as passed.
+- GitHub Pages deployment for commit 6497d7949f35c18d87c0b13477e43ef6d7fc9bcd was still running at last check. Verify deployment for the latest main commit.
+- Automated checks do not replace manual testing on Android, tablet and desktop. No real-device visual test has been performed in this batch.
 - No live device performance or 60 FPS guarantee has been established; test on real devices before claiming that.
 
 ## Next steps
-1. Verify CI and GitHub Pages deployment for latest main commit.
-2. Continue tool-by-tool functional audit, prioritizing finance, invoice, PDF, image, video and audio workflows.
-3. Review live dashboard and representative tool pages on Android with Desktop site disabled.
-4. Test theme switching, Grid/List persistence, tool navigation and loading transitions.
+1. Verify CI and GitHub Pages deployment for the latest main commit.
+2. Complete a live visual review on Android, tablet and desktop; record any layout defects and fix them.
+3. Once UI QA is accepted, start Phase 2 feature/function audit, prioritizing finance, invoice, PDF, image, video and audio workflows.
 
 ## Rules
 - Continue from actual latest main branch; never restart.
