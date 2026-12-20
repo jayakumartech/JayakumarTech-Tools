@@ -105,7 +105,7 @@ jobs:
               raise SystemExit(f"Expected 20 tool stylesheets, found {len(tool_css)}.")
           for stylesheet in tool_css:
               content = stylesheet.read_text(encoding="utf-8")
-              if not re.search(r"@media\\s*\\(\\s*max-width\\s*:\\s*360px\\s*\\)", content):
+              if not re.search(r"@media\s*\\(\s*max-width\s*:\s*360px\s*\\)", content):
                   raise SystemExit(f"Missing 360px narrow-phone layout: {stylesheet}")
               if content.count("{") != content.count("}"):
                   raise SystemExit(f"Unbalanced CSS braces: {stylesheet}")
