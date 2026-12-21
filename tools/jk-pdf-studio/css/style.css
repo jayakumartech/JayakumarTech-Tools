@@ -73,3 +73,10 @@ body.light .image-card img{background:#e8edf5}
 /* Empty PDF preview state: full-width centered placeholder. */
 .viewer-stage{align-items:center;justify-content:center}
 .viewer-stage p{display:block;width:100%;max-width:none;box-sizing:border-box;text-align:center;margin:0 auto;padding:32px 18px;line-height:1.6;white-space:normal}
+
+/* Empty preview: hide the canvas and thumbnail rail until a page renders. */
+.viewer-stage canvas[hidden]{display:none!important}
+.viewer-layout.is-empty{grid-template-columns:minmax(0,1fr)}
+.viewer-layout.is-empty .viewer-thumbs{display:none}
+.viewer-layout.is-empty .viewer-stage{width:100%;min-width:0;box-sizing:border-box;overflow-x:hidden;align-items:center;justify-content:center}
+.viewer-layout.is-empty .viewer-stage p{width:100%;max-width:none;box-sizing:border-box;text-align:center;margin:auto;padding:32px 18px;white-space:normal;overflow-wrap:anywhere}

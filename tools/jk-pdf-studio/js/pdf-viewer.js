@@ -33,6 +33,12 @@
   const canvas = $("viewer-canvas");
   const context = canvas.getContext("2d");
   const thumbs = $("viewer-thumbs");
+  const layout = host.querySelector(".viewer-layout");
+  function setEmptyState(empty) {
+    layout.classList.toggle("is-empty", empty);
+    canvas.hidden = empty;
+  }
+  setEmptyState(true);
   const status = $("viewer-meta");
 
   function setPageControls() {
@@ -73,6 +79,7 @@
     }
     if (token !== renderToken) return;
     $("viewer-empty").hidden = true;
+    setEmptyState(false);
     thumbs.querySelectorAll(".page-thumb").forEach((button, index) => {
       button.classList.toggle("selected", index + 1 === activePage);
       button.setAttribute("aria-current", index + 1 === activePage ? "page" : "false");
@@ -114,6 +121,7 @@
   function showError(error) {
     status.textContent = "Preview unavailable: " + (error && error.message ? error.message : "Unable to read this PDF.");
     $("viewer-empty").hidden = false;
+    setEmptyState(true);
     $("viewer-empty").textContent = "This PDF could not be previewed. You can still try the available PDF tools.";
   }
 
@@ -129,6 +137,7 @@
     thumbs.replaceChildren();
     canvas.width = 0;
     canvas.height = 0;
+    setEmptyState(true);
     $("viewer-empty").hidden = false;
     $("viewer-empty").textContent = "Loading PDF preview…";
     setPageControls();
@@ -163,6 +172,7 @@
     thumbs.replaceChildren();
     canvas.width = 0;
     canvas.height = 0;
+    setEmptyState(true);
     $("viewer-empty").hidden = false;
     $("viewer-empty").textContent = event.detail && event.detail.tool === "images"
       ? "Image to PDF mode — PDF preview is hidden."
