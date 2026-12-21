@@ -50,3 +50,106 @@
 
 /* Phase 1 brand mark: scalable SVG inside the existing glass badge. */
 .brand-mark{overflow:hidden;isolation:isolate}.brand-mark img{display:block;width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}@media(max-width:700px){.brand-mark img{width:27px;height:27px}}
+
+/* Phase 2 — Liquid Glass dashboard system */
+:root{
+  --bg:#070b14;--bg-raised:rgba(18,28,46,.66);--surface:rgba(20,32,52,.58);--surface-2:rgba(32,48,72,.64);
+  --glass-fill:rgba(17,28,48,.58);--glass-rim:rgba(255,255,255,.14);--glass-hairline:rgba(255,255,255,.10);
+  --glass-highlight:rgba(255,255,255,.10);--glass-shadow:0 18px 54px rgba(0,0,0,.22);
+  --text:#f5f8ff;--muted:#c0ccdc;--subtle:#9aaac0;
+}
+:root[data-theme=light]{
+  --bg:#f4f7fb;--bg-raised:rgba(255,255,255,.76);--surface:rgba(255,255,255,.72);--surface-2:rgba(247,250,255,.78);
+  --glass-fill:rgba(255,255,255,.70);--glass-rim:rgba(255,255,255,.88);--glass-hairline:rgba(91,115,151,.18);
+  --glass-highlight:rgba(255,255,255,.96);--glass-shadow:0 16px 42px rgba(54,78,117,.10);
+  --text:#172337;--muted:#46566d;--subtle:#596b84;
+}
+:root[data-theme=grey]{
+  --bg:#1e2128;--bg-raised:rgba(48,55,67,.76);--surface:rgba(47,55,68,.72);--surface-2:rgba(60,69,83,.78);
+  --glass-fill:rgba(43,51,64,.72);--glass-rim:rgba(255,255,255,.16);--glass-hairline:rgba(220,230,245,.13);
+  --glass-highlight:rgba(255,255,255,.11);--glass-shadow:0 18px 48px rgba(0,0,0,.24);
+  --text:#f5f7fb;--muted:#d0d7e2;--subtle:#b0bdcd;
+}
+html{background:var(--bg)}
+body{
+  position:relative;isolation:isolate;min-height:100vh;
+  background:
+    radial-gradient(ellipse 38rem 30rem at 8% 4%,rgba(39,112,196,.19),transparent 72%),
+    radial-gradient(ellipse 34rem 27rem at 92% 14%,rgba(32,174,170,.13),transparent 72%),
+    radial-gradient(ellipse 42rem 32rem at 55% 58%,rgba(91,79,190,.12),transparent 74%),
+    var(--bg);
+  font-family:"DM Sans","Noto Sans Tamil",system-ui,sans-serif;
+}
+:root[data-theme=light] body{
+  background:
+    radial-gradient(ellipse 38rem 30rem at 8% 4%,rgba(128,190,242,.16),transparent 72%),
+    radial-gradient(ellipse 34rem 27rem at 92% 14%,rgba(184,164,244,.14),transparent 72%),
+    radial-gradient(ellipse 42rem 32rem at 55% 58%,rgba(147,205,222,.10),transparent 74%),
+    var(--bg);
+}
+:root[data-theme=grey] body{
+  background:
+    radial-gradient(ellipse 38rem 30rem at 8% 4%,rgba(92,119,155,.14),transparent 72%),
+    radial-gradient(ellipse 34rem 27rem at 92% 14%,rgba(73,117,135,.10),transparent 72%),
+    radial-gradient(ellipse 42rem 32rem at 55% 58%,rgba(92,91,139,.09),transparent 74%),
+    var(--bg);
+}
+.topbar,.searchbar,.filter,.tool-card,.principle-card,.footer,.quick-section{
+  background:var(--glass-fill);
+  border:1px solid var(--glass-hairline);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 1px 0 var(--glass-rim),var(--glass-shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  backdrop-filter:blur(22px) saturate(160%);
+}
+.topbar{
+  position:sticky;top:12px;z-index:50;width:min(1240px,calc(100% - 48px));
+  min-height:68px;margin:12px auto 0;padding:10px 16px;border-radius:24px;
+  border-color:var(--glass-rim);background:var(--glass-fill);
+}
+.searchbar{border-radius:18px}
+.filter{border-radius:999px;background:var(--glass-fill);color:var(--text);padding:9px 15px}
+.filter.active{background:var(--accent);color:#10202a;border-color:transparent}
+.quick-section{padding:19px;border-radius:22px;margin-top:14px}
+.tool-card,.principle-card{border-color:var(--glass-rim);border-radius:20px}
+.tool-card{background:var(--glass-fill)}
+.tool-card:hover{background:var(--surface-2);border-color:var(--glass-rim)}
+.principle-card{background:var(--glass-fill)}
+.footer{margin-bottom:18px;padding-inline:18px;border-radius:22px;border-top:1px solid var(--glass-rim)}
+.text-button,.theme-button,.github-link,.hero-cta,.view-switch,.favorite-toggle{
+  background:var(--glass-fill);border-color:var(--glass-rim);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 1px 0 var(--glass-rim);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+}
+.theme-symbol{display:inline-flex;width:17px;height:17px;align-items:center;justify-content:center}
+.theme-symbol svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand-mark{box-shadow:inset 0 1px 0 var(--glass-highlight),0 4px 14px rgba(0,0,0,.12)}
+.hero-art .art-panel-front{background:var(--glass-fill);border-color:var(--glass-rim);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+:root[data-theme=light] .filter{color:#34445a}
+:root[data-theme=light] .filter.active{color:#10202a}
+:root[data-theme=light] .tool-card p,:root[data-theme=light] .principle-card p,:root[data-theme=light] .footer>p,:root[data-theme=light] .footer>small,:root[data-theme=light] .footer-links a{color:#46566d}
+:root[data-theme=light] .helper-note{color:#596b84}
+:root[data-theme=grey] .filter{color:#e1e7f0}
+@media(max-width:700px){
+  .topbar{width:calc(100% - 32px);top:8px;min-height:60px;padding:8px 10px;border-radius:20px}
+  .top-actions{gap:5px}
+  .text-button,.theme-button,.github-link{padding-inline:8px}
+  .quick-section{padding:14px;border-radius:18px}
+  .footer{border-radius:18px}
+}
+@media(max-width:390px){
+  .topbar{width:calc(100% - 24px);gap:7px;padding-inline:8px}
+  .brand{gap:7px;min-width:0}
+  .brand-mark{width:34px;height:34px;flex:0 0 34px}
+  .brand-mark img{width:25px;height:25px}
+  .brand-copy strong{font-size:12px}
+  .brand-copy small{font-size:6px;letter-spacing:1.1px}
+  .top-actions{gap:4px}
+  .text-button,.theme-button,.github-link{min-height:33px;padding-inline:6px;font-size:9px}
+}
+@media(max-width:360px){
+  .topbar{width:calc(100% - 20px);gap:5px;padding-inline:6px}
+  .brand-copy small{letter-spacing:.8px}
+  .text-button,.theme-button,.github-link{padding-inline:5px;font-size:8px}
+  .tool-grid,.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shell{max-width:100%;min-width:0}
+}
