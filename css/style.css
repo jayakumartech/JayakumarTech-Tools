@@ -197,3 +197,6 @@ body{
 body.launcher-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.tool-launcher,.tool-launcher__glass{transition:none}.tool-launcher__progress span,.tool-launcher__icon svg *{animation:none!important}.tool-launcher__glass{transform:none!important}}
 @media(max-width:360px){.tool-launcher{padding-inline:12px}.tool-launcher__glass{padding:28px 18px 22px;border-radius:24px}.tool-launcher__icon{width:72px;height:72px}.tool-launcher__title{font-size:20px}.tool-launcher__status{font-size:11px}}
+
+/* Phase 4 icon motion refinements */
+.receipt,.gauge-face,.checklist-face{transform-box:fill-box;transform-origin:center;animation:launcher-pulse 1s ease-in-out infinite alternate}
