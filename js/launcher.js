@@ -33,8 +33,8 @@ document.addEventListener('click',e=>{
  if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
  const slug=link.dataset.tool||link.dataset.paletteTool;
  if(!registry[slug])return;
- e.preventDefault();launch(link,slug);
+ e.preventDefault();if(link.hasAttribute('data-palette-tool'))window.dispatchEvent(new Event('jk:before-tool-navigation'));launch(link,slug);
 },true);
-window.addEventListener('pageshow',hide);
+window.addEventListener('pageshow',()=>{hide();const palette=document.getElementById('command-backdrop'),input=document.getElementById('command-search');if(palette)palette.hidden=true;if(input)input.value='';document.body.classList.remove('palette-open')});
 window.addEventListener('pagehide',()=>{if(timer)clearTimeout(timer)});
 })();
