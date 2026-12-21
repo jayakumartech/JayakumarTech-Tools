@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=phase2">
+  <link rel="stylesheet" href="css/style.css?v=phase3">
 </head>
 <body>
   <header class="topbar">
@@ -53,8 +53,8 @@
     </section>
 
     <section class="workspace shell" id="tools">
-      <div class="section-heading"><div><span class="section-kicker" data-en="THE TOOLBOX" data-ta="கருவிகள் தொகுப்பு">THE TOOLBOX</span><h2 data-en="Find your tool." data-ta="தேவையான கருவியைத் தேர்ந்தெடுங்கள்.">Find your tool.</h2><p data-en="Browse all tools or narrow the list by category." data-ta="அனைத்து கருவிகளையும் பாருங்கள் அல்லது வகைப்படி தேர்ந்தெடுங்கள்.">Browse all tools or narrow the list by category.</p></div><span class="tool-count"><strong id="count">20</strong><small data-en="TOOLS" data-ta="கருவிகள்">TOOLS</small></span></div>
-      <label class="searchbar"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="Search tools..." aria-label="Search tools"><kbd>/</kbd><button id="clear-search" type="button" aria-label="Clear search" hidden>×</button></label>
+      <div class="section-heading toolbox-heading"><div><span class="section-kicker" data-en="THE TOOLBOX" data-ta="கருவிகள் தொகுப்பு">THE TOOLBOX</span><h2 data-en="Find your tool." data-ta="தேவையான கருவியைத் தேர்ந்தெடுங்கள்.">Find your tool.</h2><p data-en="Browse all tools or narrow the list by category." data-ta="அனைத்து கருவிகளையும் பாருங்கள் அல்லது வகைப்படி தேர்ந்தெடுங்கள்.">Browse all tools or narrow the list by category.</p></div><span class="tool-count"><strong id="count">20</strong><small data-en="TOOLS" data-ta="கருவிகள்">TOOLS</small></span></div>
+      <div class="tool-controls"><label class="searchbar"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="Search tools..." aria-label="Search tools"><kbd>/</kbd><button id="clear-search" type="button" aria-label="Clear search" hidden>×</button></label><div class="view-switch" id="view-switch" role="group" aria-label="Tool layout"><button type="button" data-view-choice="grid" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-en="Grid" data-ta="கிரிட்">Grid</span></button><button type="button" data-view-choice="list" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12"/><circle cx="4" cy="5" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="19" r="1"/></svg><span data-en="List" data-ta="பட்டியல்">List</span></button></div></div>
       <div class="filter-row" id="filters" aria-label="Filter tools">
         <button class="filter active" type="button" data-cat="all" aria-pressed="true">All tools</button>
         <button class="filter" type="button" data-cat="documents" aria-pressed="false">Documents</button>
@@ -78,7 +78,8 @@
   </main>
 
   <footer class="footer shell"><a class="brand" href="./"><span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="30" height="30"></span><span class="brand-copy"><strong>JK Tools</strong><small>TOOLS FOR EVERYTHING</small></span></a><p data-en="Tools for everything. Simple by design." data-ta="எல்லாவற்றுக்கும் கருவிகள். வடிவமைப்பில் எளிமை.">Tools for everything. Simple by design.</p><div class="footer-links"><a href="https://github.com/jayakumartech/JayakumarTech-Tools" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="LICENSE">MIT License</a></div><small>© <span id="year"></span> JK Tools</small></footer>
-  <script src="js/app.js" defer></script>
-  <script src="js/view-toggle.js" defer></script>
+  <div class="command-backdrop" id="command-backdrop" hidden><section class="command-palette" role="dialog" aria-modal="true" aria-labelledby="command-title"><div class="command-heading"><span id="command-title" data-en="Quick launch" data-ta="விரைவாகத் திறக்க">Quick launch</span><kbd>ESC</kbd></div><label class="command-search"><span aria-hidden="true">⌕</span><input id="command-search" type="search" autocomplete="off" placeholder="Search all tools…" aria-label="Search all tools"></label><div class="command-results" id="command-results" role="listbox" aria-label="Tools"></div><div class="command-hint"><span>↑ ↓ <span data-en="Navigate" data-ta="தேர்வு">Navigate</span></span><span>↵ <span data-en="Open" data-ta="திறக்க">Open</span></span><span>ESC <span data-en="Close" data-ta="மூட">Close</span></span></div></section></div>
+  <nav class="mobile-glass-nav" id="mobile-nav" aria-label="Quick navigation"><a href="./" data-nav="home"><span aria-hidden="true">⌂</span><small data-en="Home" data-ta="முகப்பு">Home</small></a><button type="button" data-nav="favorites"><span aria-hidden="true">☆</span><small data-en="Favorites" data-ta="பிடித்தவை">Favorites</small></button><button type="button" data-nav="recent"><span aria-hidden="true">◷</span><small data-en="Recent" data-ta="சமீபம்">Recent</small></button><button type="button" data-nav="categories"><span aria-hidden="true">☷</span><small data-en="Categories" data-ta="வகைகள்">Categories</small></button></nav>
+  <script src="js/app.js?v=phase3" defer></script><script src="js/view-toggle.js?v=phase3" defer></script>
 </body>
 </html>
