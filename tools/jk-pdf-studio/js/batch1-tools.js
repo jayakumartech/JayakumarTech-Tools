@@ -38,5 +38,5 @@ else if(id==='idcard'){out=await idcard();file=base+'_id_card_a4.pdf';save(out,f
 else{out=await raster(await data(),id==='grayscale'?'gray':id==='invert'?'invert':'none',+$('bDpi')?.value||150);file=base+'_'+(id==='grayscale'?'grayscale':id==='invert'?'inverted':'flattened')+'.pdf';save(out,file)}say('Download ready: '+file)}finally{finish()}}
 function cancel(){job?.abort()}
 function share(){if(!lastBlob)return say('Create a file first.');const f=new File([lastBlob],lastFile,{type:lastBlob.type||'application/octet-stream'});if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[f]})))navigator.share({files:[f],title:lastFile}).catch(e=>{if(e.name!=='AbortError')save(lastBlob,lastFile,f.type)});else save(lastBlob,lastFile,f.type)}
-window.JKPDFBatch1={init:x=>api=x,handles:id=>Object.hasOwn(defs,id),open,run,cancel,share,defs};
+window.JKPDFBatch1={init:x=>api=x,handles:id=>Object.hasOwn(defs,id),open,run,cancel,share,setOutput:(blob,file)=>{lastBlob=blob instanceof Blob?blob:new Blob([blob],{type:'application/pdf'});lastFile=file;$('batchShare').hidden=false},defs};
 })();
