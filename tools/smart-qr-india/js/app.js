@@ -24,6 +24,11 @@
       ['amount', 'Amount (₹, optional)', 'தொகை (₹, விருப்பம்)', 'number', 'Leave blank for any amount'],
       ['note', 'Note / Ref (optional)', 'குறிப்பு (விருப்பம்)', 'text', 'e.g. Invoice #104']
     ],
+    review: [
+      ['revName', 'Business / Shop Name', 'கடை / நிறுவனப் பெயர்', 'text', 'e.g. Sri Murugan Stores'],
+      ['revInput', 'Google Review Link or Place ID *', 'Google ரிவ்யூ லிங்க் அல்லது Place ID *', 'text', 'https://g.page/r/.../review  OR  ChIJ...'],
+      ['revCta', 'Prompt Text (optional)', 'வழிகாட்டும் உரை (விருப்பம்)', 'text', 'e.g. Loved our service? Rate us 5 stars!']
+    ],
     url: [
       ['url', 'Website URL *', 'இணையதள முகவரி *', 'url', 'https://example.com']
     ],
@@ -133,6 +138,32 @@
       lastLabel = pn || pa;
       lastMeta = { title: pn || 'Pay via UPI', sub: pa, amount: amNum ? `₹${amNum}` : '', caption: $('caption').value.trim() || 'Scan to Pay with any UPI App', eyebrow: 'ACCEPTED HERE' };
       return x;
+    }
+
+    if (type === 'review') {
+      const raw = val('revInput');
+      if (!raw) {
+        throw new Error(lang === 'ta' ? 'Google Review லிங்க் அல்லது Place ID உள்ளிடவும்.' : 'Enter your Google Review link or Place ID (ChIJ...).');
+      }
+      let reviewUrl = raw;
+      if (/^ChIJ[A-Za-z0-9_-]{10,}$/.test(raw)) {
+        reviewUrl = `https://search.google.com/local/writereview?placeid=${encodeURIComponent(raw)}`;
+      } else {
+        if (!/^https?:\/\//i.test(reviewUrl)) reviewUrl = 'https://' + reviewUrl;
+        new URL(reviewUrl);
+      }
+      const bName = val('revName') || 'Review Us on Google';
+      const cta = val('revCta') || 'Scan to Leave a Google Review';
+      lastLabel = bName;
+      lastMeta = {
+        title: bName,
+        sub: '',
+        amount: '',
+        caption: $('caption').value.trim() || cta,
+        eyebrow: 'GOOGLE REVIEW',
+        stars: true
+      };
+      return reviewUrl;
     }
 
     if (type === 'url') {
@@ -276,6 +307,7 @@
     if (kind === 'none') return;
     if (kind === 'auto') {
       if (type === 'upi') kind = 'upi';
+      else if (type === 'review') kind = 'review';
       else if (type === 'wifi') kind = 'wifi';
       else if (type === 'whatsapp') kind = 'wa';
       else return;
@@ -295,17 +327,20 @@
       return;
     }
 
-    if (kind === 'upi' || kind === 'wifi' || kind === 'wa') {
-      const color = kind === 'wa' ? '#16a34a' : kind === 'wifi' ? '#0284c7' : fg;
+    if (kind === 'upi' || kind === 'review' || kind === 'wifi' || kind === 'wa') {
+      const color = kind === 'wa' ? '#16a34a' : kind === 'wifi' ? '#0284c7' : kind === 'review' ? '#1d4ed8' : fg;
       roundRect(ctx, cx - badgeSize / 2, cy - badgeSize / 2, badgeSize, badgeSize, Math.round(badgeSize * 0.2));
       ctx.fillStyle = color;
       ctx.fill();
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = kind === 'review' ? '#facc15' : '#ffffff';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       if (kind === 'upi') {
         ctx.font = `900 ${Math.round(badgeSize * 0.64)}px "DM Sans", sans-serif`;
         ctx.fillText('₹', cx, cy + badgeSize * 0.04);
+      } else if (kind === 'review') {
+        ctx.font = `900 ${Math.round(badgeSize * 0.62)}px "DM Sans", sans-serif`;
+        ctx.fillText('★', cx, cy + badgeSize * 0.05);
       } else if (kind === 'wifi') {
         ctx.font = `800 ${Math.round(badgeSize * 0.34)}px "DM Sans", sans-serif`;
         ctx.fillText('WiFi', cx, cy + badgeSize * 0.02);
@@ -585,6 +620,7 @@
     if (c.hidden || !lastPayload) return;
     $('printEyebrow').textContent = lastMeta.eyebrow || 'SCAN ME';
     $('printTitle').textContent = lastMeta.title || 'Scan QR';
+    $('printStars').hidden = !lastMeta.stars;
     $('printSub').textContent = lastMeta.sub || '';
     $('printCaption').textContent = lastMeta.caption || '';
     $('printAmount').hidden = !lastMeta.amount;

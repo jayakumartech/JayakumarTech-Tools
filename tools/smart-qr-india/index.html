@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <link rel="stylesheet" href="../../shared/tool-shell.css">
 </head>
 <body>
@@ -39,6 +39,7 @@
       <section class="qr-panel">
         <div class="qr-tabs" id="types" role="tablist" aria-label="QR Code Type">
           <button class="active" type="button" data-type="upi" role="tab" aria-selected="true" data-en="₹ UPI" data-ta="₹ UPI">₹ UPI</button>
+          <button type="button" data-type="review" role="tab" aria-selected="false" data-en="★ Google Review" data-ta="★ Google ரிவ்யூ">★ Google Review</button>
           <button type="button" data-type="url" role="tab" aria-selected="false" data-en="URL" data-ta="இணையதளம்">URL</button>
           <button type="button" data-type="whatsapp" role="tab" aria-selected="false" data-en="WhatsApp" data-ta="WhatsApp">WhatsApp</button>
           <button type="button" data-type="wifi" role="tab" aria-selected="false" data-en="Wi-Fi" data-ta="Wi-Fi">Wi-Fi</button>
@@ -120,6 +121,7 @@
                 <option value="none">None</option>
                 <option value="auto" selected>Auto (₹ / Icon)</option>
                 <option value="upi">₹ Rupee Badge</option>
+                <option value="review">★ Google Review Badge</option>
                 <option value="wifi">Wi-Fi Badge</option>
                 <option value="wa">WhatsApp Badge</option>
                 <option value="custom">Custom Image…</option>
@@ -197,6 +199,7 @@
       <div class="qr-print-top">
         <span class="qr-print-eyebrow" id="printEyebrow">ACCEPTED HERE</span>
         <h2 id="printTitle">Merchant Name</h2>
+        <div class="qr-print-stars" id="printStars" hidden>★★★★★</div>
         <p id="printSub">upi@bank</p>
       </div>
       <div class="qr-print-qr-wrap">
@@ -218,6 +221,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="../../shared/tool-shell.js"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>

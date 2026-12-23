@@ -291,6 +291,7 @@ details.qr-section .qr-grid-2, details.qr-section .qr-grid-3 { margin-top: 10px;
     color: #059669; border: 1.5px solid #059669; padding: 4px 12px; border-radius: 999px;
   }
   .qr-print-inner h2 { margin: 12px 0 4px; font-size: 28px; color: #0f172a; }
+  .qr-print-stars { font-size: 28px; letter-spacing: 6px; color: #f59e0b; margin: 4px 0 10px; }
   .qr-print-inner p#printSub { margin: 0 0 18px; font-size: 15px; color: #475569; font-weight: 600; word-break: break-all; }
   .qr-print-qr-wrap { display: grid; place-items: center; margin: 0 auto 14px; }
   .qr-print-qr-wrap img { width: 290px; height: auto; max-width: 100%; }
