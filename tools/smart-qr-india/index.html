@@ -1,2 +1,223 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart QR India | JayakumarTech Tools</title><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="../../shared/tool-shell.css">
-</head><body><header><a class="brand" href="../../index.html"><b>QR</b><span>Smart QR India<small>JAYAKUMARTECH TOOLS</small></span></a><nav><a href="../../index.html">← Back to Tools</a><button id="lang">தமிழ்</button><button id="theme">☼</button></nav></header><main><p class="eyebrow">INDIA-READY QR GENERATOR</p><h1>Create QR codes.<br><em>Share instantly.</em></h1><p class="sub">Generate UPI payment, Wi-Fi, contact, website and text QR codes right in your browser.</p><div class="layout"><section class="panel"><div class="tabs" id="types"><button class="active" data-type="upi">UPI</button><button data-type="wifi">Wi-Fi</button><button data-type="contact">Contact</button><button data-type="url">Website</button><button data-type="text">Text</button><button data-type="email">Email</button><button data-type="phone">Phone</button></div><div id="fields"></div><h3>Design options</h3><div class="two"><label>QR color<input id="fg" type="color" value="#111827"></label><label>Background<input id="bg" type="color" value="#ffffff"></label></div><label>Size<select id="size"><option>256</option><option selected>384</option><option>512</option><option>768</option></select></label><button class="primary" id="generate">Generate QR code</button><p id="status" class="status">Enter details to generate your QR code.</p></section><aside class="panel preview"><h2>Your QR code</h2><div class="qrbox" id="qrcode"><div class="placeholder">QR</div></div><div class="actions"><button id="download" disabled>Download PNG</button><button id="copy" disabled>Copy content</button></div><p class="hint">Test your QR code with a phone camera before sharing or printing.</p></aside></div><p class="notice"><b>Privacy first.</b> QR content is processed in your browser. Do not encode confidential passwords or sensitive information.</p></main><footer>© JayakumarTech Tools · MIT License</footer><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="js/app.js"></script><script src="../../shared/tool-shell.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Smart QR India — Free private QR code generator for UPI payments, printable UPI shop standee, Wi-Fi, WhatsApp, vCard contact, URL, email, SMS, phone, and location.">
+  <title>Smart QR India | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header class="qr-topbar">
+    <a class="qr-brand" href="../../index.html">
+      <span class="qr-brand-badge" aria-hidden="true">QR</span>
+      <span class="qr-brand-copy">
+        <strong data-en="Smart QR India" data-ta="ஸ்மார்ட் QR இந்தியா">Smart QR India</strong>
+        <small>JK TOOLS</small>
+      </span>
+    </a>
+    <nav class="qr-nav">
+      <a class="qr-nav-btn" href="../../index.html" data-en="← All Tools" data-ta="← கருவிகள்">← All Tools</a>
+      <button class="qr-nav-btn" id="lang" type="button">தமிழ்</button>
+    </nav>
+  </header>
+
+  <main class="qr-main">
+    <section class="qr-hero">
+      <p class="qr-eyebrow" data-en="INDIA-READY · 100% PRIVATE · LIVE PREVIEW" data-ta="இந்தியாவிற்கு ஏற்றது · 100% தனிப்பட்டது">INDIA-READY · 100% PRIVATE · LIVE PREVIEW</p>
+      <h1 data-en="Create QR codes. Share instantly." data-ta="QR குறியீடுகளை உருவாக்கு. உடனே பகிர்.">Create QR codes. Share instantly.</h1>
+      <p class="qr-sub" data-en="Live UPI payment QRs, printable shop standees, Wi-Fi, WhatsApp, vCard, URLs &amp; more — processed right in your browser with logo, frame &amp; contrast checks." data-ta="UPI கட்டண QR, அச்சிடக்கூடிய கடை standee, Wi-Fi, WhatsApp, தொடர்பு அட்டை மற்றும் இணையதள QR-களை logo, frame மற்றும் contrast check உடன் உடனடியாக உருவாக்குங்கள்.">Live UPI payment QRs, printable shop standees, Wi-Fi, WhatsApp, vCard, URLs &amp; more — processed right in your browser with logo, frame &amp; contrast checks.</p>
+    </section>
+
+    <div class="qr-layout">
+      <!-- Left: Form & Customization -->
+      <section class="qr-panel">
+        <div class="qr-tabs" id="types" role="tablist" aria-label="QR Code Type">
+          <button class="active" type="button" data-type="upi" role="tab" aria-selected="true" data-en="₹ UPI" data-ta="₹ UPI">₹ UPI</button>
+          <button type="button" data-type="url" role="tab" aria-selected="false" data-en="URL" data-ta="இணையதளம்">URL</button>
+          <button type="button" data-type="whatsapp" role="tab" aria-selected="false" data-en="WhatsApp" data-ta="WhatsApp">WhatsApp</button>
+          <button type="button" data-type="wifi" role="tab" aria-selected="false" data-en="Wi-Fi" data-ta="Wi-Fi">Wi-Fi</button>
+          <button type="button" data-type="contact" role="tab" aria-selected="false" data-en="Contact" data-ta="தொடர்பு">Contact</button>
+          <button type="button" data-type="text" role="tab" aria-selected="false" data-en="Text" data-ta="உரை">Text</button>
+          <button type="button" data-type="email" role="tab" aria-selected="false" data-en="Email" data-ta="மின்னஞ்சல்">Email</button>
+          <button type="button" data-type="phone" role="tab" aria-selected="false" data-en="Phone" data-ta="அழைப்பு">Phone</button>
+          <button type="button" data-type="sms" role="tab" aria-selected="false" data-en="SMS" data-ta="SMS">SMS</button>
+          <button type="button" data-type="geo" role="tab" aria-selected="false" data-en="Location" data-ta="இடம்">Location</button>
+        </div>
+
+        <div id="fields" class="qr-fields"></div>
+
+        <!-- Quick UPI Amount Chips (shown only in UPI mode) -->
+        <div id="upiPresets" class="qr-chip-row" aria-label="Quick UPI amounts">
+          <span class="qr-chip-label" data-en="Quick ₹:" data-ta="வேக ₹:">Quick ₹:</span>
+          <button type="button" data-amt="">Any</button>
+          <button type="button" data-amt="50">₹50</button>
+          <button type="button" data-amt="100">₹100</button>
+          <button type="button" data-amt="200">₹200</button>
+          <button type="button" data-amt="500">₹500</button>
+          <button type="button" data-amt="1000">₹1,000</button>
+          <button type="button" data-amt="2000">₹2,000</button>
+        </div>
+
+        <hr class="qr-divider">
+
+        <details class="qr-section" open>
+          <summary data-en="Style, Logo &amp; Frame" data-ta="வண்ணம், Logo &amp; Frame">Style, Logo &amp; Frame</summary>
+
+          <div class="qr-presets" aria-label="Color presets">
+            <span class="qr-chip-label" data-en="Theme:" data-ta="நிறம்:">Theme:</span>
+            <button type="button" data-fg="#0f172a" data-bg="#ffffff" title="Classic Black"><i style="background:#0f172a"></i></button>
+            <button type="button" data-fg="#1d4ed8" data-bg="#ffffff" title="Royal Blue"><i style="background:#1d4ed8"></i></button>
+            <button type="button" data-fg="#047857" data-bg="#ffffff" title="Emerald"><i style="background:#047857"></i></button>
+            <button type="button" data-fg="#5b21b6" data-bg="#ffffff" title="UPI Purple"><i style="background:#5b21b6"></i></button>
+            <button type="button" data-fg="#b91c1c" data-bg="#ffffff" title="Crimson"><i style="background:#b91c1c"></i></button>
+            <button type="button" data-fg="#111827" data-bg="#fef3c7" title="Warm Gold"><i style="background:#d97706"></i></button>
+          </div>
+
+          <div class="qr-grid-2">
+            <label class="qr-field"><span data-en="QR Color" data-ta="QR நிறம்">QR Color</span><input id="fg" type="color" value="#0f172a"></label>
+            <label class="qr-field"><span data-en="Background" data-ta="பின்னணி நிறம்">Background</span><input id="bg" type="color" value="#ffffff"></label>
+          </div>
+
+          <div class="qr-grid-3">
+            <label class="qr-field">
+              <span data-en="Export Size" data-ta="அளவு (px)">Export Size</span>
+              <select id="size">
+                <option value="256">256 × 256</option>
+                <option value="512" selected>512 × 512</option>
+                <option value="768">768 × 768</option>
+                <option value="1024">1024 × 1024 (Print)</option>
+              </select>
+            </label>
+            <label class="qr-field">
+              <span data-en="Quiet Zone" data-ta="ஓர இடைவெளி">Quiet Zone</span>
+              <select id="margin">
+                <option value="16">Small</option>
+                <option value="32" selected>Medium</option>
+                <option value="48">Large (Print)</option>
+              </select>
+            </label>
+            <label class="qr-field">
+              <span data-en="Error Correction" data-ta="பிழை திருத்தம்">Error Correction</span>
+              <select id="ecc">
+                <option value="L">L (7% · Simple)</option>
+                <option value="M">M (15% · Normal)</option>
+                <option value="Q">Q (25% · Strong)</option>
+                <option value="H" selected>H (30% · Logo Ready)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="qr-grid-2">
+            <label class="qr-field">
+              <span data-en="Center Badge / Logo" data-ta="மைய Logo / சின்னம்">Center Badge / Logo</span>
+              <select id="badge">
+                <option value="none">None</option>
+                <option value="auto" selected>Auto (₹ / Icon)</option>
+                <option value="upi">₹ Rupee Badge</option>
+                <option value="wifi">Wi-Fi Badge</option>
+                <option value="wa">WhatsApp Badge</option>
+                <option value="custom">Custom Image…</option>
+              </select>
+            </label>
+            <label class="qr-field">
+              <span data-en="Frame Caption (optional)" data-ta="கீழ் தலைப்பு (விருப்பம்)">Frame Caption (optional)</span>
+              <input id="caption" type="text" maxlength="42" placeholder="e.g. Scan to Pay">
+            </label>
+          </div>
+
+          <div id="logoUploadWrap" class="qr-logo-upload" hidden>
+            <input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            <button id="clearLogo" type="button" class="qr-btn qr-btn-secondary qr-btn-sm" data-en="Clear Logo" data-ta="Logo நீக்கு">Clear Logo</button>
+          </div>
+        </details>
+
+        <div class="qr-form-actions">
+          <button class="qr-btn qr-btn-primary" id="generate" type="button" data-en="Regenerate QR" data-ta="QR உருவாக்கு">Regenerate QR</button>
+          <button class="qr-btn qr-btn-secondary" id="resetBtn" type="button" data-en="Reset" data-ta="மீட்டமை">Reset</button>
+        </div>
+
+        <p id="status" class="qr-status" role="status"></p>
+      </section>
+
+      <!-- Right: Live Preview & Export -->
+      <aside class="qr-panel qr-preview">
+        <div class="qr-preview-head">
+          <h2 data-en="Live Preview" data-ta="நேரடி முன்னோட்டம்">Live Preview</h2>
+          <span id="contrastBadge" class="qr-badge" hidden>Good contrast</span>
+        </div>
+
+        <div class="qr-box" id="qrBox">
+          <canvas id="previewCanvas" width="512" height="512" hidden></canvas>
+          <div id="qrPlaceholder" class="qr-placeholder">
+            <strong>QR</strong>
+            <span data-en="Start typing to see your QR live" data-ta="தட்டச்சு செய்ததும் QR உடனே தோன்றும்">Start typing to see your QR live</span>
+          </div>
+        </div>
+
+        <div class="qr-actions">
+          <button id="download" class="qr-btn qr-btn-primary" type="button" disabled data-en="↓ Download PNG" data-ta="↓ PNG பதிவிறக்கு">↓ Download PNG</button>
+          <button id="printStandee" class="qr-btn qr-btn-accent" type="button" disabled data-en="Print Standee" data-ta="Standee அச்சிடு">Print Standee</button>
+          <button id="copy" class="qr-btn qr-btn-secondary" type="button" disabled data-en="Copy Data" data-ta="நகலெடு">Copy Data</button>
+          <button id="shareBtn" class="qr-btn qr-btn-secondary" type="button" disabled data-en="Share" data-ta="பகிர்">Share</button>
+        </div>
+
+        <details class="qr-payload-wrap" id="payloadWrap" hidden>
+          <summary data-en="Encoded Payload" data-ta="உள்ளடக்கத் தரவு">Encoded Payload</summary>
+          <pre id="payloadText"></pre>
+        </details>
+
+        <p class="qr-hint" data-en="Always test scan your QR with a phone camera before printing stickers or standees." data-ta="அச்சிடும் முன் உங்கள் மொபைல் கேமரா மூலம் ஒருமுறை scan செய்து சரிபாருங்கள்.">Always test scan your QR with a phone camera before printing stickers or standees.</p>
+      </aside>
+    </div>
+
+    <!-- Saved Recent History -->
+    <section class="qr-panel qr-history-panel">
+      <div class="qr-preview-head">
+        <h2 data-en="Recent QR Codes" data-ta="சமீபத்திய QR குறியீடுகள்">Recent QR Codes</h2>
+        <button id="clearHistory" class="qr-btn qr-btn-secondary qr-btn-sm" type="button" data-en="Clear All" data-ta="அனைத்தையும் நீக்கு">Clear All</button>
+      </div>
+      <div id="historyList" class="qr-history-list"></div>
+    </section>
+
+    <p class="qr-notice">
+      <strong data-en="Privacy First." data-ta="தனியுரிமை முதன்மை.">Privacy First.</strong>
+      <span data-en="All QR codes, logos, and history stay 100% in your browser. Nothing is uploaded to any server." data-ta="அனைத்து QR குறியீடுகளும் logo-க்களும் உங்கள் உலாவியிலேயே சேமிக்கப்படுகின்றன. எதுவும் server-க்கு அனுப்பப்படுவதில்லை.">All QR codes, logos, and history stay 100% in your browser. Nothing is uploaded to any server.</span>
+    </p>
+  </main>
+
+  <!-- Printable Standee / Tent Card Area (visible in @media print) -->
+  <section id="printCard" class="qr-print-card" aria-hidden="true">
+    <div class="qr-print-inner">
+      <div class="qr-print-top">
+        <span class="qr-print-eyebrow" id="printEyebrow">ACCEPTED HERE</span>
+        <h2 id="printTitle">Merchant Name</h2>
+        <p id="printSub">upi@bank</p>
+      </div>
+      <div class="qr-print-qr-wrap">
+        <img id="printQrImg" alt="Printable QR Code">
+      </div>
+      <div class="qr-print-amount" id="printAmount" hidden>₹0.00</div>
+      <p class="qr-print-caption" id="printCaption">Scan to Pay with any UPI App</p>
+      <div class="qr-print-apps">
+        <span>GPay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span><span>Any UPI</span>
+      </div>
+      <small class="qr-print-foot">Generated with JK Tools · Smart QR India</small>
+    </div>
+  </section>
+
+  <!-- Hidden render container for qrcodejs -->
+  <div id="qrHidden" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"></div>
+
+  <footer class="qr-footer">© <span id="yr"></span> JK Tools · MIT License</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
