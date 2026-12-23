@@ -70,16 +70,79 @@ html[lang="ta"] .ik-hero h1 { line-height: 1.28; letter-spacing: -0.01em; }
 .ik-upload-copy strong { display: block; font-size: 15px; }
 .ik-upload-copy span { display: block; font-size: 12.5px; color: var(--jt-text-muted); }
 
-/* Tabs */
-.ik-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; max-width: 100%; }
-.ik-tabs button {
-  padding: 9px 14px; border-radius: 10px; font: 700 13px/1 inherit;
-  background: var(--jt-surface, #111827); color: var(--jt-text);
-  border: 1px solid var(--jt-border); cursor: pointer;
+/* Step 1: Tool Hub Grid (iLovePDF / iLoveIMG style) */
+.ik-hub-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 16px;
 }
-.ik-tabs button.active {
-  background: linear-gradient(135deg, #8b5cf6, #38bdf8);
-  color: #fff; border-color: transparent;
+.ik-hub-bar input[type="search"] {
+  flex: 1; min-width: 200px; max-width: 420px;
+  padding: 11px 14px; border-radius: 12px;
+  border: 1px solid var(--jt-border); background: var(--jt-surface);
+  color: var(--jt-text); font: 500 14px/1.3 inherit; outline: none;
+}
+.ik-hub-bar input[type="search"]:focus { border-color: #a78bfa; }
+.ik-hub-badge {
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: rgba(139, 92, 246, 0.16); color: #c4b5fd;
+}
+:root[data-theme="light"] .ik-hub-badge { color: #5b21b6; }
+
+.ik-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+.ik-tool-card {
+  display: grid; gap: 7px; text-align: left; align-content: start;
+  padding: 18px; border-radius: 16px; cursor: pointer;
+  background: var(--jt-surface, #111827);
+  border: 1px solid var(--jt-border, rgba(148, 163, 184, 0.18));
+  color: var(--jt-text); transition: transform .14s, border-color .14s, background .14s;
+}
+.ik-tool-card:hover {
+  transform: translateY(-2px);
+  border-color: #a78bfa;
+  background: var(--jt-surface-2, #1a2438);
+}
+.ik-tool-card strong { font-size: 15.5px; line-height: 1.25; }
+.ik-tool-card small { font-size: 12.5px; line-height: 1.45; color: var(--jt-text-muted); }
+.ik-card-ic {
+  width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+  font-size: 19px; font-weight: 800; margin-bottom: 4px;
+}
+.ik-ic-purple { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
+.ik-ic-blue { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+.ik-ic-green { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+.ik-ic-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+.ik-ic-pink { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
+.ik-ic-cyan { background: rgba(6, 182, 212, 0.18); color: #67e8f9; }
+.ik-ic-teal { background: rgba(20, 184, 166, 0.18); color: #5eead4; }
+.ik-ic-indigo { background: rgba(99, 102, 241, 0.18); color: #a5b4fc; }
+:root[data-theme="light"] .ik-ic-purple { color: #6d28d9; }
+:root[data-theme="light"] .ik-ic-blue { color: #0369a1; }
+:root[data-theme="light"] .ik-ic-green { color: #047857; }
+:root[data-theme="light"] .ik-ic-amber { color: #b45309; }
+:root[data-theme="light"] .ik-ic-pink { color: #be123c; }
+:root[data-theme="light"] .ik-ic-cyan { color: #0e7490; }
+:root[data-theme="light"] .ik-ic-teal { color: #0f766e; }
+:root[data-theme="light"] .ik-ic-indigo { color: #4338ca; }
+
+/* Step 2: Focused Tool Header */
+.ik-step-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.ik-step-pill {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.12em;
+  padding: 5px 11px; border-radius: 999px;
+  background: rgba(139, 92, 246, 0.16); color: #c4b5fd;
+}
+:root[data-theme="light"] .ik-step-pill { color: #5b21b6; }
+.ik-tool-title { margin-bottom: 16px; }
+.ik-tool-title h1 {
+  margin: 0 0 6px; font-family: "Manrope", "Noto Sans Tamil", sans-serif;
+  font-size: clamp(24px, 4vw, 34px); line-height: 1.15;
 }
 
 /* Workspace Layout */

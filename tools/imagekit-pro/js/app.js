@@ -64,25 +64,73 @@
   // Clipboard paste support (Ctrl+V)
   document.addEventListener('paste', e => {
     const pasted = [...(e.clipboardData?.items || [])].filter(it => it.type.startsWith('image/')).map(it => it.getAsFile()).filter(Boolean);
-    if (pasted.length) addFiles(pasted);
+    if (pasted.length) {
+      if ($('toolScreen').hidden) openTool('compress');
+      addFiles(pasted);
+    }
   });
 
-  // Tabs
-  document.querySelectorAll('.ik-tabs button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.tab;
-      document.querySelectorAll('.ik-tabs button').forEach(b => {
-        const on = b === btn;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
-      ['export', 'crop', 'edit', 'watermark'].forEach(p => { $('panel-' + p).hidden = p !== target; });
+  // Step 1 (Hub) -> Step 2 (Focused Tool Screen)
+  const toolMeta = {
+    compress: { en: 'Compress Image', ta: 'பட அளவைக் குறை', descEn: 'Shrink to exact Target KB (50 / 100 / 200 KB) or quality slider.', descTa: 'Target KB (50 / 100 / 200 KB) அல்லது தரம் மூலம் குறை.', panel: 'export', showTarget: true },
+    resize: { en: 'Resize Image', ta: 'அளவு மாற்று', descEn: 'Exact px, % scale, or YouTube / Instagram / WhatsApp presets.', descTa: 'px, % அல்லது YouTube / Instagram / WhatsApp அளவுகள்.', panel: 'crop', block: 'resize' },
+    crop: { en: 'Crop Image', ta: 'படத்தை வெட்டு', descEn: '1-click 1:1, 4:3, 16:9, 9:16, 3:2 center crop or exact X/Y.', descTa: '1:1, 4:3, 16:9, 9:16, 3:2 அல்லது துல்லியமான X/Y Crop.', panel: 'crop', block: 'crop' },
+    convert: { en: 'Convert Format', ta: 'வடிவம் மாற்று', descEn: 'Switch cleanly between WebP, JPG, and PNG with live preview.', descTa: 'WebP, JPG, PNG இடையே உடனடியாக மாற்றவும்.', panel: 'export', showTarget: false },
+    filters: { en: 'Filters & Adjust', ta: 'Filters & வண்ணம்', descEn: 'Brightness, contrast, saturation, blur, B&W, Sepia & Vivid.', descTa: 'பிரகாசம், வேறுபாடு, B&W, Sepia & Vivid filters.', panel: 'edit', block: 'filters' },
+    rotate: { en: 'Rotate & Flip', ta: 'சுழற்று & திருப்பு', descEn: 'Turn 90° left/right or mirror horizontally & vertically.', descTa: '90° சுழற்றவும் அல்லது கிடைமட்டம்/செங்குத்தாக திருப்பவும்.', panel: 'edit', block: 'rotate' },
+    watermark: { en: 'Watermark Image', ta: 'Watermark சேர்', descEn: 'Add custom text, color, opacity, or diagonal tiled protection.', descTa: 'எழுத்து, நிறம், opacity அல்லது diagonal watermark சேர்.', panel: 'watermark' },
+    batch: { en: 'Batch ZIP Export', ta: 'Batch ZIP பதிவிறக்கம்', descEn: 'Process multiple images at once and download as one ZIP.', descTa: 'பல படங்களை ஒரே நேரத்தில் மாற்றி ZIP-ஆக பதிவிறக்கு.', panel: 'export', showTarget: true }
+  };
+  let currentToolKey = 'compress';
+
+  function updateToolHeader() {
+    const m = toolMeta[currentToolKey] || toolMeta.compress;
+    $('activeToolTitle').textContent = lang === 'ta' ? m.ta : m.en;
+    $('activeToolDesc').textContent = lang === 'ta' ? m.descTa : m.descEn;
+  }
+
+  function openTool(key) {
+    currentToolKey = toolMeta[key] ? key : 'compress';
+    const m = toolMeta[currentToolKey];
+    $('hubScreen').hidden = true;
+    $('toolScreen').hidden = false;
+    ['export', 'crop', 'edit', 'watermark'].forEach(p => { $('panel-' + p).hidden = p !== m.panel; });
+    $('targetKbGroup').hidden = m.panel === 'export' && m.showTarget === false;
+    $('resizeBlock').hidden = m.panel === 'crop' && m.block !== 'resize';
+    $('cropBlock').hidden = m.panel === 'crop' && m.block !== 'crop';
+    $('filtersBlock').hidden = m.panel === 'edit' && m.block !== 'filters';
+    $('rotateBlock').hidden = m.panel === 'edit' && m.block !== 'rotate';
+    updateToolHeader();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  $('hubGrid').addEventListener('click', e => {
+    const card = e.target.closest('[data-open]');
+    if (card) openTool(card.dataset.open);
+  });
+  $('backToHub').addEventListener('click', () => {
+    $('toolScreen').hidden = true;
+    $('hubScreen').hidden = false;
+    updateHubBadge();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  $('hubSearch').addEventListener('input', () => {
+    const q = $('hubSearch').value.trim().toLowerCase();
+    document.querySelectorAll('#hubGrid .ik-tool-card').forEach(card => {
+      card.hidden = q ? !card.textContent.toLowerCase().includes(q) : false;
     });
   });
+
+  function updateHubBadge() {
+    const b = $('hubQueueBadge');
+    b.hidden = !items.length;
+    b.textContent = lang === 'ta' ? `${items.length} படங்கள் தயார்` : `${items.length} image${items.length > 1 ? 's' : ''} loaded`;
+  }
 
   function renderQueue() {
     const wrap = $('queue');
     wrap.innerHTML = '';
+    updateHubBadge();
     items.forEach((it, i) => {
       const row = document.createElement('div');
       row.className = 'ik-q-item' + (i === active ? ' active' : '');
@@ -97,6 +145,7 @@
         ev.stopPropagation();
         URL.revokeObjectURL(it.url);
         items.splice(i, 1);
+        updateHubBadge();
         if (!items.length) {
           $('app').hidden = true;
           return;
@@ -504,6 +553,8 @@
     document.querySelectorAll('[data-en]').forEach(el => {
       el.textContent = lang === 'ta' ? el.dataset.ta : el.dataset.en;
     });
+    updateToolHeader();
+    updateHubBadge();
   }
   $('langBtn').addEventListener('click', () => {
     lang = lang === 'en' ? 'ta' : 'en';
