@@ -1,2 +1,210 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pocket Finance | JayakumarTech Tools</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="../../shared/tool-shell.css">
-</head><body><header><a href="../../index.html">← Back to JayakumarTech Tools</a><b>₹ Pocket Finance</b><button id="theme">☼</button></header><main><section class="hero"><div><small>PRIVATE • LOCAL-FIRST</small><h1>Know where<br><em>your money goes.</em></h1><p>Track income, expenses, budgets and savings.</p></div><label>Month<input id="month" type="month"></label></section><section class="stats"><article>Income<strong id="income">₹0</strong></article><article>Expenses<strong id="expenses">₹0</strong></article><article>Balance<strong id="balance">₹0</strong></article><article>Savings rate<strong id="rate">0%</strong></article></section><section class="cols"><article class="panel"><h2>New transaction</h2><form id="entry"><div class="toggle"><label><input type="radio" name="type" value="expense" checked> Expense</label><label><input type="radio" name="type" value="income"> Income</label></div><label>Description<input id="desc" required maxlength="70" placeholder="Petrol, Salary..."></label><div class="two"><label>Amount ₹<input id="amount" type="number" min=".01" step=".01" required></label><label>Date<input id="date" type="date" required></label></div><div class="two"><label>Category<select id="category"><option>Food</option><option>Transport</option><option>Home</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Education</option><option>Salary</option><option>Business</option><option>Other</option></select></label><label>Payment<select id="payment"><option>UPI</option><option>Cash</option><option>Bank</option><option>Card</option><option>Other</option></select></label></div><button class="primary">＋ Add transaction</button></form></article><article class="panel"><h2>Category budgets</h2><form id="budget" class="budget"><label>Category<select id="bcat"><option>Food</option><option>Transport</option><option>Home</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Education</option><option>Other</option></select></label><label>Limit ₹<input id="blimit" type="number" min="1" required></label><button class="secondary">Set budget</button></form><div id="budgets"></div></article></section><article class="panel"><div class="head"><h2>Transactions</h2><input id="search" placeholder="Search"><button id="export" class="secondary">Export CSV</button></div><div class="table"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></article><p class="note">Data is saved only in this browser on this device. Export CSV backups regularly. Clearing browser data may erase entries.</p></main><script src="js/app.js"></script><script src="../../shared/tool-shell.js"></script></body></html>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Track income, expenses, budgets, and savings locally in your browser with Pocket Finance by JK Tools.">
+  <title>Pocket Finance | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header>
+    <a href="../../index.html">← Back to JK Tools</a>
+    <b>₹ Pocket Finance</b>
+    <button id="theme" type="button" aria-label="Toggle theme">☾</button>
+  </header>
+
+  <main class="pf-shell">
+    <section class="pf-hero">
+      <div>
+        <span class="pf-eyebrow"><i aria-hidden="true"></i> PRIVATE · LOCAL-FIRST</span>
+        <h1>Pocket <em>Finance.</em></h1>
+        <p>Track income, expenses, monthly budgets, and savings — stored safely in your browser.</p>
+      </div>
+      <div class="pf-month-wrap">
+        <label for="month">Selected month</label>
+        <div class="pf-month-nav">
+          <button type="button" id="prevMonth" class="pf-icon-btn" aria-label="Previous month">‹</button>
+          <input id="month" type="month" aria-label="Select month">
+          <button type="button" id="nextMonth" class="pf-icon-btn" aria-label="Next month">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-stats" aria-label="Monthly summary">
+      <article class="stat-card is-income">
+        <span class="stat-label">Income</span>
+        <strong id="income">₹0.00</strong>
+        <small id="incomeCount">0 entries</small>
+      </article>
+      <article class="stat-card is-expense">
+        <span class="stat-label">Expenses</span>
+        <strong id="expenses">₹0.00</strong>
+        <small id="expenseCount">0 entries</small>
+      </article>
+      <article class="stat-card is-balance">
+        <span class="stat-label">Net balance</span>
+        <strong id="balance">₹0.00</strong>
+        <small id="balanceHint">For selected month</small>
+      </article>
+      <article class="stat-card is-rate">
+        <span class="stat-label">Savings rate</span>
+        <strong id="rate">0%</strong>
+        <small id="rateHint">Of monthly income</small>
+      </article>
+    </section>
+
+    <section class="pf-grid">
+      <article class="pf-panel">
+        <div class="pf-panel-head">
+          <h2>New transaction</h2>
+          <span class="pf-chip">INR ₹</span>
+        </div>
+        <form id="entry">
+          <div class="pf-segmented" role="radiogroup" aria-label="Transaction type">
+            <label class="seg-option is-expense">
+              <input type="radio" name="type" value="expense" checked>
+              <span>− Expense</span>
+            </label>
+            <label class="seg-option is-income">
+              <input type="radio" name="type" value="income">
+              <span>+ Income</span>
+            </label>
+          </div>
+          <label class="pf-field">
+            <span>Description</span>
+            <input id="desc" required maxlength="70" placeholder="e.g. Groceries, Tea, Salary…">
+          </label>
+          <div class="pf-two">
+            <label class="pf-field">
+              <span>Amount (₹)</span>
+              <input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required>
+            </label>
+            <label class="pf-field">
+              <span>Date</span>
+              <input id="date" type="date" required>
+            </label>
+          </div>
+          <div class="pf-two">
+            <label class="pf-field">
+              <span>Category</span>
+              <select id="category">
+                <option>Food</option>
+                <option>Transport</option>
+                <option>Home</option>
+                <option>Bills</option>
+                <option>Shopping</option>
+                <option>Health</option>
+                <option>Education</option>
+                <option>Salary</option>
+                <option>Business</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="pf-field">
+              <span>Payment mode</span>
+              <select id="payment">
+                <option>UPI</option>
+                <option>Cash</option>
+                <option>Bank</option>
+                <option>Card</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+          <button class="pf-btn pf-btn-primary" type="submit">＋ Add transaction</button>
+        </form>
+      </article>
+
+      <div class="pf-right-stack">
+        <article class="pf-panel">
+          <div class="pf-panel-head">
+            <h2>Spending breakdown</h2>
+            <span class="pf-chip" id="chartTotal">₹0.00</span>
+          </div>
+          <div id="breakdown" class="pf-breakdown">
+            <p class="pf-empty">Add expenses this month to see your category chart.</p>
+          </div>
+        </article>
+
+        <article class="pf-panel">
+          <div class="pf-panel-head">
+            <h2>Category budgets</h2>
+            <span class="pf-chip" id="budgetCount">0 active</span>
+          </div>
+          <form id="budget" class="pf-budget-form">
+            <label class="pf-field">
+              <span>Category</span>
+              <select id="bcat">
+                <option>Food</option>
+                <option>Transport</option>
+                <option>Home</option>
+                <option>Bills</option>
+                <option>Shopping</option>
+                <option>Health</option>
+                <option>Education</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="pf-field">
+              <span>Monthly limit (₹)</span>
+              <input id="blimit" type="number" min="1" step="1" inputmode="numeric" placeholder="5000" required>
+            </label>
+            <button class="pf-btn pf-btn-secondary" type="submit">Set budget</button>
+          </form>
+          <div id="budgets" class="pf-budgets"></div>
+        </article>
+      </div>
+    </section>
+
+    <article class="pf-panel pf-tx-panel">
+      <div class="pf-tx-head">
+        <div>
+          <h2>Transactions</h2>
+          <p class="pf-sub" id="txCount">0 entries this month</p>
+        </div>
+        <div class="pf-tx-tools">
+          <div class="pf-filter-tabs" id="typeFilter" role="group" aria-label="Filter transactions by type">
+            <button type="button" data-filter="all" class="active" aria-pressed="true">All</button>
+            <button type="button" data-filter="expense" aria-pressed="false">Expense</button>
+            <button type="button" data-filter="income" aria-pressed="false">Income</button>
+          </div>
+          <input id="search" type="search" placeholder="Search…" aria-label="Search transactions">
+          <button id="export" class="pf-btn pf-btn-secondary pf-btn-sm" type="button">Export CSV</button>
+          <button id="backupJson" class="pf-btn pf-btn-secondary pf-btn-sm" type="button" title="Download full JSON backup">Backup</button>
+          <label class="pf-btn pf-btn-secondary pf-btn-sm pf-file-btn" title="Restore from JSON backup">
+            Restore
+            <input id="restoreJson" type="file" accept=".json,application/json" hidden>
+          </label>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th class="num">Amount</th>
+              <th aria-label="Actions"></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <p class="pf-note">Data is saved locally in your browser (<code>localStorage</code>) on this device. Nothing is uploaded. Use Backup/Export CSV regularly before clearing browser data.</p>
+  </main>
+
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
