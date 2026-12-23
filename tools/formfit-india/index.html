@@ -1,2 +1,125 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FormFit India | JayakumarTech Tools</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="../../shared/tool-shell.css">
-</head><body><header><b>FF</b><strong>FormFit India <small>JAYAKUMARTECH TOOLS</small></strong><nav><button id="lang">தமிழ்</button><button id="theme">◐</button></nav></header><div style="padding:12px 16px"><a href="../../index.html" style="display:inline-block;padding:10px 16px;border:1px solid #64748b;border-radius:10px;color:inherit;text-decoration:none;font-weight:600">← Back to JayakumarTech Tools</a></div><main><p class="eyebrow">INDIA FORM PHOTO TOOLKIT</p><h1 data-en="Get your photo form-ready." data-ta="உங்கள் புகைப்படத்தை விண்ணப்பத்திற்குத் தயார் செய்யுங்கள்.">Get your photo form-ready.</h1><p class="muted">Resize, crop and export photos or signatures. Processing stays in your browser.</p><div class="notice">🔒 Privacy first — images are not uploaded to a server.</div><section><article><h2>1. Choose preset</h2><div id="presets"></div><h2>2. Add image</h2><input id="file" type="file" accept="image/*"><div class="fields"><label>Width (px)<input id="w" type="number" value="413"></label><label>Height (px)<input id="h" type="number" value="531"></label><label>Format<select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label><label>Quality<input id="q" type="range" min="30" max="100" value="90"></label><label>Background<select id="bg"><option value="white">White</option><option value="#dbeafe">Light blue</option><option value="original">Keep original</option></select></label></div><button id="export" disabled>Export image</button><button id="sheet" disabled>Make 4×6 photo sheet</button><p id="status">Choose an image to begin.</p></article><article><h2>Live preview</h2><div class="preview"><canvas id="c"></canvas><span id="empty">Your preview appears here</span></div><p class="muted" id="meta">No image selected</p><p class="hint">Preset sizes are starting points only. Always follow the exact requirements of the form or portal.</p></article></section></main><footer>© JayakumarTech · MIT License</footer><script src="js/app.js"></script><script src="../../shared/tool-shell.js"></script></body></html>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Prepare passport photos, exam photos (TNPSC, SSC, UPSC, NEET, PAN), and signatures right in your browser with target KB compression, crop/zoom, Name & Date strip, and 4x6 printable sheets.">
+  <title>FormFit India | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header>
+    <a href="../../index.html">← JK Tools</a>
+    <button id="lang" type="button">தமிழ்</button>
+    <button id="theme" type="button" aria-label="Toggle theme">☾</button>
+  </header>
+
+  <main class="ff-shell">
+    <section class="ff-hero">
+      <span class="ff-eyebrow"><i aria-hidden="true"></i> <span data-en="INDIA FORM PHOTO &amp; SIGNATURE STUDIO" data-ta="இந்திய விண்ணப்ப புகைப்படம் &amp; கையொப்பக் கருவி">INDIA FORM PHOTO &amp; SIGNATURE STUDIO</span></span>
+      <h1 data-en="Get your photo form-ready." data-ta="உங்கள் புகைப்படத்தை விண்ணப்பத்திற்குத் தயார் செய்யுங்கள்.">Get your photo form-ready.</h1>
+      <p data-en="Resize, crop, compress to exact KB limits, add Name &amp; Date strip, and create 4×6 photo sheets — 100% private in your browser." data-ta="அளவு மாற்றி, வெட்டி, துல்லியமான KB அளவுக்குச் சுருக்கி, பெயர்/தேதி சேர்த்து 4×6 sheet உருவாக்குங்கள் — 100% உங்கள் உலாவியிலேயே.">Resize, crop, compress to exact KB limits, add Name &amp; Date strip, and create 4×6 photo sheets — 100% private in your browser.</p>
+    </section>
+
+    <section class="ff-grid">
+      <!-- Left: Controls -->
+      <div class="ff-controls">
+        <article class="ff-panel">
+          <div class="ff-panel-head">
+            <h2 data-en="1. Choose preset" data-ta="1. அளவைத் தேர்வு செய்">1. Choose preset</h2>
+            <span class="ff-chip" id="presetBadge">Passport</span>
+          </div>
+          <div id="presets" class="ff-presets"></div>
+        </article>
+
+        <article class="ff-panel">
+          <div class="ff-panel-head">
+            <h2 data-en="2. Upload photo or signature" data-ta="2. புகைப்படம் / கையொப்பம் சேர்">2. Upload photo or signature</h2>
+            <span class="ff-chip" id="sourceMeta">No file</span>
+          </div>
+          <label class="ff-drop" id="dropZone">
+            <input id="file" type="file" accept="image/*" hidden>
+            <strong data-en="Tap to select image or drag &amp; drop" data-ta="படத்தைத் தேர்ந்தெடுக்கத் தொடவும்">Tap to select image or drag &amp; drop</strong>
+            <small data-en="JPG, PNG, WebP · never uploaded to any server" data-ta="JPG, PNG, WebP · உங்கள் சாதனத்தை விட்டு வெளியேறாது">JPG, PNG, WebP · never uploaded to any server</small>
+          </label>
+
+          <div class="ff-fields">
+            <label class="ff-field"><span data-en="Width (px)" data-ta="அகலம் (px)">Width (px)</span><input id="w" type="number" min="10" max="5000" value="413"></label>
+            <label class="ff-field"><span data-en="Height (px)" data-ta="உயரம் (px)">Height (px)</span><input id="h" type="number" min="10" max="5000" value="531"></label>
+            <label class="ff-field"><span data-en="Target max size (KB)" data-ta="இலக்கு அதிகபட்ச அளவு (KB)">Target max size (KB)</span><input id="targetKb" type="number" min="5" max="2048" value="50" placeholder="e.g. 50"></label>
+            <label class="ff-field"><span data-en="Format" data-ta="வடிவம்">Format</span>
+              <select id="fmt">
+                <option value="image/jpeg">JPG (Recommended)</option>
+                <option value="image/png">PNG</option>
+              </select>
+            </label>
+            <label class="ff-field"><span data-en="Fit mode" data-ta="பொருத்து முறை">Fit mode</span>
+              <select id="fitMode">
+                <option value="cover">Fill &amp; Crop</option>
+                <option value="contain">Fit Full Image</option>
+              </select>
+            </label>
+            <label class="ff-field"><span data-en="Background" data-ta="பின்னணி">Background</span>
+              <select id="bg">
+                <option value="#ffffff">White</option>
+                <option value="#dbeafe">Light blue</option>
+                <option value="#f1f5f9">Light grey</option>
+                <option value="original">Keep original</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="ff-sliders">
+            <label class="ff-slider"><span data-en="Zoom" data-ta="பெரிதாக்கு">Zoom</span><output id="zoomOut">100%</output><input id="zoom" type="range" min="100" max="260" value="100"></label>
+            <label class="ff-slider"><span data-en="Move Left / Right" data-ta="இடது / வலது">Move Left / Right</span><output id="panXOut">0</output><input id="panX" type="range" min="-100" max="100" value="0"></label>
+            <label class="ff-slider"><span data-en="Move Up / Down" data-ta="மேல் / கீழ்">Move Up / Down</span><output id="panYOut">0</output><input id="panY" type="range" min="-100" max="100" value="0"></label>
+            <label class="ff-slider"><span data-en="Quality" data-ta="தரம்">Quality</span><output id="qOut">90%</output><input id="q" type="range" min="25" max="100" value="90"></label>
+          </div>
+
+          <div class="ff-extras">
+            <label class="ff-check"><input id="sigEnhance" type="checkbox"> <span data-en="Signature clean mode (crisp dark ink on white)" data-ta="கையொப்பம் சுத்திகரிப்பு (வெள்ளைப் பின்னணி)">Signature clean mode (crisp dark ink on white)</span></label>
+            <label class="ff-check"><input id="useStrip" type="checkbox"> <span data-en="Add Name &amp; Date strip at bottom" data-ta="கீழே பெயர் &amp; தேதி சேர்">Add Name &amp; Date strip at bottom</span></label>
+            <div id="stripFields" class="ff-fields" hidden>
+              <label class="ff-field"><span data-en="Full name" data-ta="முழுப் பெயர்">Full name</span><input id="stripName" maxlength="40" placeholder="e.g. K. ARUN KUMAR"></label>
+              <label class="ff-field"><span data-en="Date of photo" data-ta="புகைப்படத் தேதி">Date of photo</span><input id="stripDate" maxlength="20" placeholder="e.g. 23-12-2026"></label>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Right: Sticky Live Preview & Export -->
+      <aside class="ff-preview-col">
+        <article class="ff-panel ff-sticky">
+          <div class="ff-panel-head">
+            <h2 data-en="Live preview" data-ta="நேரடி முன்னோட்டம்">Live preview</h2>
+            <span class="ff-chip ff-size-chip" id="estSize">— KB</span>
+          </div>
+          <div class="ff-preview-box">
+            <canvas id="c"></canvas>
+            <div id="empty" class="ff-empty">
+              <strong data-en="Your preview appears here" data-ta="முன்னோட்டம் இங்கே தெரியும்">Your preview appears here</strong>
+              <small data-en="Upload a photo or signature to begin" data-ta="தொடங்க ஒரு படத்தைத் தேர்ந்தெடுக்கவும்">Upload a photo or signature to begin</small>
+            </div>
+          </div>
+          <p class="ff-meta" id="meta">No image selected</p>
+          <div class="ff-actions">
+            <button id="export" class="ff-btn ff-btn-primary" type="button" disabled data-en="Download Form-Ready Image ↓" data-ta="படத்தை பதிவிறக்கம் செய் ↓">Download Form-Ready Image ↓</button>
+            <button id="sheet" class="ff-btn ff-btn-secondary" type="button" disabled data-en="Create 4×6 Print Sheet (12 photos)" data-ta="4×6 அச்சு Sheet உருவாக்கு">Create 4×6 Print Sheet (12 photos)</button>
+            <button id="resetCrop" class="ff-btn ff-btn-secondary" type="button" disabled data-en="Reset Crop &amp; Filters" data-ta="மீட்டமை">Reset Crop &amp; Filters</button>
+          </div>
+          <p id="status" class="ff-status" role="status" aria-live="polite">Choose a preset and upload an image to begin.</p>
+          <p class="ff-hint" data-en="Preset dimensions are standard Indian form starting points. Always verify exact pixel &amp; KB limits on your exam/application portal." data-ta="விண்ணப்பப் போர்ட்டலில் குறிப்பிட்டுள்ள துல்லியமான அளவு மற்றும் KB வரம்பைச் சரிபார்க்கவும்.">Preset dimensions are standard Indian form starting points. Always verify exact pixel &amp; KB limits on your exam/application portal.</p>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
