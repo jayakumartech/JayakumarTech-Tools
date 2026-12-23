@@ -486,8 +486,10 @@
       x.classList.toggle('active', active);
       x.setAttribute('aria-selected', String(active));
     });
+    $('caption').value = '';
     renderFields();
     setActionsEnabled(false);
+    lastPayload = '';
     $('previewCanvas').hidden = true;
     $('qrPlaceholder').hidden = false;
     $('contrastBadge').hidden = true;
@@ -633,6 +635,13 @@
     const prev = collectValues();
     renderFields(prev);
     renderHistory();
+    if (lastPayload) {
+      setStatus(lang === 'ta' ? 'QR குறியீடு தயார்!' : 'QR code ready!', 'ok');
+    } else if ($('status').classList.contains('err')) {
+      // Leave validation error visible
+    } else if ($('status').textContent.trim()) {
+      setStatus(lang === 'ta' ? 'விவரங்களை உள்ளிடவும்.' : 'Enter details to generate live QR.');
+    }
   }
 
   $('lang').addEventListener('click', () => {

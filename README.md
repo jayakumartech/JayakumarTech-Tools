@@ -30,7 +30,7 @@ JK Tools is a free, privacy-first, mobile-friendly collection of **20 browser-ba
 | 3 | **Pocket Finance** (Income/Expense, Breakdown Chart, Budgets, Backup/Restore) | `tools/pocket-finance` | Business | ✅ Redesigned & Live-Tested |
 | 4 | **GST Invoice Maker** (A4 Print, Amount in Words, Profile Auto-Save, History Delete) | `tools/gst-invoice-maker` | Business | ✅ Redesigned & Live-Tested |
 | 5 | ImageKit Pro | `tools/imagekit-pro` | Image | ⏳ Redesign queued |
-| 6 | **Smart QR India** (Live QR, 10 types, UPI Standee, Logo/Frame, Contrast check) | `tools/smart-qr-india` | Business | ✅ Redesigned |
+| 6 | **Smart QR India** (Live QR, 10 types, UPI Standee, Logo/Frame, Contrast check) | `tools/smart-qr-india` | Business | ✅ Redesigned & Live-Tested |
 | 7 | India Tax Calculator | `tools/india-tax-calculator` | Business | ⏳ Redesign queued |
 | 8 | VideoKit | `tools/videokit` | Media | ⏳ Redesign queued |
 | 9 | AudioKit | `tools/audiokit` | Media | ⏳ Redesign queued |
