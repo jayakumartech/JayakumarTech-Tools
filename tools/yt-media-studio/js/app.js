@@ -3,6 +3,7 @@
 
   const $ = id => document.getElementById(id);
   const COBALT_KEY = 'jk-yt-cobalt-cfg';
+  const DEFAULT_API_URL = 'https://jayakumartech-tools.onrender.com';
   let mode = 'video';
   let currentId = '';
   let currentUrl = '';
@@ -170,12 +171,14 @@
     $(id).addEventListener('change', buildCommand);
   });
 
-  // Self-hosted Cobalt API settings
+  // Self-hosted Cobalt / yt-dlp API settings
   try {
     const saved = JSON.parse(localStorage.getItem(COBALT_KEY) || '{}');
-    if (saved.url) $('cobaltUrl').value = saved.url;
+    $('cobaltUrl').value = saved.url || DEFAULT_API_URL;
     if (saved.key) $('cobaltKey').value = saved.key;
-  } catch {}
+  } catch {
+    $('cobaltUrl').value = DEFAULT_API_URL;
+  }
 
   $('saveCobalt').addEventListener('click', () => {
     try {
@@ -183,37 +186,23 @@
         url: $('cobaltUrl').value.trim(),
         key: $('cobaltKey').value.trim()
       }));
-      notify('Cobalt settings saved locally', 'success');
+      notify('API settings saved locally', 'success');
     } catch {
       notify('Could not save settings.', 'error');
     }
   });
 
   async function triggerCobalt(reqMode) {
-    const endpoint = $('cobaltUrl').value.trim().replace(/\/+$/, '');
+    const endpoint = ($('cobaltUrl').value.trim() || DEFAULT_API_URL).replace(/\/+$/, '');
     const target = currentUrl || $('ytUrl').value.trim();
     if (!target) {
       notify('Enter a YouTube URL above first.', 'warning');
       return false;
     }
-    if (!endpoint) {
-      const msg = reqMode === 'audio'
-        ? 'No Cobalt server configured. Copied YouTube URL — paste on cobalt.tools or copy the yt-dlp MP3 command below!'
-        : 'No Cobalt server configured. Copied YouTube URL — paste on cobalt.tools or copy the yt-dlp MP4 command below!';
-      $('dlFeedback').textContent = msg;
-      $('cobaltStatus').textContent = 'Tip: Set a self-hosted Cobalt API URL here for 1-click direct downloads.';
-      try { await navigator.clipboard.writeText(target); } catch {}
-      notify('Link copied! Opening options below.', 'info');
-      // Auto-switch the command builder to match the button clicked
-      mode = reqMode;
-      document.querySelectorAll('#modeTabs button').forEach(x => x.classList.toggle('active', x.dataset.mode === reqMode));
-      $('videoOpts').hidden = reqMode !== 'video';
-      $('audioOpts').hidden = reqMode !== 'audio';
-      buildCommand();
-      return false;
-    }
-    $('dlFeedback').textContent = 'Requesting ' + (reqMode === 'audio' ? 'MP3' : 'MP4') + ' from your Cobalt server…';
-    $('cobaltStatus').textContent = 'Requesting from your Cobalt server…';
+    const label = reqMode === 'audio' ? 'MP3' : 'MP4';
+    const waitMsg = 'Preparing ' + label + ' on server… (first request after idle may take ~50s)';
+    $('dlFeedback').textContent = waitMsg;
+    $('cobaltStatus').textContent = waitMsg;
     try {
       const headers = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
       const key = $('cobaltKey').value.trim();
@@ -222,24 +211,37 @@
         ? { url: target, downloadMode: 'audio', audioFormat: $('audFmt').value }
         : { url: target, downloadMode: 'auto', videoQuality: $('vidQuality').value === 'best' ? 'max' : $('vidQuality').value };
       const res = await fetch(endpoint + '/', { method: 'POST', headers, body: JSON.stringify(body) });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (data.url) {
-        window.open(data.url, '_blank', 'noopener,noreferrer');
-        $('dlFeedback').textContent = 'Download link opened!';
-        $('cobaltStatus').textContent = 'Download link opened!';
-        notify('Download started via Cobalt!', 'success');
+        const a = document.createElement('a');
+        a.href = data.url;
+        a.rel = 'noopener noreferrer';
+        if (data.filename) a.download = data.filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        const okMsg = 'Download started' + (data.filename ? ': ' + data.filename : '!');
+        $('dlFeedback').textContent = okMsg;
+        $('cobaltStatus').textContent = okMsg;
+        notify('Download started!', 'success');
         return true;
       } else {
-        const errText = data.error?.code || data.text || 'Unexpected response from Cobalt server.';
+        const errCode = data.error?.code || data.detail?.error?.code || data.text || '';
+        let errText = errCode || ('Server returned HTTP ' + res.status);
+        if (res.status === 401 || errCode === 'missing_api_key') {
+          errText = 'API Key required — enter your API_KEY in API Settings below and click Save.';
+        } else if (res.status === 403 || errCode === 'invalid_api_key') {
+          errText = 'Invalid API Key — check your API_KEY in API Settings below.';
+        }
         $('dlFeedback').textContent = errText;
         $('cobaltStatus').textContent = errText;
-        notify('Cobalt error: ' + errText, 'error');
+        notify(errText, 'error');
         return false;
       }
     } catch {
-      $('dlFeedback').textContent = 'Could not reach Cobalt server (check CORS / URL / HTTPS).';
-      $('cobaltStatus').textContent = 'Could not reach Cobalt server (check CORS / URL / HTTPS).';
-      notify('Could not connect to Cobalt endpoint.', 'error');
+      $('dlFeedback').textContent = 'Could not reach download server (check URL / CORS / server status).';
+      $('cobaltStatus').textContent = 'Could not reach download server (check URL / CORS / server status).';
+      notify('Could not connect to download server.', 'error');
       return false;
     }
   }

@@ -161,7 +161,7 @@ def create_download(
     job_dir.mkdir(parents=True, exist_ok=True)
     out_template = str(job_dir / "%(title).80s [%(id)s].%(ext)s")
 
-    cmd: list[str] = [
+    base_cmd: list[str] = [
         "yt-dlp",
         "--no-playlist",
         "--no-warnings",
@@ -172,13 +172,13 @@ def create_download(
         out_template,
     ]
     if COOKIES_PATH and COOKIES_PATH.is_file():
-        cmd += ["--cookies", str(COOKIES_PATH)]
+        base_cmd += ["--cookies", str(COOKIES_PATH)]
 
     if payload.downloadMode == "audio":
         aud_fmt = payload.audioFormat.lower()
         if aud_fmt not in ALLOWED_AUDIO_FORMATS:
             aud_fmt = "mp3"
-        cmd += [
+        base_cmd += [
             "-f",
             "bestaudio/best",
             "-x",
@@ -195,31 +195,46 @@ def create_download(
             fmt = "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b"
         else:
             fmt = f"bv*[height<={q}][ext=mp4]+ba[ext=m4a]/b[height<={q}][ext=mp4]/bv*[height<={q}]+ba/b[height<={q}]"
-        cmd += [
+        base_cmd += [
             "-f",
             fmt,
             "--merge-output-format",
             "mp4",
         ]
 
-    cmd += ["--", url]
+    # Try alternate extractor clients to handle YouTube datacenter IP checks
+    attempts = [
+        ["--extractor-args", "youtube:player_client=android_vr,ios,web"],
+        ["--extractor-args", "youtube:player_client=android,tv_embedded"],
+        [],
+    ]
 
-    try:
-        proc = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            timeout=180,
-            check=False,
-        )
-    except subprocess.TimeoutExpired:
-        shutil.rmtree(job_dir, ignore_errors=True)
-        return {"status": "error", "text": "Download timed out on server."}
+    proc = None
+    for extra in attempts:
+        cmd = base_cmd + extra + ["--", url]
+        try:
+            proc = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=120,
+                check=False,
+            )
+        except subprocess.TimeoutExpired:
+            shutil.rmtree(job_dir, ignore_errors=True)
+            return {"status": "error", "text": "Download timed out on server."}
+        if proc.returncode == 0:
+            break
 
-    if proc.returncode != 0:
+    if proc is None or proc.returncode != 0:
         shutil.rmtree(job_dir, ignore_errors=True)
-        err_tail = (proc.stderr or proc.stdout or "yt-dlp failed").strip().splitlines()
-        msg = err_tail[-1][:240] if err_tail else "yt-dlp failed"
+        raw_out = ((proc.stderr or proc.stdout) if proc else "yt-dlp failed").strip().splitlines()
+        msg = raw_out[-1][:240] if raw_out else "yt-dlp failed"
+        if "Sign in to confirm" in msg or "Failed to extract any player response" in msg:
+            msg = (
+                "YouTube blocked this cloud IP. Add YTDLP_COOKIES_B64 in Render env vars "
+                "or use cobalt.tools / yt-dlp on your PC/Termux."
+            )
         return {"status": "error", "text": msg}
 
     files = [p for p in job_dir.iterdir() if p.is_file() and not p.name.endswith(".part")]
