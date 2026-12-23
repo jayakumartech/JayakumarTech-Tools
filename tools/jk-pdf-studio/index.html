@@ -1,36 +1,254 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a29">
-<title>JK PDF Studio | JayakumarTech Tools</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="../../shared/tool-shell.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e16">
+  <meta name="description" content="JK PDF Studio — 44+ fast, private, browser-based PDF tools with a simple step-by-step workflow. Merge, split, compress, sign, remove blank pages, and more.">
+  <title>JK PDF Studio | JK Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
 </head>
 <body>
-<header class="pdf-topbar"><a href="../../index.html" class="hub-link" aria-label="Back to Hub">← <span data-en="Back to Hub" data-ta="முகப்புக்குத் திரும்பு">Back to Hub</span></a><strong>JK PDF <span>STUDIO</span></strong><div class="top-actions"><button id="lang" type="button">தமிழ்</button><button id="theme" type="button" aria-label="Change theme"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></div></header>
-<main class="studio">
-<section class="hero"><p class="eyebrow">PRIVATE · FREE · BROWSER-BASED</p><h1 data-en="Your PDF workspace." data-ta="உங்கள் PDF பணியிடம்.">Your PDF workspace.</h1><p class="muted" data-en="Edit, organize, sign and compress PDFs on your device." data-ta="உங்கள் சாதனத்திலேயே PDF-களைத் திருத்தி, ஒழுங்குபடுத்தி, கையொப்பமிட்டு, சுருக்குங்கள்.">Edit, organize, sign and compress PDFs on your device.</p></section>
-<section class="upload-card" id="uploadZone"><input id="pdfInput" type="file" accept="application/pdf,.pdf" multiple hidden><input id="files" type="file" hidden aria-hidden="true"><div id="pdf-preview" hidden aria-hidden="true"></div><button id="uploadBtn" class="upload-inner" type="button"><span class="upload-icon"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 16v4h14v-4"/></svg></span><strong data-en="Tap to Upload PDF" data-ta="PDF கோப்பைத் தேர்ந்தெடுக்கத் தொடவும்">Tap to Upload PDF</strong><small data-en="Choose from Files · processed only on this device" data-ta="Files-லிருந்து தேர்வு செய்யவும் · உங்கள் சாதனத்திலேயே செயலாக்கப்படும்">Choose from Files · processed only on this device</small></button></section>
-<nav id="quick-chips" class="quick-chips" aria-label="Quick actions"><button data-quick="exam-combo" data-en="Exam PDF 200KB" data-ta="தேர்வு PDF 200KB">Exam PDF 200KB</button><button data-quick="200" data-en="200KB Compress" data-ta="200KB சுருக்கு">200KB Compress</button><button data-quick="merge" data-en="Merge Bills" data-ta="பில்களை இணை">Merge Bills</button><button data-quick="sign" data-en="Sign PDF" data-ta="PDF-ல் கையொப்பமிடு">Sign PDF</button></nav>
-<section id="homeCards" class="home-cards">
-<button class="home-tool" data-tool="merge"><b><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></b><strong>Merge</strong><small data-en="Combine files" data-ta="கோப்புகளை இணைக்க">Combine files</small></button>
-<button class="home-tool" data-tool="split"><b><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 13h6v6h-6zM10 8h4a3 3 0 0 1 3 3v2"/></svg></b><strong>Split</strong><small data-en="Separate pages" data-ta="பக்கங்களைப் பிரிக்க">Separate pages</small></button>
-<button class="home-tool" data-tool="compress"><b><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 20h16"/></svg></b><strong>Compress</strong><small data-en="Target KB / MB" data-ta="குறிப்பிட்ட KB / MB">Target KB / MB</small></button>
-<button class="home-tool" data-tool="sign"><b><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5ZM13.8 6.7l3.5 3.5"/></svg></b><strong>Sign</strong><small data-en="Draw or add signature" data-ta="கையொப்பம் சேர்க்க">Draw or add signature</small></button>
-</section>
-<section id="workspace" class="workspace" hidden>
-<div class="workspace-head"><div><p class="eyebrow" data-en="DOCUMENT WORKSPACE" data-ta="ஆவணப் பணியிடம்">DOCUMENT WORKSPACE</p><h2 id="docName">PDF pages</h2><small id="docMeta" class="muted"></small></div><button id="addMore" class="soft-btn" type="button" data-en="＋ Add PDF" data-ta="＋ PDF சேர்க்க">＋ Add PDF</button></div>
-<div id="pageGrid" class="page-grid"></div>
-<div id="compressPanel" class="feature-panel" hidden><h3 data-en="Target file size" data-ta="இலக்கு கோப்பு அளவு">Target file size</h3><div class="size-presets"><button data-size="100">100 KB</button><button data-size="200" class="selected">200 KB</button><button data-size="500">500 KB</button><button data-size="1024">1 MB</button></div><div class="custom-size"><input id="targetSize" type="number" min="20" max="51200" value="200" aria-label="Target size"><select id="sizeUnit"><option value="KB">KB</option><option value="MB">MB</option></select></div><div class="mode-row"><button data-quality="balanced" class="selected">Balanced</button><button data-quality="max">Max Quality</button></div><button id="compressNow" class="primary wide">Compress to target</button><div id="compressionResult" class="result-card" hidden></div></div>
-<div id="signPanel" class="feature-panel" hidden><h3 data-en="Signature & stamps" data-ta="கையொப்பம் மற்றும் முத்திரைகள்">Signature & stamps</h3><div class="sign-controls"><button id="openSignature" class="soft-btn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5ZM13.8 6.7l3.5 3.5"/></svg> Create signature</button><label>Watermark <select id="watermark"><option value="">Off</option><option>PAID</option><option>DRAFT</option><option>CONFIDENTIAL</option><option value="custom">Custom…</option></select></label><input id="watermarkText" placeholder="Custom watermark" hidden><label>Opacity <input id="wmOpacity" type="range" min="5" max="60" value="18"></label><label class="check-label"><input id="pageNumbers" type="checkbox"> Page numbers</label><label class="check-label"><input id="dateStamp" type="checkbox"> Date stamp</label><label>Signature size <input id="signatureSize" type="range" min="10" max="45" value="22"></label><label>Position <select id="signaturePosition"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tr">Top right</option><option value="center">Center</option></select></label></div><button id="saveSigned" class="primary wide">Save Signed PDF</button></div>
-<div id="genericPanel" class="feature-panel" hidden><h3 id="genericTitle">PDF tool</h3><div id="genericOptions"></div><button id="genericRun" class="primary wide">Apply and download</button></div>
-<div id="batchProgress" class="batch-progress" hidden><div class="batch-progress-head"><span id="batchProgressLabel">Working…</span><div><button id="cancelBatch" type="button" class="soft-btn">Cancel</button></div></div><div class="batch-progress-track"><span id="batchProgressFill"></span></div></div><button id="batchShare" type="button" class="soft-btn batch-share" hidden>Share</button><p id="status" role="status" aria-live="polite" class="status">Ready. Files never leave your device.</p>
-</section>
-</main>
-<nav id="bottomBar" class="bottom-bar" hidden><button data-action="rotate">↻<span>Rotate</span></button><button data-action="delete">×<span>Delete</span></button><button data-action="extract">⇧<span>Extract</span></button><button data-action="undo">↶<span>Undo</span></button><button data-action="reset">⟲<span>Reset</span></button><button data-action="save">↓<span>Save PDF</span></button></nav>
-<button id="openTools" class="all-tools-fab" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 5v0M8 12v0M8 19v0"/></svg> <span data-en="All PDF Tools" data-ta="அனைத்து PDF கருவிகள்">All PDF Tools</span></button>
-<div id="toolsSheet" class="sheet-backdrop" hidden><section class="tools-sheet"><div class="sheet-handle"></div><div class="sheet-head"><h2 data-en="All PDF Tools" data-ta="அனைத்து PDF கருவிகள்">All PDF Tools</h2><button id="closeTools" aria-label="Close">×</button></div><input id="toolSearch" class="tool-search" type="search" placeholder="Search PDF tools... / PDF கருவியைத் தேடு..." aria-label="Search PDF tools"><div class="sheet-tabs"><button data-tab="Organize" class="active">Organize</button><button data-tab="Print &amp; View">Print &amp; View</button><button data-tab="Convert">Convert</button><button data-tab="Edit &amp; Sign">Edit &amp; Sign</button><button data-tab="Privacy &amp; Info">Privacy &amp; Info</button></div><div id="sheetTools" class="sheet-grid"></div></section></div>
-<div id="previewModal" class="modal" hidden><div class="modal-card preview-modal"><div class="modal-head"><strong id="previewTitle">Page preview</strong><button data-close="previewModal">×</button></div><div class="preview-canvas-wrap"><canvas id="fullPreview"></canvas></div><div class="preview-nav"><button id="prevPage">‹</button><span id="previewCount">Page 1 of 1</span><button id="nextPage">›</button></div><div class="zoom-row"><button id="zoomOut">−</button><span id="zoomValue">100%</span><button id="zoomIn">＋</button></div><button id="downloadSelected" class="primary wide">Download Selected PDF</button></div></div>
-<div id="signatureModal" class="modal" hidden><div class="modal-card"><div class="modal-head"><strong>Signature</strong><button data-close="signatureModal">×</button></div><div class="signature-tabs"><button data-sign-tab="draw" class="active">Draw</button><button data-sign-tab="type">Type</button><button data-sign-tab="upload">Upload</button></div><div id="drawTab"><canvas id="signatureCanvas" width="900" height="300"></canvas><div class="stroke-colors"><button data-color="#174ea6" class="active" aria-label="Blue"></button><button data-color="#111827" aria-label="Black"></button><button data-color="#c62828" aria-label="Red"></button></div><button id="clearSignature" class="soft-btn">Clear</button></div><div id="typeTab" hidden><input id="typedSignature" class="full-input" placeholder="Type your name"></div><div id="uploadTab" hidden><input id="signatureUpload" type="file" accept="image/png,image/jpeg"></div><button id="useSignature" class="primary wide">Use Signature</button></div></div>
-<div id="toast" class="toast" role="status"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><link rel="preload" href="js/app.js" as="script"><link rel="preload" href="js/pdf-viewer.js" as="script"><script src="js/batch1-tools.js"></script><script src="js/batch2-tools.js"></script><script src="js/batch3-tools.js"></script><script src="js/batch4-tools.js"></script><script src="js/studio.js"></script><script src="../../shared/tool-shell.js"></script>
-</body></html>
+  <header class="pdf-topbar">
+    <a href="../../index.html" class="hub-link" aria-label="Back to Hub">← <span data-en="Back to Hub" data-ta="முகப்புக்குத் திரும்பு">Back to Hub</span></a>
+    <strong>JK PDF <span>STUDIO</span></strong>
+    <div class="top-actions">
+      <button id="lang" type="button">தமிழ்</button>
+      <button id="theme" type="button" aria-label="Change theme"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+    </div>
+  </header>
+
+  <main class="studio">
+    <!-- Hidden legacy compatibility hooks -->
+    <input id="pdfInput" type="file" accept="application/pdf,.pdf" multiple hidden>
+    <input id="files" type="file" hidden aria-hidden="true">
+    <div id="pdf-preview" hidden aria-hidden="true"></div>
+
+    <!-- STEP 1: Simple Tool Picker Hub (iLovePDF style) -->
+    <section id="toolHub" class="tool-hub">
+      <div class="hero">
+        <p class="eyebrow">PRIVATE · FREE · 100% BROWSER</p>
+        <h1 data-en="Every PDF tool you need." data-ta="தேவையான எல்லா PDF கருவிகளும்.">Every PDF tool you need.</h1>
+        <p class="muted" data-en="Pick a tool to start. Simple step-by-step flow — files never leave your device." data-ta="கருவியைத் தேர்வு செய்து எளிதாகப் பயன்படுத்துங்கள். கோப்புகள் உங்கள் சாதனத்திலேயே இருக்கும்.">Pick a tool to start. Simple step-by-step flow — files never leave your device.</p>
+      </div>
+
+      <div class="hub-controls">
+        <label class="hub-search">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="hubSearch" type="search" placeholder="Search PDF tools… (e.g. Merge, Compress, Blank)" aria-label="Search PDF tools">
+        </label>
+        <nav id="quick-chips" class="hub-tabs" aria-label="PDF tool categories">
+          <button type="button" data-hub-tab="All" class="active">All</button>
+          <button type="button" data-hub-tab="Organize">Organize</button>
+          <button type="button" data-hub-tab="Print &amp; View">Print &amp; View</button>
+          <button type="button" data-hub-tab="Convert">Convert</button>
+          <button type="button" data-hub-tab="Edit &amp; Sign">Edit &amp; Sign</button>
+          <button type="button" data-hub-tab="Privacy &amp; Info">Privacy &amp; Info</button>
+        </nav>
+      </div>
+
+      <div id="homeCards" class="home-cards"></div>
+    </section>
+
+    <!-- STEP 2: Dedicated Focused Tool Screen -->
+    <section id="workspace" class="workspace" hidden>
+      <div class="step-topbar">
+        <button id="backToHub" class="back-btn" type="button">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span data-en="All PDF tools" data-ta="அனைத்து PDF கருவிகள்">All PDF tools</span>
+        </button>
+        <span class="step-badge" id="stepIndicator">Step 1 of 2 · Select file</span>
+      </div>
+
+      <div class="tool-banner">
+        <div>
+          <h2 id="activeToolTitle">Merge PDF</h2>
+          <p id="activeToolDesc" class="muted">Combine multiple PDFs into one document.</p>
+        </div>
+        <button id="addMore" class="soft-btn" type="button" hidden data-en="＋ Add PDF" data-ta="＋ PDF சேர்க்க">＋ Add PDF</button>
+      </div>
+
+      <!-- Focused Upload Dropzone for this tool -->
+      <section class="upload-card" id="uploadZone">
+        <button id="uploadBtn" class="upload-inner" type="button">
+          <span class="upload-icon"><svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 16v4h14v-4"/></svg></span>
+          <strong id="uploadTitle" data-en="Select PDF file" data-ta="PDF கோப்பைத் தேர்ந்தெடு">Select PDF file</strong>
+          <small data-en="Tap to browse or drag &amp; drop · processed locally" data-ta="தொடவும் அல்லது இங்கே போடவும் · உள்ளூரில் செயலாக்கப்படும்">Tap to browse or drag &amp; drop · processed locally</small>
+        </button>
+      </section>
+
+      <!-- Loaded File Meta -->
+      <div id="docMetaBar" class="doc-meta-bar" hidden>
+        <div>
+          <strong id="docName">document.pdf</strong>
+          <small id="docMeta" class="muted"></small>
+        </div>
+        <button id="clearDoc" class="soft-btn" type="button" data-en="Change file" data-ta="கோப்பை மாற்று">Change file</button>
+      </div>
+
+      <!-- Page Thumbnails Grid -->
+      <div id="pageGrid" class="page-grid" hidden></div>
+
+      <!-- Dedicated Action Bar for Merge / Quick Organize -->
+      <div id="simpleActionPanel" class="feature-panel" hidden>
+        <p id="simpleActionHint" class="muted" style="margin:0 0 12px"></p>
+        <button id="simpleActionBtn" class="primary wide" type="button">Continue →</button>
+      </div>
+
+      <!-- Compress Panel -->
+      <div id="compressPanel" class="feature-panel" hidden>
+        <h3 data-en="Target file size" data-ta="இலக்கு கோப்பு அளவு">Target file size</h3>
+        <div class="size-presets">
+          <button type="button" data-size="100">100 KB</button>
+          <button type="button" data-size="200" class="selected">200 KB</button>
+          <button type="button" data-size="500">500 KB</button>
+          <button type="button" data-size="1024">1 MB</button>
+        </div>
+        <div class="custom-size">
+          <input id="targetSize" type="number" min="20" max="51200" value="200" aria-label="Target size">
+          <select id="sizeUnit"><option value="KB">KB</option><option value="MB">MB</option></select>
+        </div>
+        <div class="mode-row">
+          <button type="button" data-quality="balanced" class="selected">Balanced</button>
+          <button type="button" data-quality="max">Max Quality</button>
+        </div>
+        <button id="compressNow" class="primary wide" type="button">Compress PDF →</button>
+        <div id="compressionResult" class="result-card" hidden></div>
+      </div>
+
+      <!-- Sign / Watermark / Numbers / Date Panel -->
+      <div id="signPanel" class="feature-panel" hidden>
+        <h3 data-en="Signature &amp; stamps" data-ta="கையொப்பம் மற்றும் முத்திரைகள்">Signature &amp; stamps</h3>
+        <div class="sign-controls">
+          <button id="openSignature" class="soft-btn" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5ZM13.8 6.7l3.5 3.5"/></svg> Create signature</button>
+          <label>Watermark
+            <select id="watermark">
+              <option value="">Off</option>
+              <option>PAID</option>
+              <option>DRAFT</option>
+              <option>CONFIDENTIAL</option>
+              <option value="custom">Custom…</option>
+            </select>
+          </label>
+          <input id="watermarkText" placeholder="Custom watermark" hidden>
+          <label>Opacity <input id="wmOpacity" type="range" min="5" max="60" value="18"></label>
+          <label class="check-label"><input id="pageNumbers" type="checkbox"> Page numbers</label>
+          <label class="check-label"><input id="dateStamp" type="checkbox"> Date stamp</label>
+          <label>Signature size <input id="signatureSize" type="range" min="10" max="45" value="22"></label>
+          <label>Position
+            <select id="signaturePosition">
+              <option value="br">Bottom right</option>
+              <option value="bl">Bottom left</option>
+              <option value="tr">Top right</option>
+              <option value="center">Center</option>
+            </select>
+          </label>
+        </div>
+        <button id="saveSigned" class="primary wide" type="button">Save Signed PDF →</button>
+      </div>
+
+      <!-- Generic / Batch / New Tools Panel -->
+      <div id="genericPanel" class="feature-panel" hidden>
+        <h3 id="genericTitle">PDF tool</h3>
+        <div id="genericOptions"></div>
+        <button id="genericRun" class="primary wide" type="button">Apply &amp; Download →</button>
+      </div>
+
+      <!-- Progress -->
+      <div id="batchProgress" class="batch-progress" hidden>
+        <div class="batch-progress-head">
+          <span id="batchProgressLabel">Working…</span>
+          <button id="cancelBatch" type="button" class="soft-btn">Cancel</button>
+        </div>
+        <div class="batch-progress-track"><span id="batchProgressFill"></span></div>
+      </div>
+
+      <button id="batchShare" type="button" class="soft-btn batch-share" hidden>Share</button>
+      <p id="status" role="status" aria-live="polite" class="status">Ready. Files never leave your device.</p>
+    </section>
+  </main>
+
+  <nav id="bottomBar" class="bottom-bar" hidden>
+    <button type="button" data-action="rotate">↻<span>Rotate</span></button>
+    <button type="button" data-action="delete">×<span>Delete</span></button>
+    <button type="button" data-action="extract">⇧<span>Extract</span></button>
+    <button type="button" data-action="undo">↶<span>Undo</span></button>
+    <button type="button" data-action="reset">⟲<span>Reset</span></button>
+    <button type="button" data-action="save">↓<span>Save PDF</span></button>
+  </nav>
+
+  <!-- Quick Switcher Sheet (accessible only when inside a tool if needed) -->
+  <button id="openTools" class="all-tools-fab" type="button" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg> <span data-en="Switch tool" data-ta="கருவி மாற்று">Switch tool</span></button>
+
+  <div id="toolsSheet" class="sheet-backdrop" hidden>
+    <section class="tools-sheet" role="dialog" aria-modal="true" aria-label="All PDF Tools">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 data-en="Switch PDF Tool" data-ta="PDF கருவியை மாற்று">Switch PDF Tool</h2>
+        <button id="closeTools" type="button" aria-label="Close">×</button>
+      </div>
+      <input id="toolSearch" class="tool-search" type="search" placeholder="Search PDF tools…" aria-label="Search PDF tools">
+      <div class="sheet-tabs">
+        <button type="button" data-tab="Organize" class="active">Organize</button>
+        <button type="button" data-tab="Print &amp; View">Print &amp; View</button>
+        <button type="button" data-tab="Convert">Convert</button>
+        <button type="button" data-tab="Edit &amp; Sign">Edit &amp; Sign</button>
+        <button type="button" data-tab="Privacy &amp; Info">Privacy &amp; Info</button>
+      </div>
+      <div id="sheetTools" class="sheet-grid"></div>
+    </section>
+  </div>
+
+  <div id="previewModal" class="modal" hidden>
+    <div class="modal-card preview-modal" role="dialog" aria-modal="true">
+      <div class="modal-head"><strong id="previewTitle">Page preview</strong><button type="button" data-close="previewModal">×</button></div>
+      <div class="preview-canvas-wrap"><canvas id="fullPreview"></canvas></div>
+      <div class="preview-nav"><button type="button" id="prevPage">‹</button><span id="previewCount">Page 1 of 1</span><button type="button" id="nextPage">›</button></div>
+      <div class="zoom-row"><button type="button" id="zoomOut">−</button><span id="zoomValue">100%</span><button type="button" id="zoomIn">＋</button></div>
+      <button type="button" id="downloadSelected" class="primary wide">Download Selected PDF</button>
+    </div>
+  </div>
+
+  <div id="signatureModal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head"><strong>Signature</strong><button type="button" data-close="signatureModal">×</button></div>
+      <div class="signature-tabs">
+        <button type="button" data-sign-tab="draw" class="active">Draw</button>
+        <button type="button" data-sign-tab="type">Type</button>
+        <button type="button" data-sign-tab="upload">Upload</button>
+      </div>
+      <div id="drawTab">
+        <canvas id="signatureCanvas" width="900" height="300"></canvas>
+        <div class="stroke-colors">
+          <button type="button" data-color="#174ea6" class="active" aria-label="Blue"></button>
+          <button type="button" data-color="#111827" aria-label="Black"></button>
+          <button type="button" data-color="#c62828" aria-label="Red"></button>
+        </div>
+        <button type="button" id="clearSignature" class="soft-btn">Clear</button>
+      </div>
+      <div id="typeTab" hidden><input id="typedSignature" class="full-input" placeholder="Type your name"></div>
+      <div id="uploadTab" hidden><input id="signatureUpload" type="file" accept="image/png,image/jpeg"></div>
+      <button type="button" id="useSignature" class="primary wide">Use Signature</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link rel="preload" href="js/app.js" as="script">
+  <link rel="preload" href="js/pdf-viewer.js" as="script">
+  <script src="js/batch1-tools.js"></script>
+  <script src="js/batch2-tools.js"></script>
+  <script src="js/batch3-tools.js"></script>
+  <script src="js/batch4-tools.js"></script>
+  <script src="js/studio.js?v=3"></script>
+  <script src="../../shared/tool-shell.js"></script>
+</body>
+</html>
