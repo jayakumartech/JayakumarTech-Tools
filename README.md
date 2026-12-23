@@ -6,13 +6,13 @@
 📦 **Repository:** https://github.com/jayakumartech/JayakumarTech-Tools  
 📄 **License:** [MIT License](LICENSE)
 
-JK Tools is a free, privacy-first, mobile-friendly collection of **21 browser-based utilities** for everyday work, Indian forms/finance, documents, media, text, and web development. No account, no ads, and local processing wherever practical.
+JK Tools is a free, privacy-first, mobile-friendly collection of **20 browser-based utilities** for everyday work, Indian forms/finance, documents, media, text, and web development. No account, no ads, and local processing wherever practical.
 
 ---
 
 ## ✨ Key Highlights
 
-- **Unified 3-Theme Design System:** Crisp **Dark / Light / Grey** themes persisted across all 21 tools via [`shared/tool-shell.css`](shared/tool-shell.css) & [`shared/tool-shell.js`](shared/tool-shell.js)
+- **Unified 3-Theme Design System:** Crisp **Dark / Light / Grey** themes persisted across all 20 tools via [`shared/tool-shell.css`](shared/tool-shell.css) & [`shared/tool-shell.js`](shared/tool-shell.js)
 - **Bilingual UI:** Persistent **English / தமிழ் (Tamil)** toggle on the dashboard and core tools
 - **Fast Discovery:** Instant search, category filters with live counts, **Favorites** pin, **Last Used** shortcut, **Grid / List** view switcher, and **`Ctrl+K` / `/`** Command Palette
 - **Mobile-First & Responsive:** Tested for `360px`–`390px` phones, tablets, laptops, and large desktop displays
@@ -21,7 +21,7 @@ JK Tools is a free, privacy-first, mobile-friendly collection of **21 browser-ba
 
 ---
 
-## 🧰 Complete Tool Directory (21 Tools)
+## 🧰 Complete Tool Directory (20 Tools)
 
 | # | Tool | Folder | Category | Status |
 |---:|---|---|---|---|
@@ -29,23 +29,22 @@ JK Tools is a free, privacy-first, mobile-friendly collection of **21 browser-ba
 | 2 | **FormFit India** (8 Indian exam presets, Target KB, Crop/Zoom, Name/Date strip, 4×6 sheet) | `tools/formfit-india` | Image | ✅ Redesigned & Live-Tested |
 | 3 | **Pocket Finance** (Income/Expense, Breakdown Chart, Budgets, Backup/Restore) | `tools/pocket-finance` | Business | ✅ Redesigned & Live-Tested |
 | 4 | **GST Invoice Maker** (A4 Print, Amount in Words, Profile Auto-Save, History Delete) | `tools/gst-invoice-maker` | Business | ✅ Redesigned & Live-Tested |
-| 5 | **YouTube Media Toolkit** (URL Preview, HD Thumbnails, `yt-dlp` MP4/MP3 Builder, Cobalt API) | `tools/yt-media-studio` | Media | ✅ New (21st Tool) |
-| 6 | ImageKit Pro | `tools/imagekit-pro` | Image | ⏳ Redesign queued |
-| 7 | Smart QR India | `tools/smart-qr-india` | Business | ⏳ Redesign queued |
-| 8 | India Tax Calculator | `tools/india-tax-calculator` | Business | ⏳ Redesign queued |
-| 9 | VideoKit | `tools/videokit` | Media | ⏳ Redesign queued |
-| 10 | AudioKit | `tools/audiokit` | Media | ⏳ Redesign queued |
-| 11 | TextMaster | `tools/textmaster` | Text | ⏳ Redesign queued |
-| 12 | Tamil Typing Studio | `tools/tamil-typing-studio` | Text | ⏳ Redesign queued |
-| 13 | JSON Toolkit | `tools/json-toolkit` | Developer | ⏳ Redesign queued |
-| 14 | WebDev Toolbox | `tools/webdev-toolbox` | Developer | ⏳ Redesign queued |
-| 15 | India Unit Converter | `tools/india-unit-converter` | Utilities | ⏳ Redesign queued |
-| 16 | EMI & Loan Calculator | `tools/emi-loan-calculator` | Utilities | ⏳ Redesign queued |
-| 17 | Electricity Calculator India | `tools/electricity-calculator-india` | Utilities | ⏳ Redesign queued |
-| 18 | Secure Password Toolkit | `tools/secure-password-toolkit` | Productivity | ⏳ Redesign queued |
-| 19 | File Utility Box | `tools/file-utility-box` | Productivity | ⏳ Redesign queued |
-| 20 | Quick Notes & Tasks | `tools/quick-notes-tasks` | Productivity | ⏳ Redesign queued |
-| 21 | Barcode & Label Studio | `tools/barcode-label-studio` | Business | ⏳ Redesign queued |
+| 5 | ImageKit Pro | `tools/imagekit-pro` | Image | ⏳ Redesign queued |
+| 6 | Smart QR India | `tools/smart-qr-india` | Business | ⏳ Redesign queued |
+| 7 | India Tax Calculator | `tools/india-tax-calculator` | Business | ⏳ Redesign queued |
+| 8 | VideoKit | `tools/videokit` | Media | ⏳ Redesign queued |
+| 9 | AudioKit | `tools/audiokit` | Media | ⏳ Redesign queued |
+| 10 | TextMaster | `tools/textmaster` | Text | ⏳ Redesign queued |
+| 11 | Tamil Typing Studio | `tools/tamil-typing-studio` | Text | ⏳ Redesign queued |
+| 12 | JSON Toolkit | `tools/json-toolkit` | Developer | ⏳ Redesign queued |
+| 13 | WebDev Toolbox | `tools/webdev-toolbox` | Developer | ⏳ Redesign queued |
+| 14 | India Unit Converter | `tools/india-unit-converter` | Utilities | ⏳ Redesign queued |
+| 15 | EMI & Loan Calculator | `tools/emi-loan-calculator` | Utilities | ⏳ Redesign queued |
+| 16 | Electricity Calculator India | `tools/electricity-calculator-india` | Utilities | ⏳ Redesign queued |
+| 17 | Secure Password Toolkit | `tools/secure-password-toolkit` | Productivity | ⏳ Redesign queued |
+| 18 | File Utility Box | `tools/file-utility-box` | Productivity | ⏳ Redesign queued |
+| 19 | Quick Notes & Tasks | `tools/quick-notes-tasks` | Productivity | ⏳ Redesign queued |
+| 20 | Barcode & Label Studio | `tools/barcode-label-studio` | Business | ⏳ Redesign queued |
 
 ---
 
@@ -68,8 +67,6 @@ JK Tools is a free, privacy-first, mobile-friendly collection of **21 browser-ba
    - Added ZIP split export via `JSZip` and cache-busting query versions
 5. **Phase 6 — FormFit India Redesign** (`2191c9a`)
    - Added 8 Indian exam/form presets (India Passport, TNPSC/SSC, UPSC/NEET, PAN, OCI/Visa, Signatures), binary-search **Target KB compressor**, Crop/Zoom/Pan sliders, Signature Clean mode, Name & Date strip (DOP), and 300 DPI **4×6 printable sheet**
-6. **Phase 7 — YouTube Media Toolkit (`yt-media-studio`)**
-   - Added as the **21st tool** with instant URL preview, direct HD thumbnail download, smart `yt-dlp` MP4/MP3 command builder (PC & Android Termux), and optional self-hosted Cobalt API connector
 
 ---
 
@@ -83,7 +80,7 @@ JK Tools is a free, privacy-first, mobile-friendly collection of **21 browser-ba
    - Remaining image, video, audio, text, dev, and utility tools
 2. **Offline-Ready Vendor Bundling:** Bundle critical CDN libraries (`pdf.js`, `pdf-lib`, `jszip`, `qrcode`, `jsbarcode`) locally where practical.
 3. **Installable App with Auto-Updates from GitHub (PWA / Android TWA):**
-   - Once all 21 tools are polished, package JK Tools as a **Progressive Web App (PWA)** (`manifest.json` + network-first Service Worker) and optionally wrap it in an **Android Trusted Web Activity (TWA) / WebView shell** pointing to `https://jayakumartech.github.io/JayakumarTech-Tools/`.
+   - Once all 20 tools are polished, package JK Tools as a **Progressive Web App (PWA)** (`manifest.json` + network-first Service Worker) and optionally wrap it in an **Android Trusted Web Activity (TWA) / WebView shell** pointing to `https://jayakumartech.github.io/JayakumarTech-Tools/`.
    - **Why this is great:** Every time changes are pushed to GitHub `main`, GitHub Pages deploys automatically — **the installed app updates itself inside automatically without rebuilding or reinstalling an APK!**
 
 ---
@@ -95,7 +92,6 @@ JK Tools is a free, privacy-first, mobile-friendly collection of **21 browser-ba
 3. Tap the **☆ Star** on any tool to pin it to **Favorites**.
 4. Switch **Dark / Light / Grey** themes or **EN / தமிழ்** anytime from the top bar — your choice is saved automatically.
 5. **Back up local data:** Tools like Pocket Finance, GST Invoice Maker, and Quick Notes store data in your browser's `localStorage`. Export CSV/JSON backups regularly before clearing browser data.
-6. **YouTube Media Toolkit note:** Because GitHub Pages is static (no backend server), direct YouTube MP4/MP3 stream extraction is blocked by CORS. Use **HD Thumbnails** directly, copy the generated **`yt-dlp` command** for PC or **Android Termux**, or connect your own self-hosted **Cobalt API** instance in the tool settings. Only save content you own or have permission to download.
 
 ---
 
@@ -116,7 +112,7 @@ python3 -m http.server 8080
 ### Automated Checks (GitHub Actions)
 Every push to `main` runs:
 - **Syntax checks** (`node --check`) on every JS file in `js/`, `shared/`, and `tools/`
-- **Dashboard & shell checks** (all 21 tool folders, shared shell integration, local asset references, balanced CSS braces, `360px` narrow-phone rules)
+- **Dashboard & shell checks** (all 20 tool folders, shared shell integration, local asset references, balanced CSS braces, `360px` narrow-phone rules)
 - **PDF Studio checks** (`pdf.min.js`, viewer, image-to-PDF, category navigation)
 
 ### Contributing Rules

@@ -15,10 +15,9 @@ Last updated: 2026-12-23
 - **Phase 3 (`def682b`, `ae75e46`) — GST Invoice Maker:** 3-theme redesign, A4 print CSS, Indian Amount in Words, business profile auto-save, History Delete, inline GSTIN validation, mobile preview scroll fix.
 - **Phase 4 & 5 (`ae75e46`, `a8e94fd`, `9b59478`, `e437051`, `70337f5`) — JK PDF Studio:** Fixed critical upload/`quickChips`/`$('[data-size]')`/metadata crashes, rebuilt into iLovePDF-style 2-screen step flow (Hub → Focused Tool Screen), added 6 new browser-side tools (**Lock PDF (AES-256)** via `@pdfsmaller/pdf-encrypt@1.2.0`, **Unlock PDF** via `pdf.js`, **Remove Blank Pages**, **Reverse Page Order**, **Single Long Page**, **Remove All Images** — 47 PDF tools total), ZIP split export via `JSZip`, cache-busting `v=4`.
 - **Phase 6 (`2191c9a`) — FormFit India:** 8 Indian exam/form presets, binary-search Target KB compressor, Crop/Zoom/Pan sliders, Signature Clean mode, Name & Date strip (DOP), 300 DPI 4×6 printable sheet, EN/தமிழ் toggle, 3-theme UI.
-- **Phase 7 — YouTube Media Toolkit (`tools/yt-media-studio`):** Added as 21st tool with URL preview, direct HD thumbnail downloads, smart `yt-dlp` MP4/MP3 command builder (PC & Android Termux), optional self-hosted Cobalt API connector. Updated `.github/workflows/dashboard-check.yml` to enforce 21 tools.
 
-## Tool Folders (21)
-`audiokit`, `barcode-label-studio`, `electricity-calculator-india`, `emi-loan-calculator`, `file-utility-box`, `formfit-india`, `gst-invoice-maker`, `imagekit-pro`, `india-tax-calculator`, `india-unit-converter`, `jk-pdf-studio`, `json-toolkit`, `pocket-finance`, `quick-notes-tasks`, `secure-password-toolkit`, `smart-qr-india`, `tamil-typing-studio`, `textmaster`, `videokit`, `webdev-toolbox`, `yt-media-studio`.
+## Tool Folders (20)
+`audiokit`, `barcode-label-studio`, `electricity-calculator-india`, `emi-loan-calculator`, `file-utility-box`, `formfit-india`, `gst-invoice-maker`, `imagekit-pro`, `india-tax-calculator`, `india-unit-converter`, `jk-pdf-studio`, `json-toolkit`, `pocket-finance`, `quick-notes-tasks`, `secure-password-toolkit`, `smart-qr-india`, `tamil-typing-studio`, `textmaster`, `videokit`, `webdev-toolbox`.
 
 ## Next Steps
 1. Redesign & upgrade the remaining 16 tools one by one using `--jt-*` tokens & `window.JK.toast()`:

@@ -21,8 +21,7 @@
     {name:'Secure Password Toolkit',ta:'Secure Password Toolkit',badge:'OFFLINE',desc:'Generate strong passwords and check strength locally.',descTa:'வலுவான கடவுச்சொல் உருவாக்கி பாதுகாப்பைச் சரிபாருங்கள்.',cat:'productivity',icon:'shield',path:'secure-password-toolkit'},
     {name:'File Utility Box',ta:'File Utility Box',desc:'Inspect files and calculate file hashes.',descTa:'கோப்புகளை ஆய்வு செய்து hash மதிப்பைக் கணக்கிடுங்கள்.',cat:'productivity',icon:'file',path:'file-utility-box'},
     {name:'Quick Notes & Tasks',ta:'Quick Notes & Tasks',desc:'Keep notes and to-do lists in your browser.',descTa:'குறிப்புகள் மற்றும் பணிப் பட்டியலை இங்கேயே சேமியுங்கள்.',cat:'productivity',icon:'notes',path:'quick-notes-tasks'},
-    {name:'Barcode & Label Studio',ta:'Barcode & Label Studio',desc:'Create printable product barcodes and labels.',descTa:'அச்சிடக்கூடிய barcode மற்றும் label உருவாக்குங்கள்.',cat:'business',icon:'barcode',path:'barcode-label-studio'},
-    {name:'YouTube Media Toolkit',ta:'YouTube Media Toolkit',badge:'NEW',desc:'Preview YouTube links, download HD thumbnails, build yt-dlp MP4/MP3 commands, or connect Cobalt API.',descTa:'YouTube preview, HD thumbnail, yt-dlp MP4/MP3 கமாண்ட் மற்றும் Cobalt API இணைப்பு.',cat:'media',icon:'video',path:'yt-media-studio'}
+    {name:'Barcode & Label Studio',ta:'Barcode & Label Studio',desc:'Create printable product barcodes and labels.',descTa:'அச்சிடக்கூடிய barcode மற்றும் label உருவாக்குங்கள்.',cat:'business',icon:'barcode',path:'barcode-label-studio'}
   ];
 
   const iconPaths = {
