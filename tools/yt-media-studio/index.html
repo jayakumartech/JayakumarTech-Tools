@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=2">
   <link rel="stylesheet" href="../../shared/tool-shell.css">
 </head>
 <body>
@@ -52,10 +52,16 @@
         <div class="yt-info-col">
           <h3 id="videoTitle">YouTube Video</h3>
           <p id="videoAuthor" class="yt-muted"></p>
+          <div class="yt-download-bar">
+            <button id="dlVideoBtn" class="yt-btn yt-btn-primary" type="button" data-en="↓ Download Video (MP4)" data-ta="↓ வீடியோ Download (MP4)">↓ Download Video (MP4)</button>
+            <button id="dlAudioBtn" class="yt-btn yt-btn-accent-alt" type="button" data-en="♪ Download Audio (MP3)" data-ta="♪ ஆடியோ Download (MP3)">♪ Download Audio (MP3)</button>
+          </div>
           <div class="yt-quick-links">
+            <button id="openCobaltBtn" class="yt-btn yt-btn-secondary yt-btn-sm" type="button" data-en="Copy &amp; Open cobalt.tools ↗" data-ta="நகலெடுத்து cobalt.tools திற ↗">Copy &amp; Open cobalt.tools ↗</button>
             <a id="openYtLink" class="yt-btn yt-btn-secondary yt-btn-sm" href="#" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
             <button id="copyIdBtn" class="yt-btn yt-btn-secondary yt-btn-sm" type="button">Copy Video ID</button>
           </div>
+          <p id="dlFeedback" class="yt-status" role="status"></p>
           <h4 class="yt-subhead" data-en="HD Thumbnails (Direct Download)" data-ta="HD Thumbnail படங்கள்">HD Thumbnails (Direct Download)</h4>
           <div id="thumbGrid" class="yt-thumbs"></div>
         </div>
@@ -185,6 +191,6 @@
   </main>
 
   <script src="../../shared/tool-shell.js"></script>
-  <script src="js/app.js?v=1"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>

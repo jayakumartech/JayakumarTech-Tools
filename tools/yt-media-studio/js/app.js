@@ -189,39 +189,73 @@
     }
   });
 
-  $('cobaltDownload').addEventListener('click', async () => {
+  async function triggerCobalt(reqMode) {
     const endpoint = $('cobaltUrl').value.trim().replace(/\/+$/, '');
     const target = currentUrl || $('ytUrl').value.trim();
-    if (!endpoint) {
-      $('cobaltStatus').textContent = 'Enter your self-hosted Cobalt API URL first.';
-      return notify('Enter your Cobalt API URL first.', 'warning');
-    }
     if (!target) {
-      return notify('Enter a YouTube URL above first.', 'warning');
+      notify('Enter a YouTube URL above first.', 'warning');
+      return false;
     }
+    if (!endpoint) {
+      const msg = reqMode === 'audio'
+        ? 'No Cobalt server configured. Copied YouTube URL — paste on cobalt.tools or copy the yt-dlp MP3 command below!'
+        : 'No Cobalt server configured. Copied YouTube URL — paste on cobalt.tools or copy the yt-dlp MP4 command below!';
+      $('dlFeedback').textContent = msg;
+      $('cobaltStatus').textContent = 'Tip: Set a self-hosted Cobalt API URL here for 1-click direct downloads.';
+      try { await navigator.clipboard.writeText(target); } catch {}
+      notify('Link copied! Opening options below.', 'info');
+      // Auto-switch the command builder to match the button clicked
+      mode = reqMode;
+      document.querySelectorAll('#modeTabs button').forEach(x => x.classList.toggle('active', x.dataset.mode === reqMode));
+      $('videoOpts').hidden = reqMode !== 'video';
+      $('audioOpts').hidden = reqMode !== 'audio';
+      buildCommand();
+      return false;
+    }
+    $('dlFeedback').textContent = 'Requesting ' + (reqMode === 'audio' ? 'MP3' : 'MP4') + ' from your Cobalt server…';
     $('cobaltStatus').textContent = 'Requesting from your Cobalt server…';
     try {
       const headers = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
       const key = $('cobaltKey').value.trim();
       if (key) headers['Authorization'] = key.startsWith('Api-Key ') || key.startsWith('Bearer ') ? key : 'Api-Key ' + key;
-      const body = mode === 'audio'
+      const body = reqMode === 'audio'
         ? { url: target, downloadMode: 'audio', audioFormat: $('audFmt').value }
         : { url: target, downloadMode: 'auto', videoQuality: $('vidQuality').value === 'best' ? 'max' : $('vidQuality').value };
       const res = await fetch(endpoint + '/', { method: 'POST', headers, body: JSON.stringify(body) });
       const data = await res.json();
       if (data.url) {
         window.open(data.url, '_blank', 'noopener,noreferrer');
+        $('dlFeedback').textContent = 'Download link opened!';
         $('cobaltStatus').textContent = 'Download link opened!';
         notify('Download started via Cobalt!', 'success');
+        return true;
       } else {
-        $('cobaltStatus').textContent = data.error?.code || data.text || 'Unexpected response from Cobalt server.';
-        notify('Cobalt error: ' + $('cobaltStatus').textContent, 'error');
+        const errText = data.error?.code || data.text || 'Unexpected response from Cobalt server.';
+        $('dlFeedback').textContent = errText;
+        $('cobaltStatus').textContent = errText;
+        notify('Cobalt error: ' + errText, 'error');
+        return false;
       }
-    } catch (err) {
+    } catch {
+      $('dlFeedback').textContent = 'Could not reach Cobalt server (check CORS / URL / HTTPS).';
       $('cobaltStatus').textContent = 'Could not reach Cobalt server (check CORS / URL / HTTPS).';
       notify('Could not connect to Cobalt endpoint.', 'error');
+      return false;
     }
+  }
+
+  $('dlVideoBtn').addEventListener('click', () => triggerCobalt('video'));
+  $('dlAudioBtn').addEventListener('click', () => triggerCobalt('audio'));
+  $('openCobaltBtn').addEventListener('click', async () => {
+    const target = currentUrl || $('ytUrl').value.trim();
+    if (target) {
+      try { await navigator.clipboard.writeText(target); } catch {}
+      notify('YouTube link copied! Paste it in cobalt.tools.', 'success');
+    }
+    window.open('https://cobalt.tools/', '_blank', 'noopener,noreferrer');
   });
+
+  $('cobaltDownload').addEventListener('click', () => triggerCobalt(mode));
 
   $('lang').addEventListener('click', () => {
     lang = lang === 'en' ? 'ta' : 'en';
