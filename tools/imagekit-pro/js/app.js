@@ -1,33 +1,517 @@
-const $=id=>document.getElementById(id);
-let items=[],active=0,filterPreset="none",rotation=0,flipX=1,flipY=1,crop=null,showOriginal=false;
-const canvas=$("canvas"),ctx=canvas.getContext("2d");
-const translations={en:{title:"Your complete image workspace.",desc:"Resize, crop, edit, watermark and convert images — right on your device.",choose:"＋ Choose images",drop:"or drag & drop multiple images here",queue:"Image queue",privacy:"Private by design — your images stay on this device."},ta:{title:"உங்கள் முழுமையான Image Workspace.",desc:"படங்களை Resize, Crop, Edit, Watermark மற்றும் Convert செய்யுங்கள்.",choose:"＋ படங்களைத் தேர்வு செய்க",drop:"அல்லது பல படங்களை இங்கே விடுங்கள்",queue:"படங்களின் பட்டியல்",privacy:"உங்கள் படங்கள் உங்கள் சாதனத்திலேயே பாதுகாப்பாக இருக்கும்."}};
-function setLang(){let l=document.documentElement.lang==="en"?"ta":"en";document.documentElement.lang=l;$("heroTitle").textContent=translations[l].title;$("heroDesc").textContent=translations[l].desc;$("chooseBtn").textContent=translations[l].choose;$("dropText").textContent=translations[l].drop;$("queueTitle").textContent=translations[l].queue;$("privacyText").textContent=translations[l].privacy;$("langBtn").textContent=l==="en"?"தமிழ்":"English"}
-$("langBtn").onclick=setLang;$("themeBtn").onclick=()=>document.body.classList.toggle("light");
-function addFiles(list){[...list].filter(f=>f.type.startsWith("image/")).forEach(file=>{let url=URL.createObjectURL(file),img=new Image();img.onload=()=>{items.push({file,url,img,name:file.name,filter:"none",brightness:100,contrast:100,saturation:100,blur:0,rotation:0,flipX:1,flipY:1,crop:null,outW:img.naturalWidth,outH:img.naturalHeight});if(items.length===1)active=0;renderQueue();$("app").hidden=false;selectItem(items.length-1)};img.onerror=()=>URL.revokeObjectURL(url);img.src=url})}
-$("chooseBtn").onclick=()=>$("files").click();$("addMore").onclick=()=>$("files").click();$("files").onchange=e=>addFiles(e.target.files);
-const dz=$("dropzone");["dragover","dragenter"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.style.borderColor="#9b8cff"}));["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.style.borderColor=""}));dz.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
-function current(){return items[active]}
-function renderQueue(){ $("queue").innerHTML="";items.forEach((it,i)=>{let d=document.createElement("div");d.className="queueitem"+(i===active?" active":"");let im=document.createElement("img");im.src=it.url;let s=document.createElement("span");s.textContent=it.name;d.append(im,s);d.onclick=()=>selectItem(i);$("queue").append(d)})}
-function selectItem(i){active=i;let it=current();rotation=it.rotation;flipX=it.flipX;flipY=it.flipY;filterPreset=it.filter;crop=it.crop;["brightness","contrast","saturation","blur"].forEach(k=>{$(k).value=it[k];$(k+"Val").textContent=it[k]+(k==="blur"?"px":"%")});$("outW").value=it.outW;$("outH").value=it.outH;$("cropX").value=crop?.x||0;$("cropY").value=crop?.y||0;$("cropW").value=crop?.w||it.img.naturalWidth;$("cropH").value=crop?.h||it.img.naturalHeight;$("imageInfo").textContent=`${it.name} · ${it.img.naturalWidth} × ${it.img.naturalHeight}px · ${(it.file.size/1024).toFixed(1)} KB`;$("wmText").value="";showOriginal=false;renderQueue();draw()}
-function activeTab(name){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));["edit","crop","watermark","export"].forEach(n=>$("panel-"+n).hidden=n!==name)}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>activeTab(b.dataset.tab));
-function draw(){let it=current();if(!it)return;let im=it.img,w=im.naturalWidth,h=im.naturalHeight;canvas.width=w;canvas.height=h;ctx.save();ctx.clearRect(0,0,w,h);ctx.translate(w/2,h/2);ctx.rotate(it.rotation*Math.PI/180);ctx.scale(it.flipX,it.flipY);ctx.filter=showOriginal?"none":`brightness(${it.brightness}%) contrast(${it.contrast}%) saturate(${it.saturation}%) blur(${it.blur}px) ${showOriginal?"":it.filter}`;ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();ctx.filter="none";if(!showOriginal&&it.crop){let c=it.crop;ctx.save();ctx.strokeStyle="#a99aff";ctx.lineWidth=Math.max(2,w/500);ctx.setLineDash([8,5]);ctx.strokeRect(c.x,c.y,c.w,c.h);ctx.restore()}if(!showOriginal&&$("wmText").value)drawWatermark(ctx,w,h,false)}
-function drawWatermark(c,w,h,exporting){let text=$("wmText").value;if(!text)return;let size=Math.max(8,Math.min(300,+$("wmSize").value||36));c.save();c.font=`bold ${size}px system-ui`;c.globalAlpha=(+$("wmOpacity").value||55)/100;c.fillStyle="#fff";c.strokeStyle="#000";c.lineWidth=Math.max(1,size/18);if($("wmShadow").checked){c.shadowColor="#000";c.shadowBlur=size/5;c.shadowOffsetX=2;c.shadowOffsetY=2}let tw=c.measureText(text).width,p=$("wmPosition").value,x=20,y=h-20;if(p==="br")x=w-tw-20;if(p==="bl")x=20;if(p==="tr"){x=w-tw-20;y=size+20}if(p==="tl"){x=20;y=size+20}if(p==="center"){x=(w-tw)/2;y=h/2}c.strokeText(text,x,y);c.fillText(text,x,y);c.restore()}
-function update(k,v){let it=current();if(!it)return;it[k]=v;draw()}
-["brightness","contrast","saturation","blur"].forEach(k=>$(k).oninput=()=>{$(k+"Val").textContent=$ (k).value+(k==="blur"?"px":"%");update(k,+$(k).value)});
-document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filterPreset=b.dataset.filter;update("filter",filterPreset)});
-$("rotateLeft").onclick=()=>update("rotation",(current().rotation-90)%360);$("rotateRight").onclick=()=>update("rotation",(current().rotation+90)%360);$("flipH").onclick=()=>update("flipX",current().flipX*-1);$("flipV").onclick=()=>update("flipY",current().flipY*-1);
-$("resetEdit").onclick=()=>{let it=current();Object.assign(it,{brightness:100,contrast:100,saturation:100,blur:0,filter:"none",rotation:0,flipX:1,flipY:1});selectItem(active)};
-$("originalBtn").onclick=()=>{showOriginal=!showOriginal;$("originalBtn").textContent=showOriginal?"Show edited":"Show original";draw()};
-$("fullCrop").onclick=()=>{let it=current();if(!it)return;crop=null;it.crop=null;$("cropX").value=0;$("cropY").value=0;$("cropW").value=it.img.naturalWidth;$("cropH").value=it.img.naturalHeight;draw()};
-$("applyCrop").onclick=()=>{let it=current(),x=+ $("cropX").value,y=+$("cropY").value,w=+$("cropW").value,h=+$("cropH").value;if(![x,y,w,h].every(Number.isFinite)||x<0||y<0||w<1||h<1||x+w>it.img.naturalWidth||y+h>it.img.naturalHeight){$("status").textContent="Crop area is outside the original image.";return}it.crop={x,y,w,h};it.outW=w;it.outH=h;$("outW").value=w;$("outH").value=h;draw();$("status").textContent="Crop area applied for export."};
-$("preset").onchange=()=>{if(!$("preset").value)return;let [w,h]=$("preset").value.split("x").map(Number);$("outW").value=w;$("outH").value=h;let it=current();it.outW=w;it.outH=h};
-$("outW").oninput=()=>{let it=current();it.outW=+$("outW").value;if($("aspectLock").checked&&it.outW>0){let src=it.crop||{w:it.img.naturalWidth,h:it.img.naturalHeight};it.outH=Math.round(it.outW*src.h/src.w);$("outH").value=it.outH}};
-$("outH").oninput=()=>{let it=current();it.outH=+$("outH").value;if($("aspectLock").checked&&it.outH>0){let src=it.crop||{w:it.img.naturalWidth,h:it.img.naturalHeight};it.outW=Math.round(it.outH*src.w/src.h);$("outW").value=it.outW}};
-$("wmText").oninput=draw;$("wmSize").oninput=draw;$("wmOpacity").oninput=()=>{$("wmOpacityVal").textContent=$("wmOpacity").value+"%";draw()};$("wmPosition").onchange=draw;$("wmShadow").onchange=draw;
-$("quality").oninput=()=>$("qualityVal").textContent=$("quality").value+"%";
-function makeBlob(it){return new Promise(resolve=>{try{let w=Math.max(1,Math.min(12000,+it.outW||it.img.naturalWidth)),h=Math.max(1,Math.min(12000,+it.outH||it.img.naturalHeight));if(w*h>16000000){const scale=Math.sqrt(16000000/(w*h));w=Math.max(1,Math.floor(w*scale));h=Math.max(1,Math.floor(h*scale));}const src=it.crop||{x:0,y:0,w:it.img.naturalWidth,h:it.img.naturalHeight},c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");if(!x){resolve(null);return;}x.save();x.translate(w/2,h/2);x.rotate(it.rotation*Math.PI/180);x.scale(it.flipX,it.flipY);x.filter=`brightness(${it.brightness}%) contrast(${it.contrast}%) saturate(${it.saturation}%) blur(${it.blur}px) ${it.filter}`;x.drawImage(it.img,src.x,src.y,src.w,src.h,-w/2,-h/2,w,h);x.restore();x.filter="none";const wm=$("wmText").value;if(wm)drawWatermark(x,w,h,true);const mime=$("format").value;x.toBlob(b=>resolve(b?{blob:b,w,h,mime}:null),mime,+$("quality").value/100);}catch(err){console.error("Image export failed",err);resolve(null);}})}
-async function download(it){try{let r=await makeBlob(it);if(!r?.blob)return null;let a=document.createElement("a"),ext=r.mime==="image/jpeg"?"jpg":r.mime.split("/")[1],url=URL.createObjectURL(r.blob);a.href=url;a.download=it.name.replace(/\.[^.]+$/,"")+`-edited.${ext}`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);return r}catch(err){console.error("Image download failed",err);return null}}
-$("downloadOne").onclick=async()=>{let r=await download(current());$("status").textContent=r?`Exported ${r.w} × ${r.h}px · ${(r.blob.size/1024).toFixed(1)} KB`:"Export failed."};
-$("downloadAll").onclick=async()=>{let failed=0;for(let i=0;i<items.length;i++){active=i;renderQueue();let r=await download(items[i]);if(!r)failed++;$("status").textContent=r?`Exported ${i+1} of ${items.length} images`:`Export failed for ${items[i].name}; continuing`;await new Promise(ok=>setTimeout(ok,250))}selectItem(active);$("status").textContent=failed?`Export finished with ${failed} failure(s) out of ${items.length}. Try smaller output dimensions for failed images.`:`All ${items.length} images exported. Your browser may ask permission for multiple downloads.`};
+(() => {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+  const LANG_KEY = 'jt-lang';
+
+  let items = [];
+  let active = 0;
+  let showOriginal = false;
+  let lang = 'en';
+  let estTimer = null;
+
+  const canvas = $('canvas');
+  const ctx = canvas.getContext('2d');
+
+  const toast = (msg, kind = 'info') => {
+    if (window.JK && typeof window.JK.toast === 'function') window.JK.toast(msg, kind);
+  };
+  const fmtKB = bytes => bytes >= 1024 * 1024 ? `${(bytes / 1048576).toFixed(2)} MB` : `${(bytes / 1024).toFixed(1)} KB`;
+  const cur = () => items[active] || null;
+
+  // Add images (file input, drag-drop, or clipboard paste)
+  function addFiles(list) {
+    const valid = [...list].filter(f => f && f.type.startsWith('image/'));
+    if (!valid.length) return;
+    let added = 0;
+    valid.forEach(file => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        items.push({
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          file, url, img,
+          name: file.name || `pasted-${items.length + 1}.png`,
+          filter: 'none', brightness: 100, contrast: 100, saturation: 100, blur: 0,
+          rotation: 0, flipX: 1, flipY: 1,
+          crop: null, outW: img.naturalWidth, outH: img.naturalHeight,
+          wmText: '', wmSize: 36, wmColor: '#ffffff', wmOpacity: 55, wmPosition: 'br', wmShadow: true
+        });
+        added++;
+        $('app').hidden = false;
+        selectItem(items.length - 1);
+        if (added === valid.length) {
+          toast(`Loaded ${valid.length} image${valid.length > 1 ? 's' : ''}!`, 'success');
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        toast('Could not decode one of the images.', 'error');
+      };
+      img.src = url;
+    });
+  }
+
+  $('chooseBtn').addEventListener('click', () => $('files').click());
+  $('addMore').addEventListener('click', () => $('files').click());
+  $('files').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+
+  const dz = $('dropzone');
+  ['dragover', 'dragenter'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('drag'); }));
+  ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('drag'); }));
+  dz.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+  // Clipboard paste support (Ctrl+V)
+  document.addEventListener('paste', e => {
+    const pasted = [...(e.clipboardData?.items || [])].filter(it => it.type.startsWith('image/')).map(it => it.getAsFile()).filter(Boolean);
+    if (pasted.length) addFiles(pasted);
+  });
+
+  // Tabs
+  document.querySelectorAll('.ik-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      document.querySelectorAll('.ik-tabs button').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      ['export', 'crop', 'edit', 'watermark'].forEach(p => { $('panel-' + p).hidden = p !== target; });
+    });
+  });
+
+  function renderQueue() {
+    const wrap = $('queue');
+    wrap.innerHTML = '';
+    items.forEach((it, i) => {
+      const row = document.createElement('div');
+      row.className = 'ik-q-item' + (i === active ? ' active' : '');
+      const im = document.createElement('img');
+      im.src = it.url; im.alt = it.name;
+      const lbl = document.createElement('span');
+      lbl.textContent = it.name;
+      const del = document.createElement('button');
+      del.className = 'ik-q-del'; del.type = 'button'; del.textContent = '×';
+      del.setAttribute('aria-label', 'Remove image');
+      del.onclick = ev => {
+        ev.stopPropagation();
+        URL.revokeObjectURL(it.url);
+        items.splice(i, 1);
+        if (!items.length) {
+          $('app').hidden = true;
+          return;
+        }
+        active = Math.min(active, items.length - 1);
+        selectItem(active);
+      };
+      row.append(im, lbl, del);
+      row.onclick = () => selectItem(i);
+      wrap.append(row);
+    });
+  }
+
+  function syncControlsFromItem(it) {
+    ['brightness', 'contrast', 'saturation', 'blur'].forEach(k => {
+      $(k).value = it[k];
+      $(k + 'Val').textContent = it[k] + (k === 'blur' ? 'px' : '%');
+    });
+    $('outW').value = it.outW;
+    $('outH').value = it.outH;
+    $('cropX').value = it.crop ? it.crop.x : 0;
+    $('cropY').value = it.crop ? it.crop.y : 0;
+    $('cropW').value = it.crop ? it.crop.w : it.img.naturalWidth;
+    $('cropH').value = it.crop ? it.crop.h : it.img.naturalHeight;
+    $('wmText').value = it.wmText;
+    $('wmSize').value = it.wmSize;
+    $('wmColor').value = it.wmColor;
+    $('wmOpacity').value = it.wmOpacity;
+    $('wmOpacityVal').textContent = it.wmOpacity + '%';
+    $('wmPosition').value = it.wmPosition;
+    $('wmShadow').checked = it.wmShadow;
+    $('imageInfo').textContent = `${it.name} · ${it.img.naturalWidth}×${it.img.naturalHeight} · ${fmtKB(it.file.size)}`;
+    $('statOrig').textContent = fmtKB(it.file.size);
+  }
+
+  function selectItem(i) {
+    active = i;
+    const it = cur();
+    if (!it) return;
+    showOriginal = false;
+    $('originalBtn').textContent = lang === 'ta' ? 'மூலப் படம்' : 'Show Original';
+    syncControlsFromItem(it);
+    renderQueue();
+    draw();
+    scheduleEstimate();
+  }
+
+  function isQuarterTurn(rot) {
+    const r = ((rot % 360) + 360) % 360;
+    return r === 90 || r === 270;
+  }
+
+  function drawWatermark(c, w, h, it) {
+    const text = it.wmText.trim();
+    if (!text) return;
+    const size = Math.max(10, Math.min(240, Number(it.wmSize) || 36)) * Math.max(0.4, w / 1000);
+    c.save();
+    c.font = `800 ${Math.round(size)}px "DM Sans", "Noto Sans Tamil", system-ui, sans-serif`;
+    c.globalAlpha = (Number(it.wmOpacity) || 55) / 100;
+    c.fillStyle = it.wmColor || '#ffffff';
+    if (it.wmShadow) {
+      c.shadowColor = 'rgba(0,0,0,0.65)';
+      c.shadowBlur = Math.max(4, size / 4);
+      c.shadowOffsetX = 1; c.shadowOffsetY = 2;
+    }
+    const pad = Math.max(16, size * 0.6);
+    if (it.wmPosition === 'tile') {
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.translate(w / 2, h / 2); c.rotate(-Math.PI / 6);
+      const stepX = Math.max(180, c.measureText(text).width + 90);
+      const stepY = Math.max(120, size * 3.5);
+      for (let y = -h; y <= h; y += stepY) {
+        for (let x = -w; x <= w; x += stepX) c.fillText(text, x, y);
+      }
+      c.restore();
+      return;
+    }
+    const tw = c.measureText(text).width;
+    let x = pad, y = h - pad;
+    if (it.wmPosition === 'br') x = w - tw - pad;
+    if (it.wmPosition === 'bl') x = pad;
+    if (it.wmPosition === 'tr') { x = w - tw - pad; y = size + pad * 0.5; }
+    if (it.wmPosition === 'tl') { x = pad; y = size + pad * 0.5; }
+    if (it.wmPosition === 'center') { x = (w - tw) / 2; y = h / 2 + size / 3; }
+    c.fillText(text, x, y);
+    c.restore();
+  }
+
+  function renderToCanvas(targetCanvas, it, outW, outH, useOriginal = false) {
+    const src = useOriginal ? { x: 0, y: 0, w: it.img.naturalWidth, h: it.img.naturalHeight } : (it.crop || { x: 0, y: 0, w: it.img.naturalWidth, h: it.img.naturalHeight });
+    const quarter = !useOriginal && isQuarterTurn(it.rotation);
+    const dw = quarter ? outH : outW;
+    const dh = quarter ? outW : outH;
+    targetCanvas.width = dw;
+    targetCanvas.height = dh;
+    const c = targetCanvas.getContext('2d');
+    c.save();
+    c.clearRect(0, 0, dw, dh);
+    c.translate(dw / 2, dh / 2);
+    if (!useOriginal) {
+      c.rotate((it.rotation * Math.PI) / 180);
+      c.scale(it.flipX, it.flipY);
+      const extraFilter = it.filter && it.filter !== 'none' ? ` ${it.filter}` : '';
+      c.filter = `brightness(${it.brightness}%) contrast(${it.contrast}%) saturate(${it.saturation}%) blur(${it.blur}px)${extraFilter}`;
+    }
+    c.drawImage(it.img, src.x, src.y, src.w, src.h, -outW / 2, -outH / 2, outW, outH);
+    c.restore();
+    c.filter = 'none';
+    if (!useOriginal && it.wmText) drawWatermark(c, dw, dh, it);
+  }
+
+  function draw() {
+    const it = cur();
+    if (!it) return;
+    const src = it.crop || { x: 0, y: 0, w: it.img.naturalWidth, h: it.img.naturalHeight };
+    // Keep preview fast by capping preview side at 1200px while preserving aspect ratio
+    const scale = Math.min(1, 1200 / Math.max(src.w, src.h));
+    const pw = Math.max(1, Math.round(src.w * scale));
+    const ph = Math.max(1, Math.round(src.h * scale));
+    renderToCanvas(canvas, it, pw, ph, showOriginal);
+  }
+
+  // FIXED: uses c.toBlob (HTMLCanvasElement), NOT x.toBlob (Context2D)!
+  function makeBlob(it, overrideQuality = null) {
+    return new Promise(resolve => {
+      try {
+        const src = it.crop || { x: 0, y: 0, w: it.img.naturalWidth, h: it.img.naturalHeight };
+        let w = Math.max(1, Math.min(12000, Number(it.outW) || src.w));
+        let h = Math.max(1, Math.min(12000, Number(it.outH) || src.h));
+        if (w * h > 16000000) {
+          const s = Math.sqrt(16000000 / (w * h));
+          w = Math.max(1, Math.floor(w * s));
+          h = Math.max(1, Math.floor(h * s));
+        }
+        const off = document.createElement('canvas');
+        renderToCanvas(off, it, w, h, false);
+        const mime = $('format').value;
+        const q = overrideQuality !== null ? overrideQuality : (Number($('quality').value) / 100);
+        off.toBlob(blob => {
+          resolve(blob ? { blob, w: off.width, h: off.height, mime } : null);
+        }, mime, q);
+      } catch (err) {
+        console.error('Export failed', err);
+        resolve(null);
+      }
+    });
+  }
+
+  function scheduleEstimate() {
+    clearTimeout(estTimer);
+    estTimer = setTimeout(async () => {
+      const it = cur();
+      if (!it) return;
+      const r = await makeBlob(it);
+      if (!r) return;
+      $('statOut').textContent = fmtKB(r.blob.size);
+      const diff = ((it.file.size - r.blob.size) / it.file.size) * 100;
+      $('statSaved').textContent = diff >= 0 ? `-${diff.toFixed(0)}%` : `+${Math.abs(diff).toFixed(0)}%`;
+    }, 240);
+  }
+
+  // Target KB binary-search compressor
+  async function compressToTargetKB(kb) {
+    const it = cur();
+    if (!it) return;
+    if ($('format').value === 'image/png') {
+      $('format').value = 'image/jpeg';
+      toast('Switched to JPG for Target KB compression.', 'info');
+    }
+    const targetBytes = kb * 1024;
+    let lo = 0.08, hi = 0.96, best = null;
+    for (let i = 0; i < 8; i++) {
+      const mid = (lo + hi) / 2;
+      const r = await makeBlob(it, mid);
+      if (!r) break;
+      if (r.blob.size <= targetBytes) {
+        best = { ...r, q: mid };
+        lo = mid;
+      } else {
+        hi = mid;
+        if (!best) best = { ...r, q: mid };
+      }
+    }
+    if (!best) { toast('Could not compress image.', 'error'); return; }
+    const pct = Math.round(best.q * 100);
+    $('quality').value = pct;
+    $('qualityVal').textContent = pct + '%';
+    $('statOut').textContent = fmtKB(best.blob.size);
+    const diff = ((it.file.size - best.blob.size) / it.file.size) * 100;
+    $('statSaved').textContent = diff >= 0 ? `-${diff.toFixed(0)}%` : `+${Math.abs(diff).toFixed(0)}%`;
+    $('status').textContent = `Target ~${kb} KB reached at ${pct}% quality (${fmtKB(best.blob.size)}).`;
+    toast(`Compressed to ${fmtKB(best.blob.size)} (${pct}%)`, 'success');
+  }
+
+  // Controls wiring
+  ['brightness', 'contrast', 'saturation', 'blur'].forEach(k => {
+    $(k).addEventListener('input', () => {
+      const it = cur(); if (!it) return;
+      it[k] = Number($(k).value);
+      $(k + 'Val').textContent = it[k] + (k === 'blur' ? 'px' : '%');
+      draw(); scheduleEstimate();
+    });
+  });
+  document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
+    const it = cur(); if (!it) return;
+    it.filter = b.dataset.filter; draw(); scheduleEstimate();
+  }));
+  $('rotateLeft').addEventListener('click', () => { const it = cur(); if (!it) return; it.rotation = (it.rotation - 90) % 360; draw(); scheduleEstimate(); });
+  $('rotateRight').addEventListener('click', () => { const it = cur(); if (!it) return; it.rotation = (it.rotation + 90) % 360; draw(); scheduleEstimate(); });
+  $('flipH').addEventListener('click', () => { const it = cur(); if (!it) return; it.flipX *= -1; draw(); scheduleEstimate(); });
+  $('flipV').addEventListener('click', () => { const it = cur(); if (!it) return; it.flipY *= -1; draw(); scheduleEstimate(); });
+  $('resetEdit').addEventListener('click', () => {
+    const it = cur(); if (!it) return;
+    Object.assign(it, { brightness: 100, contrast: 100, saturation: 100, blur: 0, filter: 'none', rotation: 0, flipX: 1, flipY: 1 });
+    syncControlsFromItem(it); draw(); scheduleEstimate();
+    toast('Edits reset', 'info');
+  });
+
+  $('originalBtn').addEventListener('click', () => {
+    showOriginal = !showOriginal;
+    $('originalBtn').textContent = showOriginal ? (lang === 'ta' ? 'திருத்திய படம்' : 'Show Edited') : (lang === 'ta' ? 'மூலப் படம்' : 'Show Original');
+    draw();
+  });
+
+  // Resize & Crop
+  $('outW').addEventListener('input', () => {
+    const it = cur(); if (!it) return;
+    it.outW = Number($('outW').value) || 1;
+    if ($('aspectLock').checked) {
+      const src = it.crop || { w: it.img.naturalWidth, h: it.img.naturalHeight };
+      it.outH = Math.max(1, Math.round(it.outW * (src.h / src.w)));
+      $('outH').value = it.outH;
+    }
+    scheduleEstimate();
+  });
+  $('outH').addEventListener('input', () => {
+    const it = cur(); if (!it) return;
+    it.outH = Number($('outH').value) || 1;
+    if ($('aspectLock').checked) {
+      const src = it.crop || { w: it.img.naturalWidth, h: it.img.naturalHeight };
+      it.outW = Math.max(1, Math.round(it.outH * (src.w / src.h)));
+      $('outW').value = it.outW;
+    }
+    scheduleEstimate();
+  });
+  document.querySelectorAll('[data-scale]').forEach(b => b.addEventListener('click', () => {
+    const it = cur(); if (!it) return;
+    const s = Number(b.dataset.scale);
+    const src = it.crop || { w: it.img.naturalWidth, h: it.img.naturalHeight };
+    it.outW = Math.max(1, Math.round(src.w * s));
+    it.outH = Math.max(1, Math.round(src.h * s));
+    $('outW').value = it.outW; $('outH').value = it.outH;
+    scheduleEstimate();
+  }));
+  $('preset').addEventListener('change', () => {
+    const it = cur(); if (!it || !$('preset').value) return;
+    const [w, h] = $('preset').value.split('x').map(Number);
+    it.outW = w; it.outH = h;
+    $('outW').value = w; $('outH').value = h;
+    scheduleEstimate();
+  });
+
+  document.querySelectorAll('[data-ratio]').forEach(b => b.addEventListener('click', () => {
+    const it = cur(); if (!it) return;
+    const nw = it.img.naturalWidth, nh = it.img.naturalHeight;
+    if (b.dataset.ratio === 'free') {
+      it.crop = null; it.outW = nw; it.outH = nh;
+      syncControlsFromItem(it); draw(); scheduleEstimate();
+      return;
+    }
+    const [rw, rh] = b.dataset.ratio.split(':').map(Number);
+    const targetR = rw / rh;
+    let cw = nw, ch = nh;
+    if (nw / nh > targetR) cw = Math.round(nh * targetR);
+    else ch = Math.round(nw / targetR);
+    const x = Math.round((nw - cw) / 2);
+    const y = Math.round((nh - ch) / 2);
+    it.crop = { x, y, w: cw, h: ch };
+    it.outW = cw; it.outH = ch;
+    syncControlsFromItem(it); draw(); scheduleEstimate();
+    toast(`Cropped to ${b.dataset.ratio}`, 'success');
+  }));
+
+  $('fullCrop').addEventListener('click', () => {
+    const it = cur(); if (!it) return;
+    it.crop = null; it.outW = it.img.naturalWidth; it.outH = it.img.naturalHeight;
+    syncControlsFromItem(it); draw(); scheduleEstimate();
+  });
+  $('applyCrop').addEventListener('click', () => {
+    const it = cur(); if (!it) return;
+    const x = Number($('cropX').value), y = Number($('cropY').value);
+    const w = Number($('cropW').value), h = Number($('cropH').value);
+    if (![x, y, w, h].every(Number.isFinite) || x < 0 || y < 0 || w < 1 || h < 1 || x + w > it.img.naturalWidth || y + h > it.img.naturalHeight) {
+      toast('Crop area is outside the original image.', 'error');
+      return;
+    }
+    it.crop = { x, y, w, h }; it.outW = w; it.outH = h;
+    syncControlsFromItem(it); draw(); scheduleEstimate();
+    toast('Crop applied!', 'success');
+  });
+
+  // Watermark wiring (saved per image!)
+  ['wmText', 'wmSize', 'wmColor', 'wmOpacity', 'wmPosition', 'wmShadow'].forEach(id => {
+    const ev = id === 'wmPosition' || id === 'wmShadow' ? 'change' : 'input';
+    $(id).addEventListener(ev, () => {
+      const it = cur(); if (!it) return;
+      it.wmText = $('wmText').value;
+      it.wmSize = Number($('wmSize').value) || 36;
+      it.wmColor = $('wmColor').value;
+      it.wmOpacity = Number($('wmOpacity').value) || 55;
+      it.wmPosition = $('wmPosition').value;
+      it.wmShadow = $('wmShadow').checked;
+      $('wmOpacityVal').textContent = it.wmOpacity + '%';
+      draw(); scheduleEstimate();
+    });
+  });
+
+  // Export wiring
+  $('format').addEventListener('change', scheduleEstimate);
+  $('quality').addEventListener('input', () => {
+    $('qualityVal').textContent = $('quality').value + '%';
+    scheduleEstimate();
+  });
+  document.querySelectorAll('[data-kb]').forEach(b => b.addEventListener('click', () => {
+    $('targetKb').value = b.dataset.kb;
+    compressToTargetKB(Number(b.dataset.kb));
+  }));
+  $('applyTargetKb').addEventListener('click', () => {
+    const kb = Number($('targetKb').value);
+    if (!kb || kb < 10) { toast('Enter a Target KB ≥ 10.', 'warning'); return; }
+    compressToTargetKB(kb);
+  });
+
+  const extFor = mime => mime === 'image/jpeg' ? 'jpg' : (mime.split('/')[1] || 'png');
+
+  $('downloadOne').addEventListener('click', async () => {
+    const it = cur(); if (!it) return;
+    const r = await makeBlob(it);
+    if (!r) { toast('Export failed. Try smaller dimensions.', 'error'); return; }
+    const url = URL.createObjectURL(r.blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = it.name.replace(/\.[^.]+$/, '') + `-edited.${extFor(r.mime)}`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
+    $('status').textContent = `Downloaded ${r.w}×${r.h} · ${fmtKB(r.blob.size)}`;
+    toast(`Exported ${fmtKB(r.blob.size)}!`, 'success');
+  });
+
+  $('copyImgBtn').addEventListener('click', async () => {
+    const it = cur(); if (!it) return;
+    try {
+      const off = document.createElement('canvas');
+      const src = it.crop || { x: 0, y: 0, w: it.img.naturalWidth, h: it.img.naturalHeight };
+      renderToCanvas(off, it, Number(it.outW) || src.w, Number(it.outH) || src.h, false);
+      const blob = await new Promise(res => off.toBlob(res, 'image/png'));
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      toast('Image copied to clipboard!', 'success');
+    } catch {
+      toast('Clipboard image copy not supported here.', 'warning');
+    }
+  });
+
+  $('downloadAll').addEventListener('click', async () => {
+    if (!items.length) return;
+    if (items.length === 1) { $('downloadOne').click(); return; }
+    if (typeof JSZip !== 'undefined') {
+      const zip = new JSZip();
+      let ok = 0;
+      for (let i = 0; i < items.length; i++) {
+        $('status').textContent = `Processing ${i + 1} / ${items.length}…`;
+        const r = await makeBlob(items[i]);
+        if (r) {
+          zip.file(items[i].name.replace(/\.[^.]+$/, '') + `-edited.${extFor(r.mime)}`, r.blob);
+          ok++;
+        }
+      }
+      const zblob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(zblob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'imagekit-pro-batch.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      $('status').textContent = `ZIP ready (${ok} images · ${fmtKB(zblob.size)})`;
+      toast(`Downloaded ${ok} images as ZIP!`, 'success');
+    } else {
+      for (let i = 0; i < items.length; i++) {
+        const r = await makeBlob(items[i]);
+        if (!r) continue;
+        const url = URL.createObjectURL(r.blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = items[i].name.replace(/\.[^.]+$/, '') + `-edited.${extFor(r.mime)}`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2500);
+        await new Promise(res => setTimeout(res, 260));
+      }
+      toast(`Exported ${items.length} images!`, 'success');
+    }
+  });
+
+  // Bilingual toggle
+  function applyLang() {
+    document.documentElement.lang = lang;
+    $('langBtn').textContent = lang === 'en' ? 'தமிழ்' : 'English';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.textContent = lang === 'ta' ? el.dataset.ta : el.dataset.en;
+    });
+  }
+  $('langBtn').addEventListener('click', () => {
+    lang = lang === 'en' ? 'ta' : 'en';
+    try { localStorage.setItem(LANG_KEY, lang); } catch {}
+    applyLang();
+  });
+
+  try { if (localStorage.getItem(LANG_KEY) === 'ta') lang = 'ta'; } catch {}
+  $('yr').textContent = new Date().getFullYear();
+  applyLang();
+})();

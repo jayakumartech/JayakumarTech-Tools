@@ -29,7 +29,7 @@ JK Tools is a free, privacy-first, mobile-friendly collection of **20 browser-ba
 | 2 | **FormFit India** (8 Indian exam presets, Target KB, Crop/Zoom, Name/Date strip, 4×6 sheet) | `tools/formfit-india` | Image | ✅ Redesigned & Live-Tested |
 | 3 | **Pocket Finance** (Income/Expense, Breakdown Chart, Budgets, Backup/Restore) | `tools/pocket-finance` | Business | ✅ Redesigned & Live-Tested |
 | 4 | **GST Invoice Maker** (A4 Print, Amount in Words, Profile Auto-Save, History Delete) | `tools/gst-invoice-maker` | Business | ✅ Redesigned & Live-Tested |
-| 5 | ImageKit Pro | `tools/imagekit-pro` | Image | ⏳ Redesign queued |
+| 5 | **ImageKit Pro** (Target KB, JPG/PNG/WebP, Crop, Rotate, Filters, Watermark, ZIP) | `tools/imagekit-pro` | Image | ✅ Redesigned & Live-Tested |
 | 6 | **Smart QR India** (Live QR, 11 types incl. Google Review, UPI Standee, Logo/Frame) | `tools/smart-qr-india` | Business | ✅ Redesigned & Live-Tested |
 | 7 | India Tax Calculator | `tools/india-tax-calculator` | Business | ⏳ Redesign queued |
 | 8 | VideoKit | `tools/videokit` | Media | ⏳ Redesign queued |

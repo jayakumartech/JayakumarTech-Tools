@@ -1,15 +1,255 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10131d"><title>ImageKit Pro | JayakumarTech Tools</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="../../shared/tool-shell.css">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="ImageKit Pro — Free, private browser-based image compressor, resizer, cropper, editor, watermarker & converter (JPG, PNG, WebP) with Target KB, presets, and batch ZIP export.">
+  <title>ImageKit Pro | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
 </head>
-<body><header class="top"><a href="../../index.html" class="back">← JayakumarTech Tools</a><div class="brand"><span class="logo">IK</span><span><b>ImageKit Pro</b><small>PROFESSIONAL IMAGE TOOLKIT</small></span></div><div class="head-actions"><button id="langBtn" class="iconbtn">தமிழ்</button><button id="themeBtn" class="iconbtn">☼</button></div></header>
-<main><section class="hero"><p class="eyebrow">JAYAKUMARTECH TOOLS / IMAGE</p><h1 id="heroTitle">Your complete image workspace.</h1><p id="heroDesc">Resize, crop, edit, watermark and convert images — right on your device.</p></section>
-<section class="uploadbox" id="dropzone"><input id="files" type="file" accept="image/*" multiple hidden><button class="primary" id="chooseBtn">＋ Choose images</button><span id="dropText">or drag & drop multiple images here</span><small>JPG · PNG · WebP · GIF first frame · BMP where supported</small></section>
-<div id="app" hidden>
-<nav class="tabs"><button class="tab active" data-tab="edit">Edit</button><button class="tab" data-tab="crop">Crop & Resize</button><button class="tab" data-tab="watermark">Watermark</button><button class="tab" data-tab="export">Export</button></nav>
-<div class="layout"><aside class="sidebar"><h3 id="queueTitle">Image queue</h3><div id="queue"></div><button id="addMore" class="secondary full">＋ Add more</button><div class="tip">Files are processed locally in your browser. They are not uploaded.</div></aside>
-<section class="editor"><div class="canvaswrap"><canvas id="canvas"></canvas></div><div class="compare"><span id="imageInfo">No image selected</span><button id="originalBtn" class="secondary">Show original</button></div>
-<div class="toolpanel" id="panel-edit"><div class="sectionhead">Adjustments</div><div class="sliders"><label>Brightness <output id="brightnessVal">100%</output><input id="brightness" type="range" min="0" max="200" value="100"></label><label>Contrast <output id="contrastVal">100%</output><input id="contrast" type="range" min="0" max="200" value="100"></label><label>Saturation <output id="saturationVal">100%</output><input id="saturation" type="range" min="0" max="200" value="100"></label><label>Blur <output id="blurVal">0px</output><input id="blur" type="range" min="0" max="10" value="0"></label></div><div class="actions"><button id="rotateLeft" class="secondary">↶ Rotate</button><button id="rotateRight" class="secondary">↷ Rotate</button><button id="flipH" class="secondary">⇋ Flip H</button><button id="flipV" class="secondary">⇅ Flip V</button><button id="resetEdit" class="secondary">Reset edits</button></div><div class="sectionhead">Quick filters</div><div class="filters"><button data-filter="none">Original</button><button data-filter="grayscale(1)">B&amp;W</button><button data-filter="sepia(1)">Sepia</button><button data-filter="contrast(1.25) saturate(1.25)">Vivid</button><button data-filter="brightness(1.12) saturate(.8)">Soft</button></div></div>
-<div class="toolpanel" id="panel-crop" hidden><div class="sectionhead">Crop & resize</div><div class="grid4"><label>X<input id="cropX" type="number" min="0" value="0"></label><label>Y<input id="cropY" type="number" min="0" value="0"></label><label>Crop width<input id="cropW" type="number" min="1"></label><label>Crop height<input id="cropH" type="number" min="1"></label></div><div class="actions"><button id="fullCrop" class="secondary">Use full image</button><button id="applyCrop" class="primary">Apply crop</button></div><div class="sectionhead">Output dimensions</div><div class="grid2"><label>Width (px)<input id="outW" type="number" min="1" max="12000"></label><label>Height (px)<input id="outH" type="number" min="1" max="12000"></label></div><label class="check"><input id="aspectLock" type="checkbox" checked> Keep aspect ratio</label><label>Resize preset<select id="preset"><option value="">Custom dimensions</option><option value="1920x1080">1920 × 1080</option><option value="1280x720">1280 × 720</option><option value="1080x1080">1080 × 1080</option><option value="1080x1350">1080 × 1350</option><option value="1080x1920">1080 × 1920</option><option value="800x800">800 × 800</option></select></label></div>
-<div class="toolpanel" id="panel-watermark" hidden><div class="sectionhead">Text watermark</div><label>Watermark text<input id="wmText" type="text" placeholder="© Your name or brand"></label><div class="grid2"><label>Size (px)<input id="wmSize" type="number" min="8" max="300" value="36"></label><label>Opacity <output id="wmOpacityVal">55%</output><input id="wmOpacity" type="range" min="5" max="100" value="55"></label></div><label>Position<select id="wmPosition"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="center">Center</option><option value="tr">Top right</option><option value="tl">Top left</option></select></label><label class="check"><input id="wmShadow" type="checkbox" checked> Add text shadow</label><p class="hint">Watermark is applied to the exported image, not the original file.</p></div>
-<div class="toolpanel" id="panel-export" hidden><div class="sectionhead">Export settings</div><label>Format<select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label><label>Quality <output id="qualityVal">90%</output><input id="quality" type="range" min="10" max="100" value="90"></label><div class="actions"><button id="downloadOne" class="primary">Download current image</button><button id="downloadAll" class="secondary">Download all images</button></div><p id="status" aria-live="polite"></p></div>
-</section></div></div><p class="privacy">🔒 <span id="privacyText">Private by design — your images stay on this device.</span></p></main><footer>© JayakumarTech · ImageKit Pro v2.0 · MIT License</footer><script src="js/app.js"></script><script src="../../shared/tool-shell.js"></script></body></html>
+<body>
+  <header class="ik-topbar">
+    <a class="ik-brand" href="../../index.html">
+      <span class="ik-brand-badge" aria-hidden="true">IK</span>
+      <span class="ik-brand-copy">
+        <strong data-en="ImageKit Pro" data-ta="ImageKit Pro">ImageKit Pro</strong>
+        <small>JK TOOLS</small>
+      </span>
+    </a>
+    <nav class="ik-nav">
+      <a class="ik-nav-btn" href="../../index.html" data-en="← All Tools" data-ta="← கருவிகள்">← All Tools</a>
+      <button class="ik-nav-btn" id="langBtn" type="button">தமிழ்</button>
+    </nav>
+  </header>
+
+  <main class="ik-main">
+    <section class="ik-hero">
+      <p class="ik-eyebrow" data-en="100% BROWSER-SIDE · ZERO UPLOADS · BATCH READY" data-ta="100% உலாவியிலேயே · UPLOAD இல்லை · BATCH READY">100% BROWSER-SIDE · ZERO UPLOADS · BATCH READY</p>
+      <h1 data-en="Your complete image studio." data-ta="உங்கள் முழுமையான Image Studio.">Your complete image studio.</h1>
+      <p class="ik-sub" data-en="Compress to Target KB, convert JPG/PNG/WebP, resize, crop, adjust filters, add watermarks &amp; export ZIP — privately on your device." data-ta="Target KB compress, JPG/PNG/WebP மாற்றம், Resize, Crop, Filters, Watermark &amp; ZIP பதிவிறக்கம் — அனைத்தும் உங்கள் சாதனத்திலேயே.">Compress to Target KB, convert JPG/PNG/WebP, resize, crop, adjust filters, add watermarks &amp; export ZIP — privately on your device.</p>
+    </section>
+
+    <!-- Upload Dropzone -->
+    <section class="ik-upload" id="dropzone">
+      <input id="files" type="file" accept="image/*" multiple hidden>
+      <div class="ik-upload-icon" aria-hidden="true">＋</div>
+      <div class="ik-upload-copy">
+        <strong data-en="Drop images here or choose files" data-ta="படங்களை இங்கே விடவும் அல்லது தேர்வு செய்க">Drop images here or choose files</strong>
+        <span data-en="JPG · PNG · WebP · GIF (first frame) · Paste with Ctrl+V" data-ta="JPG · PNG · WebP · GIF · Ctrl+V மூலம் ஒட்டலாம்">JPG · PNG · WebP · GIF (first frame) · Paste with Ctrl+V</span>
+      </div>
+      <button class="ik-btn ik-btn-primary" id="chooseBtn" type="button" data-en="Choose Images" data-ta="படங்களைத் தேர்வு">Choose Images</button>
+    </section>
+
+    <!-- Workspace (shown after at least 1 image is added) -->
+    <div id="app" hidden>
+      <nav class="ik-tabs" role="tablist" aria-label="Image tools">
+        <button class="active" type="button" data-tab="export" role="tab" aria-selected="true" data-en="Compress &amp; Export" data-ta="Compress &amp; Export">Compress &amp; Export</button>
+        <button type="button" data-tab="crop" role="tab" aria-selected="false" data-en="Crop &amp; Resize" data-ta="Crop &amp; Resize">Crop &amp; Resize</button>
+        <button type="button" data-tab="edit" role="tab" aria-selected="false" data-en="Filters &amp; Rotate" data-ta="Filters &amp; Rotate">Filters &amp; Rotate</button>
+        <button type="button" data-tab="watermark" role="tab" aria-selected="false" data-en="Watermark" data-ta="Watermark">Watermark</button>
+      </nav>
+
+      <div class="ik-layout">
+        <!-- Left: Controls -->
+        <aside class="ik-panel ik-controls">
+          <!-- Compress & Export -->
+          <div class="ik-pane" id="panel-export">
+            <h2 data-en="Compress &amp; Convert" data-ta="Compress &amp; Convert">Compress &amp; Convert</h2>
+            <label class="ik-field">
+              <span data-en="Output Format" data-ta="வெளியீட்டு வடிவம்">Output Format</span>
+              <select id="format">
+                <option value="image/webp" selected>WebP (Smallest · Web)</option>
+                <option value="image/jpeg">JPG (Universal · Photos)</option>
+                <option value="image/png">PNG (Lossless · Transparent)</option>
+              </select>
+            </label>
+
+            <label class="ik-field">
+              <span class="ik-label-row"><span data-en="Quality" data-ta="தரம் (Quality)">Quality</span><output id="qualityVal">82%</output></span>
+              <input id="quality" type="range" min="10" max="100" value="82">
+            </label>
+
+            <div class="ik-divider"></div>
+
+            <label class="ik-field">
+              <span data-en="Target File Size (KB, optional)" data-ta="இலக்கு கோப்பு அளவு (KB)">Target File Size (KB, optional)</span>
+              <input id="targetKb" type="number" min="10" max="10000" placeholder="e.g. 100">
+            </label>
+            <div class="ik-chips" aria-label="Target KB presets">
+              <button type="button" data-kb="50">50 KB</button>
+              <button type="button" data-kb="100">100 KB</button>
+              <button type="button" data-kb="200">200 KB</button>
+              <button type="button" data-kb="500">500 KB</button>
+              <button type="button" id="applyTargetKb" class="ik-chip-accent" data-en="Hit Target" data-ta="இலக்கை அடை">Hit Target</button>
+            </div>
+
+            <div class="ik-stats" id="sizeStats">
+              <div><small data-en="Original" data-ta="மூலம்">Original</small><strong id="statOrig">—</strong></div>
+              <div><small data-en="Output Est." data-ta="புதிய அளவு">Output Est.</small><strong id="statOut">—</strong></div>
+              <div><small data-en="Saved" data-ta="சேமிப்பு">Saved</small><strong id="statSaved" class="ik-saved">—</strong></div>
+            </div>
+
+            <div class="ik-btn-stack">
+              <button id="downloadOne" class="ik-btn ik-btn-primary" type="button" data-en="↓ Download Image" data-ta="↓ படத்தைப் பதிவிறக்கு">↓ Download Image</button>
+              <div class="ik-grid-2">
+                <button id="copyImgBtn" class="ik-btn ik-btn-secondary" type="button" data-en="Copy Image" data-ta="நகலெடு">Copy Image</button>
+                <button id="downloadAll" class="ik-btn ik-btn-accent" type="button" data-en="Download All (ZIP)" data-ta="அனைத்தும் (ZIP)">Download All (ZIP)</button>
+              </div>
+            </div>
+            <p id="status" class="ik-status" role="status"></p>
+          </div>
+
+          <!-- Crop & Resize -->
+          <div class="ik-pane" id="panel-crop" hidden>
+            <h2 data-en="Resize Dimensions" data-ta="அளவு மாற்று">Resize Dimensions</h2>
+            <div class="ik-grid-2">
+              <label class="ik-field"><span data-en="Width (px)" data-ta="அகலம் (px)">Width (px)</span><input id="outW" type="number" min="1" max="12000"></label>
+              <label class="ik-field"><span data-en="Height (px)" data-ta="உயரம் (px)">Height (px)</span><input id="outH" type="number" min="1" max="12000"></label>
+            </div>
+            <label class="ik-check"><input id="aspectLock" type="checkbox" checked><span data-en="Keep aspect ratio" data-ta="விகிதத்தைக் காக்கவும்">Keep aspect ratio</span></label>
+
+            <div class="ik-chips" aria-label="Scale percentage">
+              <span class="ik-chip-label" data-en="Scale:" data-ta="அளவு:">Scale:</span>
+              <button type="button" data-scale="0.25">25%</button>
+              <button type="button" data-scale="0.5">50%</button>
+              <button type="button" data-scale="0.75">75%</button>
+              <button type="button" data-scale="1">100%</button>
+            </div>
+
+            <label class="ik-field">
+              <span data-en="Social &amp; Web Presets" data-ta="சமூக வலைதள அளவுகள்">Social &amp; Web Presets</span>
+              <select id="preset">
+                <option value="">Custom dimensions</option>
+                <option value="1920x1080">Full HD (1920 × 1080)</option>
+                <option value="1280x720">YouTube Thumbnail (1280 × 720)</option>
+                <option value="1080x1080">Instagram Square (1080 × 1080)</option>
+                <option value="1080x1350">Instagram Portrait (1080 × 1350)</option>
+                <option value="1080x1920">Reel / Story (1080 × 1920)</option>
+                <option value="800x800">WhatsApp / Profile (800 × 800)</option>
+                <option value="1200x628">Link Preview / OG (1200 × 628)</option>
+              </select>
+            </label>
+
+            <div class="ik-divider"></div>
+
+            <h2 data-en="Crop Area" data-ta="படத்தை வெட்டு (Crop)">Crop Area</h2>
+            <div class="ik-chips" aria-label="Aspect ratio crop">
+              <button type="button" data-ratio="free" data-en="Full" data-ta="முழுமை">Full</button>
+              <button type="button" data-ratio="1:1">1:1</button>
+              <button type="button" data-ratio="4:3">4:3</button>
+              <button type="button" data-ratio="16:9">16:9</button>
+              <button type="button" data-ratio="9:16">9:16</button>
+              <button type="button" data-ratio="3:2">3:2</button>
+            </div>
+
+            <div class="ik-grid-2">
+              <label class="ik-field"><span>X (px)</span><input id="cropX" type="number" min="0" value="0"></label>
+              <label class="ik-field"><span>Y (px)</span><input id="cropY" type="number" min="0" value="0"></label>
+              <label class="ik-field"><span data-en="Crop W" data-ta="வெட்டு அகலம்">Crop W</span><input id="cropW" type="number" min="1"></label>
+              <label class="ik-field"><span data-en="Crop H" data-ta="வெட்டு உயரம்">Crop H</span><input id="cropH" type="number" min="1"></label>
+            </div>
+            <div class="ik-grid-2">
+              <button id="fullCrop" class="ik-btn ik-btn-secondary" type="button" data-en="Reset Crop" data-ta="முழுப் படம்">Reset Crop</button>
+              <button id="applyCrop" class="ik-btn ik-btn-primary" type="button" data-en="Apply Crop" data-ta="Crop பயன்படுத்து">Apply Crop</button>
+            </div>
+          </div>
+
+          <!-- Filters & Rotate -->
+          <div class="ik-pane" id="panel-edit" hidden>
+            <h2 data-en="Adjustments" data-ta="வண்ண மாற்றங்கள்">Adjustments</h2>
+            <label class="ik-field"><span class="ik-label-row"><span data-en="Brightness" data-ta="பிரகாசம்">Brightness</span><output id="brightnessVal">100%</output></span><input id="brightness" type="range" min="0" max="200" value="100"></label>
+            <label class="ik-field"><span class="ik-label-row"><span data-en="Contrast" data-ta="வேறுபாடு">Contrast</span><output id="contrastVal">100%</output></span><input id="contrast" type="range" min="0" max="200" value="100"></label>
+            <label class="ik-field"><span class="ik-label-row"><span data-en="Saturation" data-ta="நிறச் செறிவு">Saturation</span><output id="saturationVal">100%</output></span><input id="saturation" type="range" min="0" max="200" value="100"></label>
+            <label class="ik-field"><span class="ik-label-row"><span data-en="Blur" data-ta="மங்கல்">Blur</span><output id="blurVal">0px</output></span><input id="blur" type="range" min="0" max="12" value="0"></label>
+
+            <h3 class="ik-subhead" data-en="Quick Filters" data-ta="விரைவு Filters">Quick Filters</h3>
+            <div class="ik-chips">
+              <button type="button" data-filter="none">Original</button>
+              <button type="button" data-filter="grayscale(1)">B&amp;W</button>
+              <button type="button" data-filter="sepia(1)">Sepia</button>
+              <button type="button" data-filter="contrast(1.25) saturate(1.25)">Vivid</button>
+              <button type="button" data-filter="brightness(1.1) saturate(0.85)">Soft</button>
+              <button type="button" data-filter="invert(1)">Invert</button>
+            </div>
+
+            <div class="ik-divider"></div>
+            <h3 class="ik-subhead" data-en="Rotate &amp; Flip" data-ta="சுழற்று &amp; திருப்பு">Rotate &amp; Flip</h3>
+            <div class="ik-grid-2">
+              <button id="rotateLeft" class="ik-btn ik-btn-secondary" type="button">↶ 90° Left</button>
+              <button id="rotateRight" class="ik-btn ik-btn-secondary" type="button">↷ 90° Right</button>
+              <button id="flipH" class="ik-btn ik-btn-secondary" type="button">⇋ Flip H</button>
+              <button id="flipV" class="ik-btn ik-btn-secondary" type="button">⇅ Flip V</button>
+            </div>
+            <button id="resetEdit" class="ik-btn ik-btn-secondary ik-full" type="button" data-en="Reset All Edits" data-ta="மாற்றங்களை மீட்டமை">Reset All Edits</button>
+          </div>
+
+          <!-- Watermark -->
+          <div class="ik-pane" id="panel-watermark" hidden>
+            <h2 data-en="Text Watermark" data-ta="எழுத்து Watermark">Text Watermark</h2>
+            <label class="ik-field">
+              <span data-en="Watermark Text" data-ta="Watermark உரை">Watermark Text</span>
+              <input id="wmText" type="text" maxlength="80" placeholder="© Your brand or name">
+            </label>
+            <div class="ik-grid-2">
+              <label class="ik-field"><span data-en="Font Size (px)" data-ta="எழுத்து அளவு">Font Size (px)</span><input id="wmSize" type="number" min="10" max="240" value="36"></label>
+              <label class="ik-field"><span data-en="Text Color" data-ta="நிறம்">Text Color</span><input id="wmColor" type="color" value="#ffffff"></label>
+            </div>
+            <label class="ik-field">
+              <span class="ik-label-row"><span data-en="Opacity" data-ta="வெளிப்படைத்தன்மை">Opacity</span><output id="wmOpacityVal">55%</output></span>
+              <input id="wmOpacity" type="range" min="5" max="100" value="55">
+            </label>
+            <label class="ik-field">
+              <span data-en="Position" data-ta="இடம்">Position</span>
+              <select id="wmPosition">
+                <option value="br">Bottom Right</option>
+                <option value="bl">Bottom Left</option>
+                <option value="center">Center</option>
+                <option value="tr">Top Right</option>
+                <option value="tl">Top Left</option>
+                <option value="tile">Tiled (Diagonal Protect)</option>
+              </select>
+            </label>
+            <label class="ik-check"><input id="wmShadow" type="checkbox" checked><span data-en="Add subtle shadow" data-ta="நிழல் சேர்க்கவும்">Add subtle shadow</span></label>
+          </div>
+        </aside>
+
+        <!-- Right: Live Canvas & Queue -->
+        <section class="ik-panel ik-stage">
+          <div class="ik-stage-head">
+            <span id="imageInfo" class="ik-info">No image selected</span>
+            <button id="originalBtn" class="ik-btn ik-btn-secondary ik-btn-sm" type="button" data-en="Show Original" data-ta="மூலப் படம்">Show Original</button>
+          </div>
+
+          <div class="ik-canvas-wrap">
+            <canvas id="canvas"></canvas>
+          </div>
+
+          <div class="ik-queue-wrap">
+            <div class="ik-queue-head">
+              <h3 data-en="Image Queue" data-ta="படங்களின் பட்டியல்">Image Queue</h3>
+              <button id="addMore" class="ik-btn ik-btn-secondary ik-btn-sm" type="button" data-en="＋ Add More" data-ta="＋ மேலும் சேர்">＋ Add More</button>
+            </div>
+            <div id="queue" class="ik-queue"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <p class="ik-notice">
+      <strong data-en="Privacy First." data-ta="தனியுரிமை முதன்மை.">Privacy First.</strong>
+      <span data-en="All image editing, compression, cropping, and ZIP exports run 100% locally in your browser." data-ta="அனைத்து image editing, compression, cropping மற்றும் ZIP export-களும் 100% உங்கள் உலாவியிலேயே நடைபெறும்.">All image editing, compression, cropping, and ZIP exports run 100% locally in your browser.</span>
+    </p>
+  </main>
+
+  <footer class="ik-footer">© <span id="yr"></span> JK Tools · MIT License</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
