@@ -1,60 +1,337 @@
 (() => {
   'use strict';
+
   const tools = [
     {name:'JK PDF Studio',ta:'JK PDF Studio',badge:'NEW',desc:'Merge, split, organise and manage PDF files.',descTa:'PDF கோப்புகளை இணைக்கவும், பிரிக்கவும், ஒழுங்குபடுத்தவும்.',cat:'documents',icon:'pdf',path:'jk-pdf-studio'},
     {name:'FormFit India',ta:'FormFit India',desc:'Prepare passport photos and signatures for forms.',descTa:'விண்ணப்பங்களுக்கான பாஸ்போர்ட் புகைப்படம், கையொப்பம் தயார் செய்யுங்கள்.',cat:'image',icon:'passport',path:'formfit-india'},
-    {name:'ImageKit Pro',ta:'ImageKit Pro',desc:'Resize, crop and compress images in your browser.',descTa:'படங்களை resize, crop மற்றும் compress செய்யுங்கள்.',cat:'image',icon:'image',path:'imagekit-pro'},
-    {name:'Smart QR India',ta:'Smart QR India',badge:'POPULAR',desc:'Create QR codes for UPI, Wi-Fi, contacts and links.',descTa:'UPI, Wi-Fi, contacts மற்றும் links-க்கு QR உருவாக்குங்கள்.',cat:'business',icon:'qr',path:'smart-qr-india'},
-    {name:'GST Invoice Maker',ta:'GST Invoice Maker',desc:'Create invoices with Indian GST calculations.',descTa:'இந்திய GST கணக்கீட்டுடன் invoice உருவாக்குங்கள்.',cat:'business',icon:'invoice',path:'gst-invoice-maker'},
+    {name:'ImageKit Pro',ta:'ImageKit Pro',desc:'Resize, crop and compress images in your browser.',descTa:'படங்களை அளவு மாற்றவும், வெட்டவும், சுருக்கவும்.',cat:'image',icon:'image',path:'imagekit-pro'},
+    {name:'Smart QR India',ta:'Smart QR India',badge:'POPULAR',desc:'Create QR codes for UPI, Wi-Fi, contacts and links.',descTa:'UPI, Wi-Fi, தொடர்புகள், இணைப்புகளுக்கு QR உருவாக்குங்கள்.',cat:'business',icon:'qr',path:'smart-qr-india'},
+    {name:'GST Invoice Maker',ta:'GST Invoice Maker',desc:'Create invoices with Indian GST calculations.',descTa:'இந்திய GST கணக்கீட்டுடன் பில் / invoice உருவாக்குங்கள்.',cat:'business',icon:'invoice',path:'gst-invoice-maker'},
     {name:'Pocket Finance',ta:'Pocket Finance',desc:'Track income, expenses, budgets and savings.',descTa:'வருமானம், செலவுகள், பட்ஜெட், சேமிப்பைக் கண்காணியுங்கள்.',cat:'business',icon:'wallet',path:'pocket-finance'},
-    {name:'India Tax Calculator',ta:'India Tax Calculator',desc:'Estimate income tax and compare tax regimes.',descTa:'வருமான வரியை மதிப்பிட்டு tax regime ஒப்பிடுங்கள்.',cat:'business',icon:'tax',path:'india-tax-calculator'},
-    {name:'VideoKit',ta:'VideoKit',desc:'Browser-based video utilities and editing tools.',descTa:'Browser-ல் வீடியோ பயன்பாடுகள் மற்றும் editing கருவிகள்.',cat:'media',icon:'video',path:'videokit'},
-    {name:'AudioKit',ta:'AudioKit',desc:'Trim, convert and manage audio files.',descTa:'Audio கோப்புகளை trim, convert செய்து நிர்வகியுங்கள்.',cat:'media',icon:'audio',path:'audiokit'},
-    {name:'TextMaster',ta:'TextMaster',desc:'Format text, count words and clean content.',descTa:'Text format செய்யவும், சொற்களை எண்ணவும், சுத்தம் செய்யவும்.',cat:'text',icon:'text',path:'textmaster'},
+    {name:'India Tax Calculator',ta:'India Tax Calculator',desc:'Estimate income tax and compare tax regimes.',descTa:'வருமான வரியை மதிப்பிட்டு Old vs New ஒப்பிடுங்கள்.',cat:'business',icon:'tax',path:'india-tax-calculator'},
+    {name:'VideoKit',ta:'VideoKit',desc:'Browser-based video utilities and editing tools.',descTa:'உலாவியிலேயே வீடியோ திருத்தம் மற்றும் பயன்பாடுகள்.',cat:'media',icon:'video',path:'videokit'},
+    {name:'AudioKit',ta:'AudioKit',desc:'Trim, convert and manage audio files.',descTa:'ஆடியோ கோப்புகளை வெட்டவும், இணைக்கவும், சேமிக்கவும்.',cat:'media',icon:'audio',path:'audiokit'},
+    {name:'TextMaster',ta:'TextMaster',desc:'Format text, count words and clean content.',descTa:'உரையை வடிவமைக்கவும், சொற்களை எண்ணவும், சுத்தம் செய்யவும்.',cat:'text',icon:'text',path:'textmaster'},
     {name:'Tamil Typing Studio',ta:'Tamil Typing Studio',desc:'Tamil typing and Unicode text utilities.',descTa:'தமிழ் தட்டச்சு மற்றும் Unicode உரைக் கருவிகள்.',cat:'text',icon:'tamil',path:'tamil-typing-studio'},
-    {name:'JSON Toolkit',ta:'JSON Toolkit',desc:'Format, validate and minify JSON data.',descTa:'JSON தரவை format, validate மற்றும் minify செய்யுங்கள்.',cat:'developer',icon:'json',path:'json-toolkit'},
-    {name:'WebDev Toolbox',ta:'WebDev Toolbox',desc:'Useful utilities for everyday web development.',descTa:'Web development-க்கான அன்றாட பயன்பாட்டுக் கருவிகள்.',cat:'developer',icon:'code',path:'webdev-toolbox'},
+    {name:'JSON Toolkit',ta:'JSON Toolkit',desc:'Format, validate and minify JSON data.',descTa:'JSON தரவை வடிவமைக்கவும், சரிபார்க்கவும், சுருக்கவும்.',cat:'developer',icon:'json',path:'json-toolkit'},
+    {name:'WebDev Toolbox',ta:'WebDev Toolbox',desc:'Useful utilities for everyday web development.',descTa:'இணைய மேம்பாட்டிற்கான அன்றாட பயன்பாட்டுக் கருவிகள்.',cat:'developer',icon:'code',path:'webdev-toolbox'},
     {name:'India Unit Converter',ta:'India Unit Converter',desc:'Convert land, length, weight and everyday units.',descTa:'நிலம், நீளம், எடை உள்ளிட்ட அலகுகளை மாற்றுங்கள்.',cat:'utilities',icon:'convert',path:'india-unit-converter'},
     {name:'EMI & Loan Calculator',ta:'EMI & Loan Calculator',desc:'Calculate EMI, interest and repayment schedules.',descTa:'EMI, வட்டி மற்றும் கடன் தவணைகளைக் கணக்கிடுங்கள்.',cat:'utilities',icon:'emi',path:'emi-loan-calculator'},
-    {name:'Electricity Calculator India',ta:'Electricity Calculator India',desc:'Estimate appliance usage and electricity costs.',descTa:'மின்சார பயன்பாடு மற்றும் செலவை மதிப்பிடுங்கள்.',cat:'utilities',icon:'bolt',path:'electricity-calculator-india'},
-    {name:'Secure Password Toolkit',ta:'Secure Password Toolkit',badge:'OFFLINE',desc:'Generate strong passwords and check strength locally.',descTa:'வலுவான password உருவாக்கி அதன் வலிமையைச் சரிபாருங்கள்.',cat:'productivity',icon:'shield',path:'secure-password-toolkit'},
-    {name:'File Utility Box',ta:'File Utility Box',desc:'Inspect files and calculate file hashes.',descTa:'கோப்புகளை ஆய்வு செய்து file hash கணக்கிடுங்கள்.',cat:'productivity',icon:'file',path:'file-utility-box'},
-    {name:'Quick Notes & Tasks',ta:'Quick Notes & Tasks',desc:'Keep notes and to-do lists in your browser.',descTa:'Browser-ல் குறிப்புகள் மற்றும் செய்யவேண்டிய பட்டியலை வைத்துக்கொள்ளுங்கள்.',cat:'productivity',icon:'notes',path:'quick-notes-tasks'},
-    {name:'Barcode & Label Studio',ta:'Barcode & Label Studio',desc:'Create printable product barcodes and labels.',descTa:'அச்சிடக்கூடிய product barcode மற்றும் label உருவாக்குங்கள்.',cat:'business',icon:'barcode',path:'barcode-label-studio'}
+    {name:'Electricity Calculator India',ta:'Electricity Calculator India',desc:'Estimate appliance usage and electricity costs.',descTa:'மின்சார பயன்பாடு மற்றும் கட்டணத்தை மதிப்பிடுங்கள்.',cat:'utilities',icon:'bolt',path:'electricity-calculator-india'},
+    {name:'Secure Password Toolkit',ta:'Secure Password Toolkit',badge:'OFFLINE',desc:'Generate strong passwords and check strength locally.',descTa:'வலுவான கடவுச்சொல் உருவாக்கி பாதுகாப்பைச் சரிபாருங்கள்.',cat:'productivity',icon:'shield',path:'secure-password-toolkit'},
+    {name:'File Utility Box',ta:'File Utility Box',desc:'Inspect files and calculate file hashes.',descTa:'கோப்புகளை ஆய்வு செய்து hash மதிப்பைக் கணக்கிடுங்கள்.',cat:'productivity',icon:'file',path:'file-utility-box'},
+    {name:'Quick Notes & Tasks',ta:'Quick Notes & Tasks',desc:'Keep notes and to-do lists in your browser.',descTa:'குறிப்புகள் மற்றும் பணிப் பட்டியலை இங்கேயே சேமியுங்கள்.',cat:'productivity',icon:'notes',path:'quick-notes-tasks'},
+    {name:'Barcode & Label Studio',ta:'Barcode & Label Studio',desc:'Create printable product barcodes and labels.',descTa:'அச்சிடக்கூடிய barcode மற்றும் label உருவாக்குங்கள்.',cat:'business',icon:'barcode',path:'barcode-label-studio'}
   ];
-  const iconPaths={"pdf":"M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6","passport":"M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h3","image":"M3 5h18v14H3z M5 16l5-5 3 3 3-4 3 6 M8 9h.01","qr":"M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M15 14h2v2h-2z M18 18h2v2h-2z","invoice":"M6 3h12v18l-3-2-3 2-3-2-3 2z M9 9h6 M9 13h6 M9 17h3","wallet":"M4 6h15v14H4z M4 9h15 M15 13h4 M16 16h.01","tax":"M5 3h14v18H5z M8 8h8 M8 12h2m4 0h2 M8 16l8-4","video":"M4 5h11v14H4z M15 10l5-3v10l-5-3z","audio":"M5 10v4 M9 6v12 M13 3v18 M17 8v8 M21 10v4","text":"M4 5h16 M10 5v14 M7 19h6","tamil":"M4 5h16 M6 5v14 M6 12h9 M15 12l3 7","json":"M9 4H7a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2 M15 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2","code":"m8 7-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16","convert":"M4 8h15l-3-3 M20 16H5l3 3","emi":"M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h4","bolt":"m13 2-8 12h6l-1 8 9-13h-6z","shield":"M12 3 20 6v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z M8 12l3 3 5-6","file":"M6 3h8l5 5v13H6z M14 3v5h5 M9 13h7 M9 17h5","notes":"M5 4h14v16H5z M8 9h8 M8 13h8 M8 17h5","barcode":"M4 5v14 M7 5v14 M10 5v14 M13 5v14 M17 5v14 M20 5v14"};
-  function iconSvg(key){const d=iconPaths[key]||iconPaths.file;return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
-  const root=document.documentElement, grid=document.getElementById('grid'), search=document.getElementById('search');
-  const count=document.getElementById('count'), empty=document.getElementById('empty'), clear=document.getElementById('clear-search');
-  const lastSection=document.getElementById('last-section'), lastGrid=document.getElementById('last-used');
-  const favGrid=document.getElementById('favorites-grid'), favEmpty=document.getElementById('favorites-empty');
-  let language='en', category='all';
-  const labels={all:['All tools','அனைத்தும்'],documents:['Documents','ஆவணங்கள்'],image:['Image','படங்கள்'],business:['Business','வணிகம்'],media:['Media','மீடியா'],text:['Text','உரை'],developer:['Developer','டெவலப்பர்'],utilities:['Utilities','பயன்பாடுகள்'],productivity:['Productivity','உற்பத்தித்திறன்']};
-  const themeNames={dark:['Dark','Dark'],light:['Light','Light'],grey:['Grey','Grey']};
-  function safeGet(key,fallback){try{return localStorage.getItem(key)||fallback}catch{return fallback}}
-  function safeSet(key,value){try{localStorage.setItem(key,value)}catch{}}
-  function safeArray(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value.filter(x=>typeof x==='string'):[]}catch{return[]}}
-  function applyTheme(theme,animate=false){if(animate){root.classList.add('theme-transitioning');requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('theme-transitioning')))}const value=['dark','light','grey'].includes(theme)?theme:'dark';root.dataset.theme=value;const label=document.querySelector('.theme-label');if(label)label.textContent=themeNames[value][language==='en'?0:1];const button=document.getElementById('theme');if(button){button.setAttribute('aria-label','Current theme: '+value+'. Tap to change.');button.setAttribute('aria-pressed',String(value!=='dark'))}const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=value==='light'?'#f4f6f9':value==='grey'?'#202329':'#10141d';safeSet('jk-tools-theme',value);safeSet('jt-theme',value)}
-  function setLanguage(next){language=next;root.lang=next==='ta'?'ta':'en';document.getElementById('lang').textContent=next==='en'?'தமிழ்':'English';document.querySelectorAll('[data-en][data-ta]').forEach(el=>el.textContent=el.dataset[next]);search.placeholder=next==='en'?'Search tools...':'கருவிகளைத் தேடுங்கள்...';search.setAttribute('aria-label',search.placeholder);document.querySelectorAll('.filter').forEach(btn=>{const pair=labels[btn.dataset.cat];if(pair)btn.textContent=pair[next==='en'?0:1]});document.querySelector('.theme-label').textContent=themeNames[root.dataset.theme][next==='en'?0:1];render()}
-  function badgeText(b){const p={NEW:['NEW','புதியது'],POPULAR:['POPULAR','பிரபலம்'],OFFLINE:['OFFLINE','ஆஃப்லைன்']}[b];return p?p[language==='en'?0:1]:''}
-  function toolCard(t,{quick=false}={}){const n=language==='ta'?t.ta:t.name,d=language==='ta'?t.descTa:t.desc,fav=safeArray('jk-tools-favorites').includes(t.path),badge=badgeText(t.badge);return '<article class="tool-card'+(quick?' quick-card':'')+'" data-category="'+t.cat+'"><a class="tool-card-main" href="tools/'+t.path+'/index.html" data-tool="'+t.path+'" aria-label="'+n+' — '+(language==='ta'?'கருவியைத் திறக்கவும்':'Open tool')+'"><span class="tool-icon" aria-hidden="true">'+iconSvg(t.icon)+'</span><span class="tool-card-copy"><h3>'+n+'</h3><p>'+d+'</p></span><span class="tool-category">'+(labels[t.cat]?labels[t.cat][language==='en'?0:1]:t.cat)+'</span><span class="tool-row-arrow" aria-hidden="true">›</span></a>'+(badge?'<span class="micro-badge badge-'+t.badge.toLowerCase()+'">'+badge+'</span>':'')+'<button class="favorite-toggle" type="button" data-favorite="'+t.path+'" aria-label="'+(fav?'Remove from':'Add to')+' favorites" aria-pressed="'+fav+'">'+(fav?'★':'☆')+'</button></article>'}
-  function updateFilterCounts(q=''){document.querySelectorAll('.filter').forEach(b=>{const c=b.dataset.cat,n=tools.filter(t=>(c==='all'||t.cat===c)&&[t.name,t.ta,t.desc,t.descTa,t.cat].join(' ').toLocaleLowerCase().includes(q)).length,p=labels[c];if(p)b.textContent=p[language==='en'?0:1]+' · '+n})}
-  function render(){const q=search.value.trim().toLocaleLowerCase(),favs=safeArray('jk-tools-favorites'),last=safeGet('jk-tools-last-used',''),lastTool=tools.find(t=>t.path===last);lastSection.hidden=!lastTool;lastGrid.innerHTML=lastTool?toolCard(lastTool,{quick:true}):'';const favTools=favs.map(p=>tools.find(t=>t.path===p)).filter(Boolean);favGrid.innerHTML=favTools.map(t=>toolCard(t,{quick:true})).join('');favEmpty.hidden=favTools.length>0;const list=tools.filter(t=>(category==='all'||t.cat===category)&&[t.name,t.ta,t.desc,t.descTa,t.cat].join(' ').toLocaleLowerCase().includes(q));grid.innerHTML=list.map(t=>toolCard(t)).join('');grid.querySelectorAll('.tool-card').forEach((card,i)=>card.style.setProperty('--card-index',Math.min(i,12)));lastGrid.querySelectorAll('.tool-card').forEach((card,i)=>card.style.setProperty('--card-index',i));favGrid.querySelectorAll('.tool-card').forEach((card,i)=>card.style.setProperty('--card-index',i));count.textContent=list.length;empty.hidden=list.length!==0;clear.hidden=!search.value;updateFilterCounts(q)}
-  document.getElementById('filters').addEventListener('click',event=>{const button=event.target.closest('button[data-cat]');if(!button)return;category=button.dataset.cat;document.querySelectorAll('.filter').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});render()});
-  document.addEventListener('click',event=>{const favoriteButton=event.target.closest('[data-favorite]');if(favoriteButton){const path=favoriteButton.dataset.favorite;const favorites=safeArray('jk-tools-favorites');const next=favorites.includes(path)?favorites.filter(item=>item!==path):[path,...favorites].slice(0,8);safeSet('jk-tools-favorites',JSON.stringify(next));render();return}const link=event.target.closest('a[data-tool]');if(link){safeSet('jk-tools-last-used',link.dataset.tool)}});
-  search.addEventListener('input',render);clear.addEventListener('click',()=>{search.value='';render();search.focus()});
-  document.getElementById('lang').addEventListener('click',()=>setLanguage(language==='en'?'ta':'en'));
-  document.getElementById('theme').addEventListener('click',()=>{const order=['dark','light','grey'];applyTheme(order[(order.indexOf(root.dataset.theme)+1)%order.length],true)});
-  const palette=document.getElementById('command-backdrop'),paletteInput=document.getElementById('command-search'),paletteResults=document.getElementById('command-results');let paletteItems=[],paletteIndex=0;
-  function renderPalette(){const q=paletteInput.value.trim().toLocaleLowerCase();paletteItems=tools.filter(t=>[t.name,t.ta,t.desc,t.descTa,t.cat].join(' ').toLocaleLowerCase().includes(q));paletteIndex=Math.min(paletteIndex,Math.max(0,paletteItems.length-1));paletteResults.innerHTML=paletteItems.map((t,i)=>'<a class="command-item'+(i===paletteIndex?' is-active':'')+'" role="option" aria-selected="'+(i===paletteIndex)+'" href="tools/'+t.path+'/index.html" data-palette-tool="'+t.path+'"><span class="command-icon">'+t.icon+'</span><span><strong>'+(language==='ta'?t.ta:t.name)+'</strong><small>'+(language==='ta'?t.descTa:t.desc)+'</small></span><kbd>↵</kbd></a>').join('')||'<p class="command-empty">'+(language==='ta'?'கருவிகள் இல்லை':'No tools found')+'</p>'}
-  function openPalette(){palette.hidden=false;paletteInput.value='';renderPalette();document.body.classList.add('palette-open');paletteInput.focus()}
-  function closePalette(){palette.hidden=true;document.body.classList.remove('palette-open');paletteInput.value='';paletteItems=[];paletteIndex=0;paletteResults.innerHTML=''}
-  window.addEventListener('jk:before-tool-navigation',closePalette);
-  window.addEventListener('pageshow',closePalette);
-  palette.addEventListener('click',e=>{if(e.target===palette)closePalette()});paletteResults.addEventListener('mousemove',e=>{const item=e.target.closest('[data-palette-tool]');if(!item)return;paletteIndex=paletteItems.findIndex(t=>t.path===item.dataset.paletteTool);paletteResults.querySelectorAll('.command-item').forEach((n,i)=>n.classList.toggle('is-active',i===paletteIndex))});paletteResults.addEventListener('click',e=>{const item=e.target.closest('[data-palette-tool]');if(item)safeSet('jk-tools-last-used',item.dataset.paletteTool)});paletteInput.addEventListener('input',()=>{paletteIndex=0;renderPalette()});
-  document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((e.metaKey||e.ctrlKey)&&k==='k'){e.preventDefault();openPalette();return}if(k==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();openPalette();return}if(palette.hidden)return;if(k==='escape'){e.preventDefault();closePalette()}else if(k==='arrowdown'||k==='arrowup'){e.preventDefault();paletteIndex=(paletteIndex+(k==='arrowdown'?1:-1)+paletteItems.length)%Math.max(1,paletteItems.length);renderPalette();paletteResults.querySelector('.is-active')?.scrollIntoView({block:'nearest'})}else if(k==='enter'){e.preventDefault();const t=paletteItems[paletteIndex];if(t){safeSet('jk-tools-last-used',t.path);paletteResults.querySelector('[data-palette-tool="'+t.path+'"]')?.click()}}});
-  document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const action=b.dataset.nav;if(action==='favorites')document.getElementById('favorites-section').scrollIntoView({behavior:'smooth'});if(action==='recent'){const sec=document.getElementById('last-section');(sec.hidden?document.getElementById('tools'):sec).scrollIntoView({behavior:'smooth'})}if(action==='categories')document.getElementById('filters').scrollIntoView({behavior:'smooth',block:'center'})}));
 
-  document.getElementById('year').textContent=new Date().getFullYear();
-  applyTheme(safeGet('jk-tools-theme',safeGet('jt-theme','dark')));render();
+  const iconPaths = {
+    pdf:'M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6',
+    passport:'M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h3',
+    image:'M3 5h18v14H3z M5 16l5-5 3 3 3-4 3 6 M8 9h.01',
+    qr:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M15 14h2v2h-2z M18 18h2v2h-2z',
+    invoice:'M6 3h12v18l-3-2-3 2-3-2-3 2z M9 9h6 M9 13h6 M9 17h3',
+    wallet:'M4 6h15v14H4z M4 9h15 M15 13h4 M16 16h.01',
+    tax:'M5 3h14v18H5z M8 8h8 M8 12h2m4 0h2 M8 16l8-4',
+    video:'M4 5h11v14H4z M15 10l5-3v10l-5-3z',
+    audio:'M5 10v4 M9 6v12 M13 3v18 M17 8v8 M21 10v4',
+    text:'M4 5h16 M10 5v14 M7 19h6',
+    tamil:'M4 5h16 M6 5v14 M6 12h9 M15 12l3 7',
+    json:'M9 4H7a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2 M15 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2',
+    code:'m8 7-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16',
+    convert:'M4 8h15l-3-3 M20 16H5l3 3',
+    emi:'M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h4',
+    bolt:'m13 2-8 12h6l-1 8 9-13h-6z',
+    shield:'M12 3 20 6v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z M8 12l3 3 5-6',
+    file:'M6 3h8l5 5v13H6z M14 3v5h5 M9 13h7 M9 17h5',
+    notes:'M5 4h14v16H5z M8 9h8 M8 13h8 M8 17h5',
+    barcode:'M4 5v14 M7 5v14 M10 5v14 M13 5v14 M17 5v14 M20 5v14'
+  };
+
+  function iconSvg(key) {
+    const d = iconPaths[key] || iconPaths.file;
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
+  const root = document.documentElement;
+  const grid = document.getElementById('grid');
+  const search = document.getElementById('search');
+  const count = document.getElementById('count');
+  const heroCount = document.getElementById('hero-tool-count');
+  const empty = document.getElementById('empty');
+  const clear = document.getElementById('clear-search');
+  const lastSection = document.getElementById('last-section');
+  const lastGrid = document.getElementById('last-used');
+  const favGrid = document.getElementById('favorites-grid');
+  const favEmpty = document.getElementById('favorites-empty');
+  const LANG_KEY = 'jt-lang';
+
+  let language = 'en';
+  let category = 'all';
+
+  const labels = {
+    all: ['All tools', 'அனைத்தும்'],
+    documents: ['Documents', 'ஆவணங்கள்'],
+    image: ['Image', 'படங்கள்'],
+    business: ['Business', 'வணிகம்'],
+    media: ['Media', 'மீடியா'],
+    text: ['Text', 'உரை'],
+    developer: ['Developer', 'டெவலப்பர்'],
+    utilities: ['Utilities', 'பயன்பாடுகள்'],
+    productivity: ['Productivity', 'உற்பத்தித்திறன்']
+  };
+
+  const themeNames = { dark: 'Dark', light: 'Light', grey: 'Grey' };
+  const themeIcons = {
+    dark: '<path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.7 8.7 0 1 0 20.5 15.2Z"/>',
+    light: '<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+    grey: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z"/>'
+  };
+
+  function safeGet(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } }
+  function safeSet(key, value) { try { localStorage.setItem(key, value); } catch {} }
+  function safeArray(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(value) ? value.filter(x => typeof x === 'string') : [];
+    } catch { return []; }
+  }
+
+  function applyTheme(theme, animate = false) {
+    if (animate) {
+      root.classList.add('theme-transitioning');
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-transitioning')));
+    }
+    const value = ['dark', 'light', 'grey'].includes(theme) ? theme : 'dark';
+    root.dataset.theme = value;
+    const label = document.querySelector('.theme-label');
+    if (label) label.textContent = themeNames[value];
+    const icon = document.querySelector('.theme-symbol svg');
+    if (icon) icon.innerHTML = themeIcons[value];
+    const button = document.getElementById('theme');
+    if (button) {
+      button.setAttribute('aria-label', 'Current theme: ' + value + '. Click to change.');
+      button.setAttribute('aria-pressed', String(value !== 'dark'));
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = value === 'light' ? '#f5f7fb' : value === 'grey' ? '#1e222a' : '#0a0e16';
+    safeSet('jt-theme', value);
+    safeSet('jk-tools-theme', value);
+  }
+
+  function setLanguage(next) {
+    language = next === 'ta' ? 'ta' : 'en';
+    root.lang = language;
+    safeSet(LANG_KEY, language);
+    document.getElementById('lang').textContent = language === 'en' ? 'தமிழ்' : 'English';
+    document.querySelectorAll('[data-en][data-ta]').forEach(el => {
+      el.textContent = el.dataset[language];
+    });
+    search.placeholder = language === 'en' ? 'Search tools...' : 'கருவிகளைத் தேடுங்கள்...';
+    search.setAttribute('aria-label', search.placeholder);
+    const paletteInputEl = document.getElementById('command-search');
+    if (paletteInputEl) {
+      paletteInputEl.placeholder = language === 'en' ? 'Search all tools…' : 'அனைத்து கருவிகளிலும் தேடுங்கள்…';
+    }
+    render();
+  }
+
+  function badgeText(b) {
+    const p = { NEW: ['NEW', 'புதியது'], POPULAR: ['POPULAR', 'பிரபலம்'], OFFLINE: ['OFFLINE', 'ஆஃப்லைன்'] }[b];
+    return p ? p[language === 'en' ? 0 : 1] : '';
+  }
+
+  function toolCard(t, { quick = false } = {}) {
+    const n = language === 'ta' ? t.ta : t.name;
+    const d = language === 'ta' ? t.descTa : t.desc;
+    const fav = safeArray('jk-tools-favorites').includes(t.path);
+    const badge = badgeText(t.badge);
+    const catLabel = labels[t.cat] ? labels[t.cat][language === 'en' ? 0 : 1] : t.cat;
+    return (
+      '<article class="tool-card' + (quick ? ' quick-card' : '') + '" data-category="' + t.cat + '">' +
+        '<a class="tool-card-main" href="tools/' + t.path + '/index.html" data-tool="' + t.path + '" aria-label="' + n + ' — ' + (language === 'ta' ? 'கருவியைத் திறக்கவும்' : 'Open tool') + '">' +
+          '<div class="tool-card-top">' +
+            '<span class="tool-icon" aria-hidden="true">' + iconSvg(t.icon) + '</span>' +
+          '</div>' +
+          '<div class="tool-card-copy">' +
+            '<h3>' + n + '</h3>' +
+            '<p>' + d + '</p>' +
+          '</div>' +
+          '<div class="tool-card-footer">' +
+            '<span class="tool-category">' + catLabel + '</span>' +
+            '<span class="tool-footer-right">' +
+              (badge ? '<span class="micro-badge badge-' + t.badge.toLowerCase() + '">' + badge + '</span>' : '') +
+              '<span class="tool-row-arrow" aria-hidden="true">›</span>' +
+            '</span>' +
+          '</div>' +
+        '</a>' +
+        '<button class="favorite-toggle" type="button" data-favorite="' + t.path + '" aria-label="' + (fav ? 'Remove from' : 'Add to') + ' favorites" aria-pressed="' + fav + '">' + (fav ? '★' : '☆') + '</button>' +
+      '</article>'
+    );
+  }
+
+  function updateFilterCounts(q = '') {
+    document.querySelectorAll('.filter').forEach(b => {
+      const c = b.dataset.cat;
+      const n = tools.filter(t => (c === 'all' || t.cat === c) && [t.name, t.ta, t.desc, t.descTa, t.cat].join(' ').toLocaleLowerCase().includes(q)).length;
+      const p = labels[c];
+      if (p) b.textContent = p[language === 'en' ? 0 : 1] + ' · ' + n;
+    });
+  }
+
+  function render() {
+    const q = search.value.trim().toLocaleLowerCase();
+    const favs = safeArray('jk-tools-favorites');
+    const last = safeGet('jk-tools-last-used', '');
+    const lastTool = tools.find(t => t.path === last);
+
+    lastSection.hidden = !lastTool;
+    lastGrid.innerHTML = lastTool ? toolCard(lastTool, { quick: true }) : '';
+
+    const favTools = favs.map(p => tools.find(t => t.path === p)).filter(Boolean);
+    favGrid.innerHTML = favTools.map(t => toolCard(t, { quick: true })).join('');
+    favEmpty.hidden = favTools.length > 0;
+
+    const list = tools.filter(t => (category === 'all' || t.cat === category) && [t.name, t.ta, t.desc, t.descTa, t.cat].join(' ').toLocaleLowerCase().includes(q));
+    grid.innerHTML = list.map(t => toolCard(t)).join('');
+    count.textContent = list.length;
+    if (heroCount) heroCount.textContent = tools.length;
+    empty.hidden = list.length !== 0;
+    clear.hidden = !search.value;
+    updateFilterCounts(q);
+  }
+
+  document.getElementById('filters').addEventListener('click', event => {
+    const button = event.target.closest('button[data-cat]');
+    if (!button) return;
+    category = button.dataset.cat;
+    document.querySelectorAll('.filter').forEach(item => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    render();
+  });
+
+  document.addEventListener('click', event => {
+    const favoriteButton = event.target.closest('[data-favorite]');
+    if (favoriteButton) {
+      const path = favoriteButton.dataset.favorite;
+      const favorites = safeArray('jk-tools-favorites');
+      const next = favorites.includes(path) ? favorites.filter(item => item !== path) : [path, ...favorites].slice(0, 8);
+      safeSet('jk-tools-favorites', JSON.stringify(next));
+      render();
+      return;
+    }
+    const link = event.target.closest('a[data-tool]');
+    if (link) safeSet('jk-tools-last-used', link.dataset.tool);
+  });
+
+  search.addEventListener('input', render);
+  clear.addEventListener('click', () => { search.value = ''; render(); search.focus(); });
+  document.getElementById('lang').addEventListener('click', () => setLanguage(language === 'en' ? 'ta' : 'en'));
+  document.getElementById('theme').addEventListener('click', () => {
+    const order = ['dark', 'light', 'grey'];
+    applyTheme(order[(order.indexOf(root.dataset.theme) + 1) % order.length], true);
+  });
+
+  // Command Palette (⌘K / /) with real SVG icons & no `/` leak
+  const palette = document.getElementById('command-backdrop');
+  const paletteInput = document.getElementById('command-search');
+  const paletteResults = document.getElementById('command-results');
+  const heroSearchBtn = document.getElementById('hero-search-btn');
+  let paletteItems = [];
+  let paletteIndex = 0;
+
+  function renderPalette() {
+    const q = paletteInput.value.trim().toLocaleLowerCase();
+    paletteItems = tools.filter(t => [t.name, t.ta, t.desc, t.descTa, t.cat].join(' ').toLocaleLowerCase().includes(q));
+    paletteIndex = Math.min(paletteIndex, Math.max(0, paletteItems.length - 1));
+    paletteResults.innerHTML = paletteItems.map((t, i) =>
+      '<a class="command-item' + (i === paletteIndex ? ' is-active' : '') + '" role="option" aria-selected="' + (i === paletteIndex) + '" href="tools/' + t.path + '/index.html" data-palette-tool="' + t.path + '">' +
+        '<span class="command-icon" aria-hidden="true">' + iconSvg(t.icon) + '</span>' +
+        '<span><strong>' + (language === 'ta' ? t.ta : t.name) + '</strong><small>' + (language === 'ta' ? t.descTa : t.desc) + '</small></span>' +
+        '<kbd>↵</kbd>' +
+      '</a>'
+    ).join('') || '<p class="command-empty">' + (language === 'ta' ? 'கருவிகள் இல்லை' : 'No tools found') + '</p>';
+  }
+
+  function openPalette() {
+    palette.hidden = false;
+    paletteInput.value = '';
+    paletteIndex = 0;
+    renderPalette();
+    document.body.classList.add('palette-open');
+    setTimeout(() => {
+      paletteInput.focus();
+      if (paletteInput.value === '/') paletteInput.value = '';
+    }, 0);
+  }
+
+  function closePalette() {
+    palette.hidden = true;
+    document.body.classList.remove('palette-open');
+    paletteInput.value = '';
+    paletteItems = [];
+    paletteIndex = 0;
+    paletteResults.innerHTML = '';
+  }
+
+  if (heroSearchBtn) heroSearchBtn.addEventListener('click', openPalette);
+  window.addEventListener('jk:before-tool-navigation', closePalette);
+  window.addEventListener('pageshow', closePalette);
+  palette.addEventListener('click', e => { if (e.target === palette) closePalette(); });
+  paletteResults.addEventListener('mousemove', e => {
+    const item = e.target.closest('[data-palette-tool]');
+    if (!item) return;
+    paletteIndex = paletteItems.findIndex(t => t.path === item.dataset.paletteTool);
+    paletteResults.querySelectorAll('.command-item').forEach((n, i) => n.classList.toggle('is-active', i === paletteIndex));
+  });
+  paletteResults.addEventListener('click', e => {
+    const item = e.target.closest('[data-palette-tool]');
+    if (item) safeSet('jk-tools-last-used', item.dataset.paletteTool);
+  });
+  paletteInput.addEventListener('input', () => { paletteIndex = 0; renderPalette(); });
+
+  document.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if ((e.metaKey || e.ctrlKey) && k === 'k') {
+      e.preventDefault();
+      openPalette();
+      return;
+    }
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+      e.preventDefault();
+      openPalette(true);
+      return;
+    }
+    if (palette.hidden) return;
+    if (k === 'escape') { e.preventDefault(); closePalette(); }
+    else if (k === 'arrowdown' || k === 'arrowup') {
+      e.preventDefault();
+      paletteIndex = (paletteIndex + (k === 'arrowdown' ? 1 : -1) + paletteItems.length) % Math.max(1, paletteItems.length);
+      renderPalette();
+      paletteResults.querySelector('.is-active')?.scrollIntoView({ block: 'nearest' });
+    } else if (k === 'enter') {
+      e.preventDefault();
+      const t = paletteItems[paletteIndex];
+      if (t) {
+        safeSet('jk-tools-last-used', t.path);
+        paletteResults.querySelector('[data-palette-tool="' + t.path + '"]')?.click();
+      }
+    }
+  });
+
+  document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => {
+    const action = b.dataset.nav;
+    if (action === 'favorites') document.getElementById('favorites-section').scrollIntoView({ behavior: 'smooth' });
+    if (action === 'recent') {
+      const sec = document.getElementById('last-section');
+      (sec.hidden ? document.getElementById('tools') : sec).scrollIntoView({ behavior: 'smooth' });
+    }
+    if (action === 'categories') document.getElementById('filters').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  applyTheme(safeGet('jt-theme', safeGet('jk-tools-theme', 'dark')));
+  setLanguage(safeGet(LANG_KEY, 'en'));
 })();

@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="JK Tools — useful, private and simple browser tools for everyday work.">
+  <meta name="theme-color" content="#0a0e16">
+  <meta name="description" content="JK Tools — 20 fast, private, browser-based utilities for PDF, images, GST invoices, finance, QR codes, Tamil typing, and web development.">
   <title>JK Tools — Tools for everything. Simple by design.</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=final2">
+  <link rel="stylesheet" href="css/style.css?v=redesign1">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="./" aria-label="JK Tools home">
-      <span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="30" height="30"></span>
-      <span class="brand-copy"><strong>JK Tools</strong><small>TOOLS FOR EVERYTHING</small></span>
+      <span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="24" height="24"></span>
+      <span class="brand-copy"><strong>JK Tools</strong><small data-en="TOOLS FOR EVERYTHING" data-ta="அனைத்து கருவிகளும்">TOOLS FOR EVERYTHING</small></span>
     </a>
     <nav class="top-actions" aria-label="Main actions">
       <button class="text-button" id="lang" type="button" aria-label="Switch language">தமிழ்</button>
@@ -26,30 +26,37 @@
   </header>
 
   <main>
-        <section class="hero shell" aria-labelledby="hero-title">
+    <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-en="FREE · PRIVATE · BROWSER-FIRST" data-ta="இலவசம் · தனிப்பட்டது · Browser-ல்">FREE · PRIVATE · BROWSER-FIRST</span></div>
-        <h1 id="hero-title"><span data-en="Tools for everything." data-ta="எல்லாவற்றுக்கும்">Tools for everything.</span><br><em data-en="Simple by design." data-ta="கருவிகள்.">Simple by design.</em></h1>
-        <p data-en="A thoughtful collection of everyday tools. Fast, focused and ready right in your browser." data-ta="அன்றாட பயன்பாட்டிற்கான எளிய கருவிகள். வேகமாகவும் தெளிவாகவும் உங்கள் Browser-லேயே.">A thoughtful collection of everyday tools. Fast, focused and ready right in your browser.</p>
-        <a class="hero-cta" href="#tools"><span data-en="Explore tools" data-ta="கருவிகளைப் பாருங்கள்">Explore tools</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="hero-stats" aria-label="Dashboard facts"><span><strong>20</strong><small data-en="Tools" data-ta="கருவிகள்">Tools</small></span><i aria-hidden="true"></i><span><strong>100%</strong><small data-en="Local" data-ta="உள்ளூரில்">Local</small></span><i aria-hidden="true"></i><span><strong>EN / தமிழ்</strong></span></div>
+        <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-en="FREE · PRIVATE · BROWSER-FIRST" data-ta="இலவசம் · தனிப்பட்டது · பாதுகாப்பானது">FREE · PRIVATE · BROWSER-FIRST</span></div>
+        <h1 id="hero-title"><span data-en="Tools for everything." data-ta="அன்றாட வேலைக்கு.">Tools for everything.</span><br><em data-en="Simple by design." data-ta="எளிய கருவிகள்.">Simple by design.</em></h1>
+        <p data-en="A focused suite of 20 everyday utilities. Fast, clean, and processed right in your browser — no sign-up required." data-ta="அன்றாட பயன்பாட்டிற்கான 20 வேகமான கருவிகள். உலாவிக்குள்ளேயே பாதுகாப்பாகவும் எளிமையாகவும் பயன்படுத்தலாம்.">A focused suite of 20 everyday utilities. Fast, clean, and processed right in your browser — no sign-up required.</p>
+        <div class="hero-actions">
+          <button class="hero-search-trigger" id="hero-search-btn" type="button" aria-label="Quick search tools">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span data-en="Search 20 tools…" data-ta="20 கருவிகளில் தேடுங்கள்…">Search 20 tools…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <a class="hero-cta" href="#tools"><span data-en="Explore tools" data-ta="கருவிகளைப் பார்">Explore tools</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="hero-stats" aria-label="Dashboard facts"><span><strong id="hero-tool-count">20</strong><small data-en="Tools" data-ta="கருவிகள்">Tools</small></span><i aria-hidden="true"></i><span><strong>100%</strong><small data-en="Local" data-ta="உள்ளூரில்">Local</small></span><i aria-hidden="true"></i><span><strong>EN / தமிழ்</strong></span></div>
       </div>
     </section>
 
     <section class="shell quick-section" id="last-section" hidden>
-      <div class="section-heading compact-heading"><div><span class="section-kicker" data-en="PICK UP WHERE YOU LEFT OFF" data-ta="நீங்கள் கடைசியாகப் பயன்படுத்தியது">PICK UP WHERE YOU LEFT OFF</span><h2 data-en="Last used" data-ta="கடைசியாகப் பயன்படுத்தியது">Last used</h2></div></div>
+      <div class="section-heading compact-heading"><div><span class="section-kicker" data-en="PICK UP WHERE YOU LEFT OFF" data-ta="கடைசியாகப் பயன்படுத்தியது">PICK UP WHERE YOU LEFT OFF</span><h2 data-en="Last used" data-ta="சமீபத்தில் திறந்தது">Last used</h2></div></div>
       <div class="quick-grid" id="last-used"></div>
     </section>
 
     <section class="shell quick-section" id="favorites-section">
-      <div class="section-heading compact-heading"><div><span class="section-kicker" data-en="YOUR SHORTLIST" data-ta="உங்களுக்குப் பிடித்தவை">YOUR SHORTLIST</span><h2 data-en="Favorites" data-ta="பிடித்த கருவிகள்">Favorites</h2><p data-en="Pin the tools you reach for most." data-ta="அடிக்கடி பயன்படுத்தும் கருவிகளை pin செய்யுங்கள்.">Pin the tools you reach for most.</p></div></div>
+      <div class="section-heading compact-heading"><div><span class="section-kicker" data-en="YOUR SHORTLIST" data-ta="உங்களுக்குப் பிடித்தவை">YOUR SHORTLIST</span><h2 data-en="Favorites" data-ta="பிடித்த கருவிகள்">Favorites</h2><p data-en="Pin the tools you reach for most." data-ta="அடிக்கடி பயன்படுத்தும் கருவிகளை நட்சத்திரம் தட்டி சேமிக்கவும்.">Pin the tools you reach for most.</p></div></div>
       <div class="quick-grid" id="favorites-grid"></div>
       <p class="helper-note" id="favorites-empty" data-en="Use the star on any tool to keep it here." data-ta="எந்தக் கருவியிலும் உள்ள நட்சத்திரத்தைத் தொட்டு இங்கே சேர்க்கலாம்.">Use the star on any tool to keep it here.</p>
     </section>
 
     <section class="workspace shell" id="tools">
       <div class="section-heading toolbox-heading"><div><span class="section-kicker" data-en="THE TOOLBOX" data-ta="கருவிகள் தொகுப்பு">THE TOOLBOX</span><h2 data-en="Find your tool." data-ta="தேவையான கருவியைத் தேர்ந்தெடுங்கள்.">Find your tool.</h2><p data-en="Browse all tools or narrow the list by category." data-ta="அனைத்து கருவிகளையும் பாருங்கள் அல்லது வகைப்படி தேர்ந்தெடுங்கள்.">Browse all tools or narrow the list by category.</p></div><span class="tool-count"><strong id="count">20</strong><small data-en="TOOLS" data-ta="கருவிகள்">TOOLS</small></span></div>
-      <div class="tool-controls"><label class="searchbar"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="Search tools..." aria-label="Search tools"><kbd>/</kbd><button id="clear-search" type="button" aria-label="Clear search" hidden>×</button></label><div class="view-switch" id="view-switch" role="group" aria-label="Tool layout"><button type="button" data-view-choice="grid" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-en="Grid" data-ta="கிரிட்">Grid</span></button><button type="button" data-view-choice="list" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12"/><circle cx="4" cy="5" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="19" r="1"/></svg><span data-en="List" data-ta="பட்டியல்">List</span></button></div></div>
+      <div class="tool-controls"><label class="searchbar"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="Search tools..." aria-label="Search tools"><kbd>/</kbd><button id="clear-search" type="button" aria-label="Clear search" hidden>×</button></label><div class="view-switch" id="view-switch" role="group" aria-label="Tool layout"><button type="button" data-view-choice="grid" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-en="Grid" data-ta="கட்டம்">Grid</span></button><button type="button" data-view-choice="list" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12"/><circle cx="4" cy="5" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="19" r="1"/></svg><span data-en="List" data-ta="பட்டியல்">List</span></button></div></div>
       <div class="filter-row" id="filters" aria-label="Filter tools">
         <button class="filter active" type="button" data-cat="all" aria-pressed="true">All tools</button>
         <button class="filter" type="button" data-cat="documents" aria-pressed="false">Documents</button>
@@ -66,15 +73,20 @@
     </section>
 
     <section class="principles shell">
-      <article class="principle-card"><span class="principle-icon">◈</span><div><h3 data-en="Privacy comes first" data-ta="தனியுரிமை முதன்மை">Privacy comes first</h3><p data-en="Files stay in your browser wherever practical." data-ta="முடிந்தவரை கோப்புகள் உங்கள் browser-லேயே செயலாக்கப்படும்.">Files stay in your browser wherever practical.</p></div></article>
+      <article class="principle-card"><span class="principle-icon">◈</span><div><h3 data-en="Privacy comes first" data-ta="தனியுரிமை முதன்மை">Privacy comes first</h3><p data-en="Files stay in your browser wherever practical." data-ta="முடிந்தவரை கோப்புகள் உங்கள் உலாவியிலேயே செயலாக்கப்படும்.">Files stay in your browser wherever practical.</p></div></article>
       <article class="principle-card"><span class="principle-icon">▣</span><div><h3 data-en="Fits your screen" data-ta="உங்கள் திரைக்கு ஏற்றது">Fits your screen</h3><p data-en="A flexible layout for phones, tablets, laptops and large displays." data-ta="மொபைல், டேப்லெட், லேப்டாப் மற்றும் பெரிய திரைகளுக்கு ஏற்ற வடிவமைப்பு.">A flexible layout for phones, tablets, laptops and large displays.</p></div></article>
       <article class="principle-card"><span class="principle-icon">⌘</span><div><h3 data-en="Simple by design" data-ta="வடிவமைப்பில் எளிமை">Simple by design</h3><p data-en="Clear interfaces, useful features and no unnecessary complexity." data-ta="தெளிவான வடிவமைப்பு, பயனுள்ள அம்சங்கள், தேவையற்ற சிக்கல்கள் இல்லை.">Clear interfaces, useful features and no unnecessary complexity.</p></div></article>
     </section>
   </main>
 
-  <footer class="footer shell"><a class="brand" href="./"><span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="30" height="30"></span><span class="brand-copy"><strong>JK Tools</strong><small>TOOLS FOR EVERYTHING</small></span></a><p data-en="Tools for everything. Simple by design." data-ta="எல்லாவற்றுக்கும் கருவிகள். வடிவமைப்பில் எளிமை.">Tools for everything. Simple by design.</p><div class="footer-links"><a href="https://github.com/jayakumartech/JayakumarTech-Tools" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="LICENSE">MIT License</a></div><small>© <span id="year"></span> JK Tools</small></footer>
+  <footer class="footer shell"><a class="brand" href="./"><span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="24" height="24"></span><span class="brand-copy"><strong>JK Tools</strong><small data-en="TOOLS FOR EVERYTHING" data-ta="அனைத்து கருவிகளும்">TOOLS FOR EVERYTHING</small></span></a><p data-en="Tools for everything. Simple by design." data-ta="அன்றாட வேலைக்கு எளிய கருவிகள்.">Tools for everything. Simple by design.</p><div class="footer-links"><a href="https://github.com/jayakumartech/JayakumarTech-Tools" target="_blank" rel="noopener noreferrer" data-en="GitHub ↗" data-ta="கிட்ஹப் ↗">GitHub ↗</a><a href="LICENSE" data-en="MIT License" data-ta="MIT உரிமம்">MIT License</a></div><small>© <span id="year"></span> JK Tools</small></footer>
+
   <div class="command-backdrop" id="command-backdrop" hidden><section class="command-palette" role="dialog" aria-modal="true" aria-labelledby="command-title"><div class="command-heading"><span id="command-title" data-en="Quick launch" data-ta="விரைவாகத் திறக்க">Quick launch</span><kbd>ESC</kbd></div><label class="command-search"><span aria-hidden="true">⌕</span><input id="command-search" type="search" autocomplete="off" placeholder="Search all tools…" aria-label="Search all tools"></label><div class="command-results" id="command-results" role="listbox" aria-label="Tools"></div><div class="command-hint"><span>↑ ↓ <span data-en="Navigate" data-ta="தேர்வு">Navigate</span></span><span>↵ <span data-en="Open" data-ta="திறக்க">Open</span></span><span>ESC <span data-en="Close" data-ta="மூட">Close</span></span></div></section></div>
+
   <nav class="mobile-glass-nav" id="mobile-nav" aria-label="Quick navigation"><a href="./" data-nav="home"><span aria-hidden="true">⌂</span><small data-en="Home" data-ta="முகப்பு">Home</small></a><button type="button" data-nav="favorites"><span aria-hidden="true">☆</span><small data-en="Favorites" data-ta="பிடித்தவை">Favorites</small></button><button type="button" data-nav="recent"><span aria-hidden="true">◷</span><small data-en="Recent" data-ta="சமீபம்">Recent</small></button><button type="button" data-nav="categories"><span aria-hidden="true">☷</span><small data-en="Categories" data-ta="வகைகள்">Categories</small></button></nav>
-  <script src="js/app.js?v=final1" defer></script><script src="js/view-toggle.js?v=final1" defer></script><script src="js/launcher.js?v=final1" defer></script>
+
+  <script src="js/app.js?v=redesign1" defer></script>
+  <script src="js/view-toggle.js?v=redesign1" defer></script>
+  <script src="js/launcher.js?v=redesign1" defer></script>
 </body>
 </html>

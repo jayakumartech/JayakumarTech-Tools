@@ -25,7 +25,7 @@ function launch(link,slug){
  ui.querySelectorAll('[data-en][data-ta]').forEach(n=>n.textContent=n.dataset[ta?'ta':'en']);
  ui.hidden=false;ui.setAttribute('aria-hidden','false');document.body.classList.add('launcher-open');
  requestAnimationFrame(()=>ui.classList.add('is-visible'));
- timer=setTimeout(()=>window.location.assign(link.href),reduce&&reduce.matches?100:620);
+ timer=setTimeout(()=>window.location.assign(link.href),reduce&&reduce.matches?40:120);
 }
 document.addEventListener('click',e=>{
  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;

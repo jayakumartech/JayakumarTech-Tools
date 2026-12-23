@@ -1,66 +1,179 @@
 (() => {
   'use strict';
+
+  const THEME_KEY = 'jt-theme';
+  const LEGACY_THEME_KEY = 'jk-tools-theme';
+  const THEMES = ['dark', 'light', 'grey'];
+  const THEME_ICONS = {
+    dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 0 1 9.2 3.5a8.7 8.7 0 1 0 11.3 11.3Z"/></svg>',
+    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>',
+    grey: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor" stroke="none"/></svg>'
+  };
+
+  function safeReadTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
+      return THEMES.includes(saved) ? saved : 'dark';
+    } catch {
+      return 'dark';
+    }
+  }
+
+  function ensureFavicon() {
+    if (document.querySelector('link[rel*="icon"]')) return;
+    const link = document.createElement('link');
+    link.rel = 'icon';
+    link.type = 'image/svg+xml';
+    link.href = 'assets/icon.svg';
+    document.head.appendChild(link);
+  }
+
+  let toastStack = null;
+  function getToastStack() {
+    if (toastStack && toastStack.isConnected) return toastStack;
+    toastStack = document.createElement('div');
+    toastStack.className = 'jt-toast-stack';
+    toastStack.setAttribute('aria-live', 'polite');
+    toastStack.setAttribute('aria-atomic', 'false');
+    document.body.appendChild(toastStack);
+    return toastStack;
+  }
+
+  function toast(message, type = 'info', duration = 3000) {
+    const stack = getToastStack();
+    const el = document.createElement('div');
+    el.className = 'jt-toast' + (type ? ' is-' + type : '');
+    el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    const dot = document.createElement('span');
+    dot.className = 'jt-toast-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span');
+    text.textContent = String(message || '');
+    el.append(dot, text);
+    stack.appendChild(el);
+    setTimeout(() => {
+      el.classList.add('is-leaving');
+      setTimeout(() => el.remove(), 200);
+    }, duration);
+  }
+
+  async function copy(text, successMsg = 'Copied to clipboard') {
+    try {
+      await navigator.clipboard.writeText(String(text));
+      toast(successMsg, 'success');
+      return true;
+    } catch {
+      toast('Clipboard unavailable in this browser.', 'error');
+      return false;
+    }
+  }
+
+  window.JK = Object.assign(window.JK || {}, {
+    toast,
+    copy,
+    getTheme: safeReadTheme
+  });
+
   if (document.querySelector('.jt-global-header')) return;
+  ensureFavicon();
+
   const oldHeader = document.querySelector('body > header, body header');
   const buttons = oldHeader ? [...oldHeader.querySelectorAll('button')] : [];
   const title = (document.title || 'Tool').split(/[|—–]/)[0].trim();
+
   const header = document.createElement('header');
   header.className = 'jt-global-header';
-  header.innerHTML = '<a class="jt-home" href="../../index.html" aria-label="Back to JK Tools home"><span class="jt-mark">JK</span><span class="jt-brand-copy"><strong>JK Tools</strong><small>JAYAKUMARTECH TOOLS</small></span></a><span class="jt-page-name"></span><nav class="jt-header-actions" aria-label="Tool actions"></nav>';
+  header.innerHTML =
+    '<a class="jt-home" href="../../index.html" aria-label="Back to JK Tools home">' +
+      '<span class="jt-mark"><img src="../../assets/logo-mark.svg" alt="" width="24" height="24"></span>' +
+      '<span class="jt-brand-copy"><strong>JK Tools</strong><small>ALL TOOLS</small></span>' +
+    '</a>' +
+    '<span class="jt-page-name"></span>' +
+    '<nav class="jt-header-actions" aria-label="Tool actions"></nav>';
+
   header.querySelector('.jt-page-name').textContent = title;
   const actions = header.querySelector('.jt-header-actions');
-  buttons.forEach(button => { button.classList.add('jt-header-action'); actions.appendChild(button); });
+  buttons.forEach(button => {
+    button.classList.add('jt-header-action');
+    actions.appendChild(button);
+  });
+
   if (oldHeader) oldHeader.replaceWith(header);
   else document.body.prepend(header);
 
   if (!document.querySelector('link[href="../../shared/tool-shell.css"]')) {
     const css = document.createElement('link');
-    css.rel = 'stylesheet'; css.href = '../../shared/tool-shell.css';
+    css.rel = 'stylesheet';
+    css.href = '../../shared/tool-shell.css';
     document.head.appendChild(css);
   }
+
   const progress = document.createElement('div');
-  progress.className = 'jt-nav-progress'; progress.setAttribute('aria-hidden','true');
+  progress.className = 'jt-nav-progress';
+  progress.setAttribute('aria-hidden', 'true');
   const spinner = document.createElement('div');
-  spinner.className = 'jt-nav-spinner'; spinner.setAttribute('role','status'); spinner.setAttribute('aria-label','Loading');
+  spinner.className = 'jt-nav-spinner';
+  spinner.setAttribute('role', 'status');
+  spinner.setAttribute('aria-label', 'Loading');
   document.body.append(progress, spinner);
   document.body.classList.add('jt-page-ready');
 
-  const themeButton = actions.querySelector('#theme, #themeBtn, [data-theme-toggle]') || actions.querySelector('button[id*="theme" i]');
-  const themeKey = 'jt-theme';
-  const themes = ['dark','light','grey'];
-  function safeRead() { try { const t=localStorage.getItem(themeKey) || localStorage.getItem('jk-tools-theme'); return themes.includes(t) ? t : 'dark'; } catch { return 'dark'; } }
+  const themeButton =
+    actions.querySelector('#theme, #themeBtn, [data-theme-toggle]') ||
+    actions.querySelector('button[id*="theme" i]');
+
   function applyTheme(theme) {
-    const t = themes.includes(theme) ? theme : 'dark';
+    const t = THEMES.includes(theme) ? theme : 'dark';
     document.documentElement.dataset.theme = t;
-    document.body.classList.remove('jt-dark','jt-light','jt-grey','dark','light');
-    document.body.classList.add('jt-'+t);
+    document.body.classList.remove('jt-dark', 'jt-light', 'jt-grey', 'dark', 'light');
+    document.body.classList.add('jt-' + t);
     if (t === 'light') document.body.classList.add('light');
     if (t === 'dark') document.body.classList.add('dark');
     if (themeButton) {
-      themeButton.textContent = t === 'light' ? '☀' : t === 'grey' ? '◐' : '☾';
-      themeButton.setAttribute('aria-label','Theme: '+t+'. Change theme');
-      themeButton.setAttribute('aria-pressed',String(t !== 'dark'));
+      themeButton.setAttribute('data-jt-theme-btn', '');
+      themeButton.innerHTML = THEME_ICONS[t];
+      themeButton.setAttribute('aria-label', 'Theme: ' + t + '. Click to switch.');
+      themeButton.setAttribute('title', 'Theme: ' + t.charAt(0).toUpperCase() + t.slice(1));
+      themeButton.setAttribute('aria-pressed', String(t !== 'dark'));
     }
-    try { localStorage.setItem(themeKey,t); localStorage.setItem('jk-tools-theme',t); } catch {}
+    try {
+      localStorage.setItem(THEME_KEY, t);
+      localStorage.setItem(LEGACY_THEME_KEY, t);
+    } catch {}
   }
-  applyTheme(safeRead());
-  if (themeButton) themeButton.addEventListener('click', event => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    const current = safeRead();
-    applyTheme(themes[(themes.indexOf(current)+1)%themes.length]);
-  }, true);
-  window.addEventListener('storage', event => { if (event.key === themeKey || event.key === 'jk-tools-theme') applyTheme(event.newValue); });
+
+  window.JK.setTheme = applyTheme;
+  applyTheme(safeReadTheme());
+
+  if (themeButton) {
+    themeButton.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const current = safeReadTheme();
+      applyTheme(THEMES[(THEMES.indexOf(current) + 1) % THEMES.length]);
+    }, true);
+  }
+
+  window.addEventListener('storage', event => {
+    if (event.key === THEME_KEY || event.key === LEGACY_THEME_KEY) {
+      applyTheme(event.newValue);
+    }
+  });
 
   let pendingTimer;
   function warmLink(anchor) {
     if (!anchor || anchor.origin !== location.origin || !/index\.html(?:$|[?#])/.test(anchor.pathname)) return;
-    if (document.querySelector('link[rel="prefetch"][href="'+anchor.href+'"]')) return;
-    const link = document.createElement('link'); link.rel = 'prefetch'; link.href = anchor.href; link.as = 'document'; document.head.appendChild(link);
+    if (document.querySelector('link[rel="prefetch"][href="' + anchor.href + '"]')) return;
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.href = anchor.href;
+    link.as = 'document';
+    document.head.appendChild(link);
   }
-  document.addEventListener('pointerover', event => warmLink(event.target.closest('a[href]')), {passive:true});
+
+  document.addEventListener('pointerover', event => warmLink(event.target.closest('a[href]')), { passive: true });
   document.addEventListener('focusin', event => warmLink(event.target.closest('a[href]')));
-  document.addEventListener('touchstart', event => warmLink(event.target.closest('a[href]')), {passive:true});
+  document.addEventListener('touchstart', event => warmLink(event.target.closest('a[href]')), { passive: true });
   document.addEventListener('click', event => {
     const anchor = event.target.closest('a[href]');
     if (!anchor || anchor.target === '_blank' || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -69,6 +182,9 @@
     clearTimeout(pendingTimer);
     pendingTimer = setTimeout(() => document.body.classList.add('jt-nav-show-spinner'), 140);
   });
+
   window.addEventListener('pagehide', () => clearTimeout(pendingTimer));
-  window.addEventListener('pageshow', () => { document.body.classList.remove('jt-nav-pending','jt-nav-show-spinner'); });
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('jt-nav-pending', 'jt-nav-show-spinner');
+  });
 })();
