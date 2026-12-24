@@ -1,2 +1,111 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>India Tax Calculator</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="../../shared/tool-shell.css">
-</head><body><header><a href="../../index.html">JayakumarTech Tools</a><button id="theme">Dark / Light</button></header><main><section class="hero"><small>PERSONAL FINANCE TOOL</small><h1>India Tax Calculator</h1><p>Old vs New regime estimate · Tax Year 2026–27 · INR</p></section><section class="panel"><h2>Income details</h2><div class="grid"><label>Age category<select id="age"><option value="below">Below 60</option><option value="senior">60–79</option><option value="super">80 or above</option></select></label><label>Residential status<select id="resident"><option value="resident">Resident</option><option value="nonresident">Non-resident</option></select></label><label>Annual salary (₹)<input id="salary" type="number" min="0" value="900000"></label><label>Other normal income (₹)<input id="other" type="number" min="0" value="0"></label><label>Eligible old-regime deductions (₹)<input id="ded" type="number" min="0" value="150000"></label><label>Special-rate income (₹)<input id="special" type="number" min="0" value="0"><small>Excluded from this simplified estimate.</small></label></div><button id="calc" class="primary">Calculate</button></section><section class="panel"><h2>Regime comparison</h2><div class="cards"><article><h3>New regime</h3><strong id="newTax">₹0</strong><p id="newInfo"></p></article><article><h3>Old regime</h3><strong id="oldTax">₹0</strong><p id="oldInfo"></p></article></div><p id="winner"></p><button id="print" class="secondary">Print / Save PDF</button></section><aside><b>Important:</b> Educational estimate only. Does not calculate special-rate income, surcharge, surcharge marginal relief, detailed exemptions, HRA, capital gains, or business-income cases. Rebate handling is simplified. Verify official rules before filing.</aside></main><script src="js/app.js"></script><script src="../../shared/tool-shell.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="India Income Tax Calculator FY 2026-27 — Compare Old vs New Regime with surcharge, rebate, marginal relief, cess, slab breakdown & bilingual Tamil UI.">
+  <title>India Tax Calculator | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header class="tx-topbar">
+    <a class="tx-brand" href="../../index.html"><strong>India Tax Calculator</strong></a>
+    <nav class="tx-nav">
+      <button id="langBtn" type="button">தமிழ்</button>
+    </nav>
+  </header>
+
+  <main class="tx-main">
+    <section class="tx-hero">
+      <p class="tx-eyebrow" data-en="PERSONAL FINANCE · FY 2026–27 · INR" data-ta="தனிநபர் நிதி · நிதியாண்டு 2026–27 · ₹">PERSONAL FINANCE · FY 2026–27 · INR</p>
+      <h1 data-en="India Tax Calculator" data-ta="இந்திய வருமான வரி கணிப்பான்">India Tax Calculator</h1>
+      <p class="tx-sub" data-en="Instant Old vs New regime comparison with standard deduction, 87A rebate, marginal relief, surcharge &amp; 4% cess." data-ta="பழைய vs புதிய வரி முறை ஒப்பீடு — நிலையான கழிவு, 87A தள்ளுபடி, surcharge மற்றும் 4% cess உடன்.">Instant Old vs New regime comparison with standard deduction, 87A rebate, marginal relief, surcharge &amp; 4% cess.</p>
+    </section>
+
+    <div class="tx-layout">
+      <section class="tx-panel">
+        <h2 data-en="Income &amp; Deductions" data-ta="வருமானம் &amp; கழிவுகள்">Income &amp; Deductions</h2>
+        <div class="tx-chips" aria-label="Quick annual salary presets">
+          <span class="tx-chip-lbl" data-en="Quick ₹:" data-ta="வேக ₹:">Quick ₹:</span>
+          <button type="button" data-sal="600000">₹6L</button>
+          <button type="button" data-sal="1000000">₹10L</button>
+          <button type="button" data-sal="1200000">₹12L</button>
+          <button type="button" data-sal="1500000">₹15L</button>
+          <button type="button" data-sal="2000000">₹20L</button>
+          <button type="button" data-sal="2500000">₹25L</button>
+        </div>
+
+        <div class="tx-grid-2">
+          <label class="tx-field"><span data-en="Age Category" data-ta="வயது பிரிவு">Age Category</span>
+            <select id="age">
+              <option value="below">Below 60</option>
+              <option value="senior">Senior (60–79)</option>
+              <option value="super">Super Senior (80+)</option>
+            </select>
+          </label>
+          <label class="tx-field"><span data-en="Residential Status" data-ta="குடியிருப்பு நிலை">Residential Status</span>
+            <select id="resident">
+              <option value="resident">Resident</option>
+              <option value="nonresident">Non-resident (NRI)</option>
+            </select>
+          </label>
+          <label class="tx-field"><span data-en="Annual Salary (₹)" data-ta="ஆண்டு சம்பளம் (₹)">Annual Salary (₹)</span>
+            <input id="salary" type="number" min="0" step="1000" value="1200000" inputmode="decimal">
+          </label>
+          <label class="tx-field"><span data-en="Other Normal Income (₹)" data-ta="பிற வருமானம் (₹)">Other Normal Income (₹)</span>
+            <input id="other" type="number" min="0" step="1000" value="0" inputmode="decimal">
+          </label>
+          <label class="tx-field"><span data-en="Old-Regime Deductions (80C/80D/HRA ₹)" data-ta="பழைய முறை கழிவுகள் (₹)">Old-Regime Deductions (80C/80D/HRA ₹)</span>
+            <input id="ded" type="number" min="0" step="1000" value="150000" inputmode="decimal">
+          </label>
+          <label class="tx-field"><span data-en="Special-Rate Income (Excluded ₹)" data-ta="சிறப்பு விகித வருமானம் (₹)">Special-Rate Income (Excluded ₹)</span>
+            <input id="special" type="number" min="0" step="1000" value="0" inputmode="decimal">
+          </label>
+        </div>
+
+        <div class="tx-actions">
+          <button id="calc" class="tx-btn tx-btn-primary" type="button" data-en="Recalculate" data-ta="கணக்கிடு">Recalculate</button>
+          <button id="print" class="tx-btn tx-btn-secondary" type="button" data-en="Print / Save PDF" data-ta="Print / PDF சேமி">Print / Save PDF</button>
+        </div>
+      </section>
+
+      <section class="tx-panel">
+        <h2 data-en="Regime Comparison" data-ta="வரி முறை ஒப்பீடு">Regime Comparison</h2>
+        <div class="tx-cards">
+          <article id="newCard" class="tx-card">
+            <div class="tx-card-top"><h3 data-en="New Regime" data-ta="புதிய முறை">New Regime</h3><span id="newBadge" class="tx-badge" hidden>BEST</span></div>
+            <strong id="newTax">₹0</strong>
+            <p id="newInfo"></p>
+          </article>
+          <article id="oldCard" class="tx-card">
+            <div class="tx-card-top"><h3 data-en="Old Regime" data-ta="பழைய முறை">Old Regime</h3><span id="oldBadge" class="tx-badge" hidden>BEST</span></div>
+            <strong id="oldTax">₹0</strong>
+            <p id="oldInfo"></p>
+          </article>
+        </div>
+        <div class="tx-bar-wrap">
+          <div class="tx-bar"><span id="barNew"></span></div>
+          <div class="tx-bar is-old"><span id="barOld"></span></div>
+        </div>
+        <p id="winner" class="tx-winner"></p>
+
+        <details class="tx-details">
+          <summary data-en="Slab-by-Slab Breakdown" data-ta="ஸ்லாப் வாரியான விவரம்">Slab-by-Slab Breakdown</summary>
+          <div id="slabTable" class="tx-table-wrap"></div>
+        </details>
+      </section>
+    </div>
+
+    <aside class="tx-notice">
+      <strong data-en="Important:" data-ta="கவனிக்க:">Important:</strong>
+      <span data-en="Educational estimate only for FY 2026–27. Special-rate income (STCG/LTCG/VDA), business income, and detailed exemptions are excluded. Verify official Income Tax India rules before filing." data-ta="இது கல்வி மற்றும் மதிப்பீட்டுக்கான கணக்கீடு மட்டுமே. தாக்கல் செய்வதற்கு முன் அதிகாரப்பூர்வ வருமான வரி விதிகளை சரிபார்க்கவும்.">Educational estimate only for FY 2026–27. Special-rate income (STCG/LTCG/VDA), business income, and detailed exemptions are excluded. Verify official Income Tax India rules before filing.</span>
+    </aside>
+  </main>
+
+  <footer class="tx-footer">© <span id="yr"></span> JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>

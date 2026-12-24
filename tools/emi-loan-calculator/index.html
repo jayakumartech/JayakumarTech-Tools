@@ -1,21 +1,102 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>EMI & Loan Calculator | JayakumarTech Tools</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="../../shared/tool-shell.css">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="EMI & Loan Calculator — Home, Car, Personal & Gold loan presets, monthly prepayment savings, offer comparison, CSV amortization export & Tamil UI.">
+  <title>EMI & Loan Calculator | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
 </head>
-<body><header class="top"><a class="brand" href="../../index.html">JK <span>EMI & Loan Calculator</span></a><button id="theme" class="btn ghost">☾ Theme</button></header>
-<main class="wrap"><section class="hero"><div class="eyebrow">JAYAKUMARTECH TOOLS</div><h1>EMI & Loan Calculator</h1><p>Calculate monthly EMI, interest cost and a month-by-month repayment schedule.</p></section>
-<section class="layout"><div class="panel inputs">
-<h2>Loan details</h2>
-<div class="field"><label for="amount">Loan amount (₹)</label><input id="amount" type="number" min="1" step="1000" value="500000" inputmode="decimal"></div>
-<div class="field"><label for="rate">Annual interest rate (%)</label><input id="rate" type="number" min="0" max="100" step="0.01" value="10.5" inputmode="decimal"></div>
-<div class="field"><label for="tenure">Loan tenure</label><div class="inline"><input id="tenure" type="number" min="1" max="600" value="5" inputmode="numeric"><select id="tenureUnit"><option value="years">Years</option><option value="months">Months</option></select></div></div>
-<div class="field"><label for="startDate">First EMI month</label><input id="startDate" type="month"></div>
-<div class="actions"><button id="calculate" class="btn primary">Calculate EMI</button><button id="reset" class="btn">Reset</button></div>
-<p class="hint">Calculations assume a standard monthly reducing-balance loan with equal monthly payments. Actual lender schedules may differ due to fees, daily interest, rate changes and rounding.</p></div>
-<div class="panel results"><h2>Your repayment summary</h2><div class="hero-emi"><span>Monthly EMI</span><strong id="emi">₹—</strong></div>
-<div class="stats"><div><span>Principal</span><b id="principal">₹—</b></div><div><span>Total interest</span><b id="interest">₹—</b></div><div><span>Total payment</span><b id="total">₹—</b></div><div><span>Loan duration</span><b id="duration">—</b></div></div>
-<div class="bar"><span id="principalBar"></span><span id="interestBar"></span></div><div class="legend"><span>● Principal</span><span>● Interest</span></div>
-<button id="csv" class="btn primary full">Download repayment schedule (CSV)</button></div></section>
-<section class="panel"><div class="section-head"><div><h2>Loan comparison</h2><p>Compare your current loan with another offer.</p></div></div><div class="compare"><div class="field"><label for="rate2">Alternative annual rate (%)</label><input id="rate2" type="number" min="0" max="100" step="0.01" value="9.5"></div><div class="field"><label for="tenure2">Alternative tenure (same unit)</label><input id="tenure2" type="number" min="1" max="600" value="5"></div><button id="compare" class="btn">Compare offer</button></div><div id="comparison" class="comparison muted">Enter an alternative offer and tap Compare.</div></section>
-<section class="panel schedule"><div class="section-head"><div><h2>Amortization schedule</h2><p>Monthly opening balance, EMI split and remaining balance.</p></div><input id="scheduleSearch" class="search" type="search" placeholder="Filter month / year"></div>
-<div class="table-wrap"><table><thead><tr><th>Month</th><th>Opening balance</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Closing balance</th></tr></thead><tbody id="schedule"></tbody></table></div><div class="table-foot" id="scheduleInfo"></div></section>
-<footer>© <span id="year"></span> JayakumarTech Tools · Calculations run locally in your browser</footer></main><script src="js/app.js"></script><script src="../../shared/tool-shell.js"></script></body></html>
+<body>
+  <header class="em-topbar">
+    <a class="em-brand" href="../../index.html"><strong>EMI & Loan Calculator</strong></a>
+    <nav><button id="langBtn" type="button">தமிழ்</button></nav>
+  </header>
+
+  <main class="em-main">
+    <section class="em-hero">
+      <p class="em-eyebrow" data-en="LOAN PLANNER · INDIA · ₹" data-ta="கடன் திட்டமிடல் · இந்தியா · ₹">LOAN PLANNER · INDIA · ₹</p>
+      <h1 data-en="EMI &amp; Loan Calculator" data-ta="EMI &amp; கடன் கணிப்பான்">EMI &amp; Loan Calculator</h1>
+      <p class="em-sub" data-en="Calculate monthly EMI, interest breakdown, prepayment savings, loan comparisons &amp; full amortization CSV." data-ta="மாதாந்திர EMI, வட்டி விவரம், முன்கூட்டியே கட்டும் சேமிப்பு மற்றும் கடன் ஒப்பீடு.">Calculate monthly EMI, interest breakdown, prepayment savings, loan comparisons &amp; full amortization CSV.</p>
+    </section>
+
+    <div class="em-presets" aria-label="Loan type presets">
+      <span class="em-chip-lbl" data-en="Preset:" data-ta="வகை:">Preset:</span>
+      <button type="button" data-loan="home">Home Loan</button>
+      <button type="button" data-loan="car">Car Loan</button>
+      <button type="button" data-loan="personal">Personal Loan</button>
+      <button type="button" data-loan="gold">Gold Loan</button>
+    </div>
+
+    <div class="em-layout">
+      <section class="em-panel">
+        <h2 data-en="Loan Details" data-ta="கடன் விவரங்கள்">Loan Details</h2>
+        <div class="em-grid-2">
+          <label class="em-field"><span data-en="Loan Amount (₹)" data-ta="கடன் தொகை (₹)">Loan Amount (₹)</span><input id="amount" type="number" min="1" step="1000" value="500000" inputmode="decimal"></label>
+          <label class="em-field"><span data-en="Annual Interest (%)" data-ta="ஆண்டு வட்டி (%)">Annual Interest (%)</span><input id="rate" type="number" min="0" max="100" step="0.01" value="10.5" inputmode="decimal"></label>
+          <label class="em-field"><span data-en="Tenure" data-ta="கால அளவு">Tenure</span>
+            <div class="em-inline">
+              <input id="tenure" type="number" min="1" max="600" value="5" inputmode="numeric">
+              <select id="tenureUnit"><option value="years">Years</option><option value="months">Months</option></select>
+            </div>
+          </label>
+          <label class="em-field"><span data-en="First EMI Month" data-ta="முதல் EMI மாதம்">First EMI Month</span><input id="startDate" type="month"></label>
+        </div>
+        <div class="em-actions">
+          <button id="calculate" class="em-btn em-btn-primary" type="button" data-en="Calculate EMI" data-ta="கணக்கிடு">Calculate EMI</button>
+          <button id="reset" class="em-btn em-btn-secondary" type="button" data-en="Reset" data-ta="மீட்டமை">Reset</button>
+        </div>
+      </section>
+
+      <section class="em-panel">
+        <h2 data-en="Repayment Summary" data-ta="திருப்பிச் செலுத்தும் சுருக்கம்">Repayment Summary</h2>
+        <div class="em-hero-emi">
+          <span data-en="Monthly EMI" data-ta="மாதாந்திர EMI">Monthly EMI</span>
+          <strong id="emi">₹—</strong>
+        </div>
+        <div class="em-stats">
+          <div><small data-en="Principal" data-ta="அசல்">Principal</small><b id="principal">₹—</b></div>
+          <div><small data-en="Total Interest" data-ta="மொத்த வட்டி">Total Interest</small><b id="interest">₹—</b></div>
+          <div><small data-en="Total Payment" data-ta="மொத்த தொகை">Total Payment</small><b id="total">₹—</b></div>
+          <div><small data-en="Duration" data-ta="காலம்">Duration</small><b id="duration">—</b></div>
+        </div>
+        <div class="em-bar"><span id="principalBar"></span><span id="interestBar"></span></div>
+        <div class="em-legend"><span class="p">● Principal</span><span class="i">● Interest</span></div>
+        <button id="csv" class="em-btn em-btn-primary em-full" type="button" data-en="↓ Download Schedule (CSV)" data-ta="↓ அட்டவணை பதிவிறக்கு (CSV)">↓ Download Schedule (CSV)</button>
+      </section>
+    </div>
+
+    <section class="em-panel em-mt">
+      <h2 data-en="Compare Another Offer" data-ta="மற்றொரு கடனுடன் ஒப்பிடு">Compare Another Offer</h2>
+      <div class="em-compare">
+        <label class="em-field"><span data-en="Alt. Annual Rate (%)" data-ta="மாற்று வட்டி (%)">Alt. Annual Rate (%)</span><input id="rate2" type="number" min="0" max="100" step="0.01" value="9.5"></label>
+        <label class="em-field"><span data-en="Alt. Tenure (same unit)" data-ta="மாற்று காலம்">Alt. Tenure (same unit)</span><input id="tenure2" type="number" min="1" max="600" value="5"></label>
+        <button id="compare" class="em-btn em-btn-secondary" type="button" data-en="Compare" data-ta="ஒப்பிடு">Compare</button>
+      </div>
+      <div id="comparison" class="em-comparison">Enter an alternative offer and click Compare.</div>
+    </section>
+
+    <section class="em-panel em-mt">
+      <div class="em-head">
+        <div>
+          <h2 data-en="Amortization Schedule" data-ta="மாதாந்திர அட்டவணை">Amortization Schedule</h2>
+          <p class="em-muted" id="scheduleInfo"></p>
+        </div>
+        <input id="scheduleSearch" class="em-search" type="search" placeholder="Filter month / year…">
+      </div>
+      <div class="em-table-wrap">
+        <table>
+          <thead><tr><th>Month</th><th>Opening</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Closing</th></tr></thead>
+          <tbody id="schedule"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="em-footer">© <span id="year"></span> JK Tools · Runs locally in your browser</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>

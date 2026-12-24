@@ -1,27 +1,47 @@
-*{box-sizing:border-box}:root{--bg:#0b1220;--panel:#121d30;--text:#edf3ff;--muted:#9baac2;--line:#26364e;--accent:#35c6b0;--field:#081321}body.light{--bg:#f3f6fb;--panel:#fff;--text:#152238;--muted:#64748b;--line:#dbe3ef;--field:#f8fafc}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui}header{height:62px;padding:0 max(14px,calc((100% - 1000px)/2));display:flex;align-items:center;justify-content:space-between;background:var(--panel);border-bottom:1px solid var(--line)}header a{color:var(--text);font-weight:850;text-decoration:none}header span{font-weight:600;margin-left:8px}button{border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--text);padding:9px 13px;font:inherit;font-weight:700;cursor:pointer}button.primary{background:#087f72;border-color:#087f72;color:white}.wide{width:100%}main{width:min(1000px,calc(100% - 24px));margin:24px auto}.hero{text-align:center;padding:12px 0 23px}.hero small{color:var(--accent);letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(28px,5vw,42px);margin:7px}.hero p,.head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;margin:14px 0;min-width:0}.grid .panel{margin:0}.panel h2{margin:0 0 13px;font-size:19px}label{display:block;color:var(--muted);font-size:13px;font-weight:700;margin:11px 0}input{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--text);font:inherit}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.note{padding:10px;background:var(--field);border-radius:9px;color:var(--muted);font-size:11px}.total{background:var(--field);padding:15px;border-radius:12px}.total span,.stats{color:var(--muted);font-size:12px}.total strong{display:block;color:var(--accent);font-size:clamp(28px,4vw,38px)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:15px 0}.stats b{display:block;color:var(--text);font-size:16px;margin-top:3px}pre{white-space:pre-wrap;background:var(--field);padding:11px;border-radius:10px;color:var(--muted);font:12px/1.5 system-ui}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px}table{width:100%;border-collapse:collapse;min-width:320px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);background:var(--field)}td input{min-width:90px;margin:0}.remove{border:0;color:#ff8b8b;background:none;font-size:20px}.muted,footer{color:var(--muted);font-size:11px}ol{color:var(--muted);font-size:13px;padding-left:20px}footer{text-align:center;padding:20px}@media(max-width:720px){.grid{grid-template-columns:1fr}.panel{padding:15px}}
-
-/* Workspace refinement: keep the estimate and tariff editor readable on phones. */
-@media(max-width:480px){
-  header{height:58px;padding:0 10px}
-  header span{display:block;margin:1px 0 0;font-size:11px}
-  main{width:calc(100% - 20px);margin:16px auto}
-  .hero{padding:8px 0 15px}
-  .hero h1{font-size:clamp(25px,8vw,34px)}
-  .panel{padding:13px}
-  .stats{grid-template-columns:1fr 1fr;gap:10px}
-  .stats b{font-size:14px;overflow-wrap:anywhere}
-  .actions button{flex:1 1 125px}
-  .head{align-items:flex-start}
-  .tablewrap{margin-inline:-2px}
-  th,td{padding:7px;font-size:12px}
-}
-
-/* Extra-narrow phone guardrails (320–360px). */
-@media(max-width:360px){
-  main{width:calc(100% - 16px)}
-  .panel{padding:10px}
-  .stats{gap:6px}
-  .stats b{font-size:12px}
-  .actions button{flex-basis:100%}
-  th,td{padding:6px 5px;font-size:11px}
-}
+/* Electricity Calculator India — Unified 3-Theme Stylesheet */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--jt-bg, #0a0e16); color: var(--jt-text, #eef2ff); font: 15px/1.55 "DM Sans", "Noto Sans Tamil", system-ui, sans-serif; min-height: 100vh; }
+.eb-main { max-width: 1120px; margin: 0 auto; padding: 26px 18px 40px; }
+.eb-hero { margin-bottom: 14px; }
+.eb-eyebrow { margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #2dd4bf; }
+:root[data-theme="light"] .eb-eyebrow { color: #0f766e; }
+.eb-hero h1 { margin: 0 0 8px; font-size: clamp(28px, 4.4vw, 42px); line-height: 1.12; }
+.eb-sub { margin: 0; color: var(--jt-text-muted); max-width: 720px; }
+.eb-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 16px; }
+.eb-chip-lbl { font-size: 12px; font-weight: 700; color: var(--jt-text-muted); }
+.eb-presets button { padding: 7px 12px; border-radius: 999px; font: 700 12px/1 inherit; background: var(--jt-surface); color: var(--jt-text); border: 1px solid var(--jt-border); cursor: pointer; }
+.eb-presets button:hover, .eb-presets button.active { border-color: #2dd4bf; background: rgba(45, 212, 191, 0.15); }
+.eb-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 16px; align-items: start; }
+.eb-panel { min-width: 0; background: var(--jt-surface); border: 1px solid var(--jt-border); border-radius: 18px; padding: 20px; }
+.eb-slab-panel { margin-top: 16px; }
+.eb-panel h2 { margin: 0 0 12px; font-size: 16.5px; }
+.eb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.eb-note { margin: 0; font-size: 12.5px; color: var(--jt-text-muted); }
+.eb-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.eb-field { display: grid; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--jt-text-muted); }
+.eb-field input, .eb-tablewrap input { width: 100%; min-width: 0; padding: 10px 11px; border-radius: 10px; border: 1px solid var(--jt-border); background: var(--jt-bg); color: var(--jt-text); font: 600 14px/1.3 inherit; }
+.eb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.eb-btn { padding: 10px 15px; border-radius: 10px; font: 700 13.5px/1 inherit; cursor: pointer; border: 1px solid transparent; }
+.eb-btn-primary { background: linear-gradient(135deg, #14b8a6, #38bdf8); color: #042f2e; font-weight: 800; }
+.eb-btn-secondary { background: var(--jt-surface-2); color: var(--jt-text); border-color: var(--jt-border); }
+.eb-full { width: 100%; margin-top: 10px; }
+.eb-total { padding: 14px; border-radius: 14px; background: rgba(20, 184, 166, 0.1); border: 1px solid rgba(45, 212, 191, 0.35); margin-bottom: 12px; }
+.eb-total span { display: block; font-size: 12px; color: var(--jt-text-muted); }
+.eb-total strong { display: block; font-size: clamp(28px, 4vw, 36px); color: #2dd4bf; }
+:root[data-theme="light"] .eb-total strong { color: #0f766e; }
+.eb-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.eb-stats > div { padding: 9px; border-radius: 10px; background: var(--jt-bg); border: 1px solid var(--jt-border); }
+.eb-stats small { display: block; font-size: 11px; color: var(--jt-text-muted); }
+.eb-stats b { font-size: 13px; }
+.eb-pre { margin: 0; padding: 11px; border-radius: 10px; background: var(--jt-bg); border: 1px solid var(--jt-border); white-space: pre-wrap; font: 12px/1.5 ui-monospace, monospace; color: var(--jt-text); }
+.eb-tablewrap { overflow-x: auto; }
+.eb-tablewrap table { width: 100%; border-collapse: collapse; min-width: 280px; }
+.eb-tablewrap th, .eb-tablewrap td { padding: 7px 6px; border-bottom: 1px solid var(--jt-border); text-align: left; }
+.eb-remove { background: transparent; border: 1px solid var(--jt-border); color: var(--jt-text-muted); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+.eb-status { margin: 10px 0 0; font-size: 12.5px; color: var(--jt-text-muted); }
+.eb-footer { text-align: center; padding: 20px; font-size: 12px; color: var(--jt-text-muted); border-top: 1px solid var(--jt-border); }
+@media (max-width: 820px) { .eb-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .eb-main { padding: 18px 12px 32px; } .eb-panel { padding: 14px; } .eb-grid-2 { grid-template-columns: 1fr; } .eb-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media(max-width:360px) { .eb-stats { grid-template-columns: 1fr; } }

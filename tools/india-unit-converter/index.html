@@ -1,11 +1,61 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>India Unit Converter | JayakumarTech Tools</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="../../shared/tool-shell.css">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="India Unit Converter — Land units (Ground, Cent, Acre, Guntha, Hectare), Gold (Sovereign/Pavan, Tola), Length, Weight, Volume, Speed, Temperature & Data.">
+  <title>India Unit Converter | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
 </head>
-<body><header class="top"><a class="brand" href="../../index.html">JK <span>India Unit Converter</span></a><button id="theme" class="btn ghost">☾ Theme</button></header>
-<main class="wrap"><section class="hero"><div class="eyebrow">JAYAKUMARTECH TOOLS</div><h1>India Unit Converter</h1><p>Fast, accurate everyday unit conversions — right in your browser.</p></section>
-<section class="panel converter"><div class="field"><label for="category">Conversion category</label><select id="category"></select></div>
-<div class="convert-grid"><div class="field"><label for="value">From value</label><input id="value" type="number" inputmode="decimal" value="1" step="any" placeholder="Enter value"><select id="from"></select></div><button id="swap" class="swap" aria-label="Swap units">⇄</button><div class="field"><label for="to">To unit</label><div id="result" class="result" aria-live="polite">—</div><select id="to"></select></div></div>
-<div class="result-actions"><button id="copy" class="btn primary">Copy result</button><button id="reset" class="btn">Reset</button></div><p id="status" class="status">Choose a category and enter a value.</p></section>
-<section class="panel"><div class="section-head"><div><h2>Quick conversions</h2><p>Common units used in India.</p></div></div><div id="quick" class="quick"></div></section>
-<section class="panel"><h2>Conversion reference</h2><div id="reference" class="reference"></div><p class="note">Note: Standard metric and international conversion factors are used. Land units such as cent, acre and hectare are included; local regional units may vary and are not included.</p></section>
-<footer>© <span id="year"></span> JayakumarTech Tools · Works offline</footer></main><script src="js/app.js"></script><script src="../../shared/tool-shell.js"></script></body></html>
+<body>
+  <header class="uc-topbar">
+    <a class="uc-brand" href="../../index.html"><strong>India Unit Converter</strong></a>
+    <nav><button id="langBtn" type="button">தமிழ்</button></nav>
+  </header>
+
+  <main class="uc-main">
+    <section class="uc-hero">
+      <p class="uc-eyebrow" data-en="OFFLINE-READY · INDIA LAND &amp; GOLD UNITS" data-ta="ஆஃப்லைன் · நிலம் &amp; தங்க அளவுகள்">OFFLINE-READY · INDIA LAND &amp; GOLD UNITS</p>
+      <h1 data-en="India Unit Converter" data-ta="இந்திய அலகு மாற்றி">India Unit Converter</h1>
+      <p class="uc-sub" data-en="Fast, accurate conversions including Tamil Nadu land units (Ground, Cent, Acre, Kuzhi) &amp; gold (Pavan / Sovereign, Tola)." data-ta="கிரவுண்ட், சென்ட், ஏக்கர், குழி, பவுன் (Sovereign), தோலா உள்ளிட்ட அலகு மாற்றங்கள்.">Fast, accurate conversions including Tamil Nadu land units (Ground, Cent, Acre, Kuzhi) &amp; gold (Pavan / Sovereign, Tola).</p>
+    </section>
+
+    <section class="uc-panel">
+      <div id="catTabs" class="uc-tabs" role="tablist" aria-label="Unit categories"></div>
+      <div class="uc-grid">
+        <label class="uc-field">
+          <span data-en="From" data-ta="இருந்து">From</span>
+          <input id="value" type="number" inputmode="decimal" value="1" step="any" placeholder="Enter value">
+          <select id="from"></select>
+        </label>
+        <button id="swap" class="uc-swap" type="button" aria-label="Swap units">⇄</button>
+        <label class="uc-field">
+          <span data-en="To" data-ta="வரை">To</span>
+          <div id="result" class="uc-result" aria-live="polite">—</div>
+          <select id="to"></select>
+        </label>
+      </div>
+      <div class="uc-actions">
+        <button id="copy" class="uc-btn uc-btn-primary" type="button" data-en="Copy Result" data-ta="முடிவை நகலெடு">Copy Result</button>
+        <button id="reset" class="uc-btn uc-btn-secondary" type="button" data-en="Reset" data-ta="மீட்டமை">Reset</button>
+      </div>
+    </section>
+
+    <section class="uc-panel uc-mt">
+      <h2 data-en="Quick Indian Conversions" data-ta="வேக அலகு மாற்றங்கள்">Quick Indian Conversions</h2>
+      <div id="quick" class="uc-quick"></div>
+    </section>
+
+    <section class="uc-panel uc-mt">
+      <h2 data-en="Reference Cheat Sheet" data-ta="விரைவு குறிப்பு">Reference Cheat Sheet</h2>
+      <div id="reference" class="uc-ref"></div>
+    </section>
+  </main>
+
+  <footer class="uc-footer">© <span id="year"></span> JK Tools · Works offline</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
