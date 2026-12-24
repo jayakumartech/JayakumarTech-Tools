@@ -606,7 +606,7 @@
     if (c.hidden || !lastPayload) return;
     const a = document.createElement('a');
     const safeName = (lastLabel || 'smart-qr').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32);
-    a.download = `jk-qr-${type}-${safeName}.png`;
+    a.download = `${safeName || type}-qr.png`;
     a.href = c.toDataURL('image/png');
     document.body.appendChild(a);
     a.click();

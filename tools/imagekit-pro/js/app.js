@@ -552,7 +552,7 @@
         const zblob = await zip.generateAsync({ type: 'blob' });
         const url = URL.createObjectURL(zblob);
         const a = document.createElement('a');
-        a.href = url; a.download = 'imagekit-pro-batch.zip';
+        a.href = url; a.download = `${(items[0]?.name || 'images').replace(/\.[^.]+$/, '')}-batch-JK.zip`;
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 3000);
         $('status').textContent = `ZIP ready (${ok} images · ${fmtKB(zblob.size)})`;

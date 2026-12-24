@@ -76,8 +76,8 @@ jobs:
 
           if 'js/view-toggle.js' not in html or 'data-view-choice' not in view_js:
               raise SystemExit("Dashboard grid/list view controls are missing.")
-          if len(re.findall(r"path:'[^']+'", js)) != 21:
-              raise SystemExit("Expected exactly 21 registered tool paths.")
+          if len(re.findall(r"path:'[^']+'", js)) != 20:
+              raise SystemExit("Expected exactly 20 registered tool paths.")
 
           for marker in [
               ':root[data-theme=light]', ':root[data-theme=grey]',
