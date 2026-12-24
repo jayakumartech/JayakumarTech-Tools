@@ -24,4 +24,4 @@ video.onseeked=()=>{video.onseeked=null;rec.start(300);const draw=()=>{if(video.
 if(Math.abs(video.currentTime-a)<0.05&&video.onseeked)video.onseeked();
 };
 $('resetBtn').onclick=()=>{['brightness','contrast','saturation','volume'].forEach((id,i)=>$(id).value=100);$('speed').value='1';$('ratio').value='original';$('resolution').value='source';$('fit').value='contain';$('rotate').value='0';$('watermark').value='';$('mute').checked=false;updateFilter();$('volumeVal').textContent='100%';$('brightVal').textContent='100%';$('contrastVal').textContent='100%';$('satVal').textContent='100%';video.playbackRate=1;video.volume=1;status('Edits reset. Trim range was kept.')};
-$('themeBtn').onclick=()=>document.body.classList.toggle('light');
+

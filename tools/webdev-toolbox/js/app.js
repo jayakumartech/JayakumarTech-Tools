@@ -37,7 +37,7 @@ $('sample').onclick=()=>{Object.entries(sample).forEach(([k,v])=>editors[k].valu
 $('clear').onclick=()=>{current().value='';lines();$('previewState').textContent='Changes not run';current().focus()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(current().value);$('previewState').textContent='Copied '+names[active]}catch{$('previewState').textContent='Clipboard unavailable'}};
 $('fullscreen').onclick=()=>{const f=$('preview');if(f.requestFullscreen)f.requestFullscreen()};
-$('theme').onclick=()=>{document.body.classList.toggle('light');$('theme').textContent=document.body.classList.contains('light')?'☀ Theme':'☾ Theme'};
+
 $('download').onclick=()=>{for(const [name,content] of [['index.html',build()],['style.css',editors.css.value],['script.js',editors.js.value]]){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}$('previewState').textContent='Project files downloaded separately'};
 $('year').textContent=new Date().getFullYear();
 Object.entries(sample).forEach(([k,v])=>editors[k].value=v);

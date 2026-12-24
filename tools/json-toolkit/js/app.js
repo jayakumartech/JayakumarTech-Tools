@@ -14,5 +14,5 @@ $('clear').onclick=()=>{input.value='';setOutput('');tree.innerHTML='<p class="m
 $('sample').onclick=()=>{input.value=JSON.stringify({project:'JayakumarTech Tools',version:1,active:true,tools:['JSON Toolkit','TextMaster','Tamil Typing Studio'],owner:{name:'Jayakumar',country:'India'},settings:{theme:'dark',languages:['Tamil','English']},note:null},null,2);counts();message('Sample JSON loaded.')};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('treePanel').classList.toggle('hidden',b.dataset.mode!=='tree');if(b.dataset.mode==='tree'&&parsed===null&&input.value.trim()&&parse())renderTree(parsed,tree)});
 $('expand').onclick=()=>tree.querySelectorAll('details').forEach(d=>d.open=true);$('collapse').onclick=()=>tree.querySelectorAll('details').forEach(d=>d.open=false);
-$('theme').onclick=()=>{document.body.classList.toggle('light');$('theme').textContent=document.body.classList.contains('light')?'☀ Theme':'☾ Theme'};
+
 $('year').textContent=new Date().getFullYear();counts();})();
