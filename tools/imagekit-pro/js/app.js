@@ -19,37 +19,54 @@
   const fmtKB = bytes => bytes >= 1024 * 1024 ? `${(bytes / 1048576).toFixed(2)} MB` : `${(bytes / 1024).toFixed(1)} KB`;
   const cur = () => items[active] || null;
 
-  // Add images (file input, drag-drop, or clipboard paste)
-  function addFiles(list) {
-    const valid = [...list].filter(f => f && f.type.startsWith('image/'));
-    if (!valid.length) return;
-    let added = 0;
-    valid.forEach(file => {
+  const busy = window.JK && window.JK.busy ? window.JK.busy : { show(){}, progress(){}, hide(){} };
+
+  // Decode a single image file into an item object
+  function decodeFile(file, idx) {
+    return new Promise(resolve => {
       const url = URL.createObjectURL(file);
       const img = new Image();
-      img.onload = () => {
-        items.push({
-          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-          file, url, img,
-          name: file.name || `pasted-${items.length + 1}.png`,
-          filter: 'none', brightness: 100, contrast: 100, saturation: 100, blur: 0,
-          rotation: 0, flipX: 1, flipY: 1,
-          crop: null, outW: img.naturalWidth, outH: img.naturalHeight,
-          wmText: '', wmSize: 36, wmColor: '#ffffff', wmOpacity: 55, wmPosition: 'br', wmShadow: true
-        });
-        added++;
-        $('app').hidden = false;
-        selectItem(items.length - 1);
-        if (added === valid.length) {
-          toast(`Loaded ${valid.length} image${valid.length > 1 ? 's' : ''}!`, 'success');
-        }
-      };
+      img.onload = () => resolve({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        file, url, img,
+        name: file.name || `pasted-${idx + 1}.png`,
+        filter: 'none', brightness: 100, contrast: 100, saturation: 100, blur: 0,
+        rotation: 0, flipX: 1, flipY: 1,
+        crop: null, outW: img.naturalWidth, outH: img.naturalHeight,
+        wmText: '', wmSize: 36, wmColor: '#ffffff', wmOpacity: 55, wmPosition: 'br', wmShadow: true
+      });
       img.onerror = () => {
         URL.revokeObjectURL(url);
-        toast('Could not decode one of the images.', 'error');
+        resolve(null);
       };
       img.src = url;
     });
+  }
+
+  // Add images (background batch decode with progress bar, reveal all at once)
+  async function addFiles(list) {
+    const valid = [...list].filter(f => f && f.type.startsWith('image/'));
+    if (!valid.length) return;
+    const total = valid.length;
+    const showOverlay = total > 1;
+    if (showOverlay) busy.progress(0, total, lang === 'ta' ? 'படங்களைத் தயாரிக்கிறது…' : 'Preparing image previews…');
+    let done = 0;
+    const loaded = [];
+    for (let i = 0; i < total; i++) {
+      const item = await decodeFile(valid[i], items.length + i);
+      if (item) loaded.push(item);
+      done++;
+      if (showOverlay) busy.progress(done, total, lang === 'ta' ? 'படங்களைத் தயாரிக்கிறது…' : 'Preparing image previews…');
+    }
+    if (showOverlay) busy.hide();
+    if (!loaded.length) {
+      toast('Could not decode the selected image(s).', 'error');
+      return;
+    }
+    items.push(...loaded);
+    $('app').hidden = false;
+    selectItem(items.length - loaded.length);
+    toast(`Loaded ${loaded.length} image${loaded.length > 1 ? 's' : ''}!`, 'success');
   }
 
   $('chooseBtn').addEventListener('click', () => $('files').click());
@@ -317,17 +334,23 @@
     }
     const targetBytes = kb * 1024;
     let lo = 0.08, hi = 0.96, best = null;
-    for (let i = 0; i < 8; i++) {
-      const mid = (lo + hi) / 2;
-      const r = await makeBlob(it, mid);
-      if (!r) break;
-      if (r.blob.size <= targetBytes) {
-        best = { ...r, q: mid };
-        lo = mid;
-      } else {
-        hi = mid;
-        if (!best) best = { ...r, q: mid };
+    busy.progress(0, 8, lang === 'ta' ? `${kb} KB அளவிற்கு சுருக்குகிறது…` : `Compressing to ~${kb} KB…`);
+    try {
+      for (let i = 0; i < 8; i++) {
+        busy.progress(i + 1, 8, lang === 'ta' ? `${kb} KB அளவிற்கு சுருக்குகிறது…` : `Compressing to ~${kb} KB…`);
+        const mid = (lo + hi) / 2;
+        const r = await makeBlob(it, mid);
+        if (!r) break;
+        if (r.blob.size <= targetBytes) {
+          best = { ...r, q: mid };
+          lo = mid;
+        } else {
+          hi = mid;
+          if (!best) best = { ...r, q: mid };
+        }
       }
+    } finally {
+      busy.hide();
     }
     if (!best) { toast('Could not compress image.', 'error'); return; }
     const pct = Math.round(best.q * 100);
@@ -512,37 +535,44 @@
   $('downloadAll').addEventListener('click', async () => {
     if (!items.length) return;
     if (items.length === 1) { $('downloadOne').click(); return; }
-    if (typeof JSZip !== 'undefined') {
-      const zip = new JSZip();
-      let ok = 0;
-      for (let i = 0; i < items.length; i++) {
-        $('status').textContent = `Processing ${i + 1} / ${items.length}…`;
-        const r = await makeBlob(items[i]);
-        if (r) {
-          zip.file(items[i].name.replace(/\.[^.]+$/, '') + `-edited.${extFor(r.mime)}`, r.blob);
-          ok++;
+    busy.progress(0, items.length, lang === 'ta' ? 'ZIP கோப்பு உருவாக்குகிறது…' : 'Preparing batch export…');
+    try {
+      if (typeof JSZip !== 'undefined') {
+        const zip = new JSZip();
+        let ok = 0;
+        for (let i = 0; i < items.length; i++) {
+          busy.progress(i + 1, items.length, lang === 'ta' ? 'படங்களை ZIP-ல் சேர்க்கிறது…' : 'Packing images into ZIP…');
+          $('status').textContent = `Processing ${i + 1} / ${items.length}…`;
+          const r = await makeBlob(items[i]);
+          if (r) {
+            zip.file(items[i].name.replace(/\.[^.]+$/, '') + `-edited.${extFor(r.mime)}`, r.blob);
+            ok++;
+          }
         }
-      }
-      const zblob = await zip.generateAsync({ type: 'blob' });
-      const url = URL.createObjectURL(zblob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'imagekit-pro-batch.zip';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 3000);
-      $('status').textContent = `ZIP ready (${ok} images · ${fmtKB(zblob.size)})`;
-      toast(`Downloaded ${ok} images as ZIP!`, 'success');
-    } else {
-      for (let i = 0; i < items.length; i++) {
-        const r = await makeBlob(items[i]);
-        if (!r) continue;
-        const url = URL.createObjectURL(r.blob);
+        const zblob = await zip.generateAsync({ type: 'blob' });
+        const url = URL.createObjectURL(zblob);
         const a = document.createElement('a');
-        a.href = url; a.download = items[i].name.replace(/\.[^.]+$/, '') + `-edited.${extFor(r.mime)}`;
+        a.href = url; a.download = 'imagekit-pro-batch.zip';
         document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 2500);
-        await new Promise(res => setTimeout(res, 260));
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        $('status').textContent = `ZIP ready (${ok} images · ${fmtKB(zblob.size)})`;
+        toast(`Downloaded ${ok} images as ZIP!`, 'success');
+      } else {
+        for (let i = 0; i < items.length; i++) {
+          busy.progress(i + 1, items.length, lang === 'ta' ? 'படங்களைப் பதிவிறக்குகிறது…' : 'Exporting images…');
+          const r = await makeBlob(items[i]);
+          if (!r) continue;
+          const url = URL.createObjectURL(r.blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = items[i].name.replace(/\.[^.]+$/, '') + `-edited.${extFor(r.mime)}`;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2500);
+          await new Promise(res => setTimeout(res, 260));
+        }
+        toast(`Exported ${items.length} images!`, 'success');
       }
-      toast(`Exported ${items.length} images!`, 'success');
+    } finally {
+      busy.hide();
     }
   });
 

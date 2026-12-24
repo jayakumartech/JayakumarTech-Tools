@@ -68,9 +68,59 @@
     }
   }
 
+  let busyEl = null;
+  function ensureBusy() {
+    if (busyEl && busyEl.isConnected) return busyEl;
+    busyEl = document.createElement('div');
+    busyEl.className = 'jt-busy-overlay';
+    busyEl.setAttribute('role', 'dialog');
+    busyEl.setAttribute('aria-live', 'polite');
+    busyEl.setAttribute('aria-busy', 'true');
+    busyEl.innerHTML =
+      '<div class="jt-busy-card">' +
+        '<div class="jt-busy-ring" aria-hidden="true"></div>' +
+        '<div class="jt-busy-label">Processing…</div>' +
+        '<div class="jt-busy-track"><div class="jt-busy-bar"></div></div>' +
+        '<div class="jt-busy-meta"></div>' +
+      '</div>';
+    document.body.appendChild(busyEl);
+    return busyEl;
+  }
+
+  const busy = {
+    show(label = 'Processing…', percent = null, meta = '') {
+      const el = ensureBusy();
+      el.querySelector('.jt-busy-label').textContent = String(label || 'Processing…');
+      const bar = el.querySelector('.jt-busy-bar');
+      const metaEl = el.querySelector('.jt-busy-meta');
+      if (typeof percent === 'number' && Number.isFinite(percent)) {
+        const p = Math.max(0, Math.min(100, Math.round(percent)));
+        el.classList.remove('is-indeterminate');
+        bar.style.width = p + '%';
+        metaEl.textContent = meta || (p + '%');
+      } else {
+        el.classList.add('is-indeterminate');
+        bar.style.width = '42%';
+        metaEl.textContent = meta || '';
+      }
+      el.classList.add('is-open');
+    },
+    progress(current, total, label = 'Processing…') {
+      const t = Math.max(1, Number(total) || 1);
+      const c = Math.max(0, Math.min(t, Number(current) || 0));
+      const pct = Math.round((c / t) * 100);
+      busy.show(label, pct, `${c} / ${t} (${pct}%)`);
+    },
+    hide() {
+      if (!busyEl) return;
+      busyEl.classList.remove('is-open');
+    }
+  };
+
   window.JK = Object.assign(window.JK || {}, {
     toast,
     copy,
+    busy,
     getTheme: safeReadTheme
   });
 
