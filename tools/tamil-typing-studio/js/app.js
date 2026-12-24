@@ -31,6 +31,6 @@ $('downloadBtn').onclick=()=>{const blob=new Blob([editor.value],{type:'text/pla
 $('selectBtn').onclick=()=>{editor.select();editor.focus();};
 $('backspace').onclick=()=>{const a=editor.selectionStart,b=editor.selectionEnd;if(a!==b)editor.setRangeText('',a,b,'end');else if(a>0){const chars=[...editor.value.slice(0,a)];chars.pop();editor.setRangeText('',chars.join('').length,a,'end');}editor.focus();update();};
 const kb=$('keyboard');keys.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='key'+(k==='ஸ்ரீ'||k==='ௐ'?' wide':'');b.textContent=k===' '?'Space':k;b.addEventListener('click',()=>{const a=editor.selectionStart,z=editor.selectionEnd;editor.setRangeText(k,a,z,'end');editor.focus();update();});kb.appendChild(b);});
-$('themeBtn').onclick=()=>{document.body.classList.toggle('light');$('themeBtn').textContent=document.body.classList.contains('light')?'☀':'☾';};
+
 $('year').textContent=new Date().getFullYear();update();
 })();
