@@ -186,6 +186,10 @@ button { cursor: pointer; }
   gap: 8px;
 }
 
+#install-pwa-btn[hidden] {
+  display: none !important;
+}
+
 .text-button,
 .theme-button,
 .github-link {

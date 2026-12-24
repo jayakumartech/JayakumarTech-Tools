@@ -7,10 +7,15 @@
   <meta name="description" content="JK Tools — 20 fast, private, browser-based utilities for PDF, images, GST invoices, finance, QR codes, Tamil typing, and web development.">
   <title>JK Tools — Tools for everything. Simple by design.</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="JK Tools">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=redesign1">
+  <link rel="stylesheet" href="css/style.css?v=redesign2">
 </head>
 <body>
   <header class="topbar">
@@ -21,6 +26,7 @@
     <nav class="top-actions" aria-label="Main actions">
       <button class="text-button" id="lang" type="button" aria-label="Switch language">தமிழ்</button>
       <button class="theme-button" id="theme" type="button" aria-label="Change colour theme"><span class="theme-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.7 8.7 0 1 0 20.5 15.2Z"/></svg></span><span class="theme-label">Dark</span></button>
+      <button class="text-button" id="install-pwa-btn" type="button" hidden data-en="Install App" data-ta="ஆப் நிறுவு">Install App</button>
       <a class="github-link" href="https://github.com/jayakumartech/JayakumarTech-Tools" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -88,5 +94,6 @@
   <script src="js/app.js?v=redesign3" defer></script>
   <script src="js/view-toggle.js?v=redesign1" defer></script>
   <script src="js/launcher.js?v=redesign3" defer></script>
+  <script src="js/pwa.js?v=1" defer></script>
 </body>
 </html>

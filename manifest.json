@@ -1,0 +1,38 @@
+{
+  "name": "JK Tools — Tools for everything",
+  "short_name": "JK Tools",
+  "description": "20 fast, private, browser-based utilities for PDF, images, GST invoices, finance, QR codes, Tamil typing, and web development.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0e16",
+  "theme_color": "#0a0e16",
+  "categories": ["utilities", "productivity", "business"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "JK PDF Studio", "short_name": "PDF", "url": "tools/jk-pdf-studio/index.html" },
+    { "name": "ImageKit Pro", "short_name": "Image", "url": "tools/imagekit-pro/index.html" },
+    { "name": "Smart QR India", "short_name": "QR", "url": "tools/smart-qr-india/index.html" },
+    { "name": "FormFit India", "short_name": "Photo", "url": "tools/formfit-india/index.html" }
+  ]
+}

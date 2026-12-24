@@ -187,4 +187,20 @@
   window.addEventListener('pageshow', () => {
     document.body.classList.remove('jt-nav-pending', 'jt-nav-show-spinner');
   });
+
+  // PWA: remember last visited tool so reopening the installed app resumes right here
+  try {
+    if (/\/tools\/[a-z0-9-]+\//i.test(location.pathname)) {
+      localStorage.setItem('jk-last-route', location.pathname + location.search);
+    }
+    header.querySelector('.jt-home')?.addEventListener('click', () => {
+      try { sessionStorage.setItem('jk-stay-home', '1'); } catch {}
+    });
+  } catch {}
+
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('../../sw.js').catch(() => {});
+    });
+  }
 })();
