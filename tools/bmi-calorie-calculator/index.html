@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>BMI, BMR &amp; Daily Calorie Calculator | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">BMI &amp; Calorie Calculator</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="UTILITIES · HEALTH · BMR · TDEE · WATER" data-ta="பயன்பாடுகள் · BMI · கலோரி · தண்ணீர் அளவு">UTILITIES · HEALTH · BMR · TDEE · WATER</p>
+      <h1 data-en="BMI &amp; Calorie Calculator" data-ta="BMI &amp; கலோரி கணிப்பான்">BMI &amp; Calorie Calculator</h1>
+      <p class="jk-sub" data-en="Check your BMI category, Basal Metabolic Rate (BMR), daily maintenance calories (TDEE) and recommended water intake." data-ta="BMI நிலை, BMR, தினசரி கலோரி தேவை மற்றும் குடிநீர் அளவைக் கணக்கிடுங்கள்.">Check your BMI category, Basal Metabolic Rate (BMR), daily maintenance calories (TDEE) and recommended water intake.</p>
+    </section>
+    <div class="jk-grid jk-aside">
+      <section class="jk-panel">
+        <div class="jk-grid-2">
+          <label class="jk-field"><span>Gender</span><select id="gender"><option value="m">Male</option><option value="f">Female</option></select></label>
+          <label class="jk-field"><span>Age (years)</span><input id="age" type="number" min="10" max="110" value="28"></label>
+          <label class="jk-field"><span>Height (cm)</span><input id="height" type="number" min="100" max="240" value="170"></label>
+          <label class="jk-field"><span>Weight (kg)</span><input id="weight" type="number" min="20" max="250" value="68"></label>
+        </div>
+        <label class="jk-field"><span>Activity Level</span><select id="act"><option value="1.2">Sedentary (Desk job)</option><option value="1.375">Light (1–3 days/week)</option><option value="1.55" selected>Moderate (3–5 days/week)</option><option value="1.725">Active (6–7 days/week)</option></select></label>
+      </section>
+      <section class="jk-panel">
+        <div class="jk-kpi"><span id="catOut">Normal Weight</span><strong id="bmiOut">23.5</strong></div>
+        <div class="bmi-bar"><div id="pin" class="bmi-pin" style="left:50%"></div></div>
+        <div class="jk-stats">
+          <div><small>BMR (Rest)</small><b id="bmrOut">0 kcal</b></div>
+          <div><small>Daily TDEE</small><b id="tdeeOut">0 kcal</b></div>
+          <div><small>Weight Loss</small><b id="lossOut">0 kcal</b></div>
+          <div><small>Daily Water</small><b id="waterOut">0 L</b></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

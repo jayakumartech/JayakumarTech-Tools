@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>CGPA &amp; Cutoff Marks Calculator | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">CGPA &amp; Cutoff Calculator</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="UTILITIES · ANNA UNIV · CBSE · TN CUTOFF" data-ta="பயன்பாடுகள் · CGPA · இன்ஜினியரிங் கட்ஆஃப்">UTILITIES · ANNA UNIV · CBSE · TN CUTOFF</p>
+      <h1 data-en="CGPA &amp; Cutoff Calculator" data-ta="CGPA &amp; கட்ஆஃப் மதிப்பெண் கணிப்பான்">CGPA &amp; Cutoff Calculator</h1>
+      <p class="jk-sub" data-en="Convert CGPA to Percentage (Anna Univ ×10, CBSE ×9.5, Custom) and calculate TN Engineering / Medical cutoffs." data-ta="CGPA-யை சதவீதமாக மாற்றவும் மற்றும் இன்ஜினியரிங் / மருத்துவ கட்ஆஃப் கணக்கிடவும்.">Convert CGPA to Percentage (Anna Univ ×10, CBSE ×9.5, Custom) and calculate TN Engineering / Medical cutoffs.</p>
+    </section>
+    <div class="jk-grid jk-grid-2">
+      <section class="jk-panel">
+        <h2 style="margin:0 0 10px">CGPA ↔ Percentage</h2>
+        <div class="jk-grid-2">
+          <label class="jk-field"><span>Board / Formula</span><select id="formula"><option value="10">Anna Univ / Standard (× 10)</option><option value="9.5">CBSE (× 9.5)</option><option value="8.8">Mumbai / Custom (× 8.8)</option></select></label>
+          <label class="jk-field"><span>CGPA (0 – 10)</span><input id="cgpa" type="number" min="0" max="10" step="0.01" value="8.45"></label>
+        </div>
+        <div class="jk-kpi" style="margin-top:12px"><span>Equivalent Percentage</span><strong id="pctOut">84.5%</strong></div>
+      </section>
+      <section class="jk-panel">
+        <h2 style="margin:0 0 10px">TN Engineering &amp; Medical Cutoff</h2>
+        <div class="jk-grid-2">
+          <label class="jk-field"><span>Maths (100)</span><input id="maths" type="number" min="0" max="100" value="95"></label>
+          <label class="jk-field"><span>Physics (100)</span><input id="phy" type="number" min="0" max="100" value="92"></label>
+          <label class="jk-field"><span>Chemistry (100)</span><input id="chem" type="number" min="0" max="100" value="90"></label>
+          <label class="jk-field"><span>Biology (100)</span><input id="bio" type="number" min="0" max="100" value="94"></label>
+        </div>
+        <div class="jk-stats" style="margin-top:12px">
+          <div><small>Engg Cutoff (/200)</small><b id="enggOut">186.0</b></div>
+          <div><small>Medical Cutoff (/200)</small><b id="medOut">185.0</b></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

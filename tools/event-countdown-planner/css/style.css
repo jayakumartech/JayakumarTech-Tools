@@ -1,0 +1,6 @@
+/* event-countdown-planner — JK Tools */
+:root{--jk-acc:#38bdf8;--jk-acc-light:#0369a1}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ev-card{padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--jt-border,rgba(255,255,255,.12));position:relative}
+.ev-days{font-size:2rem;font-weight:800;color:var(--jk-acc);line-height:1.1;margin:6px 0}
+@media(max-width:360px){.jk-main{padding:14px 10px 28px}}

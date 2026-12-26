@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Fuel &amp; Trip Cost Calculator | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">Fuel &amp; Trip Calculator</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="UTILITIES · PETROL · DIESEL · CNG · EV" data-ta="பயன்பாடுகள் · பெட்ரோல் · டீசல் · CNG · EV">UTILITIES · PETROL · DIESEL · CNG · EV</p>
+      <h1 data-en="Fuel &amp; Trip Cost Calculator" data-ta="எரிபொருள் &amp; பயணச் செலவு கணிப்பான்">Fuel &amp; Trip Cost Calculator</h1>
+      <p class="jk-sub" data-en="Estimate total fuel/charging cost, toll charges and per-person split for road trips in India." data-ta="தூரம், மைலேஜ், டோல் மற்றும் நபர் ஒன்றுக்குப் பங்குடன் பயணச் செலவைக் கணக்கிடுங்கள்.">Estimate total fuel/charging cost, toll charges and per-person split for road trips in India.</p>
+    </section>
+    <div class="jk-grid jk-aside">
+      <section class="jk-panel">
+        <div class="jk-chips">
+          <button type="button" class="active" data-fuel="petrol">Petrol</button>
+          <button type="button" data-fuel="diesel">Diesel</button>
+          <button type="button" data-fuel="cng">CNG</button>
+          <button type="button" data-fuel="ev">EV (kWh)</button>
+        </div>
+        <div class="jk-grid-2">
+          <label class="jk-field"><span>Distance (km)</span><input id="dist" type="number" min="0" value="350"></label>
+          <label class="jk-field"><span>Mileage (km / unit)</span><input id="mil" type="number" min="0.1" step="0.1" value="18"></label>
+          <label class="jk-field"><span>Price (₹ / L, kg or kWh)</span><input id="price" type="number" min="0" step="0.1" value="101"></label>
+          <label class="jk-field"><span>Toll / Parking (₹)</span><input id="toll" type="number" min="0" value="450"></label>
+          <label class="jk-field"><span>Passengers (Split)</span><input id="people" type="number" min="1" value="4"></label>
+          <label class="jk-field"><span>Trip Type</span><select id="tripType"><option value="1">One-Way</option><option value="2">Round Trip (×2)</option></select></label>
+        </div>
+        <div class="jk-actions"><button id="copyBtn" class="jk-btn jk-btn-primary" type="button">Copy Trip Summary</button></div>
+      </section>
+      <section class="jk-panel">
+        <div class="jk-kpi"><span>Total Trip Cost</span><strong id="totalOut">₹0</strong></div>
+        <div class="jk-stats">
+          <div><small>Per Person Split</small><b id="splitOut">₹0</b></div>
+          <div><small>Fuel / Charge Needed</small><b id="unitsOut">0 L</b></div>
+          <div><small>Fuel Cost</small><b id="fuelOut">₹0</b></div>
+          <div><small>Cost per km</small><b id="kmOut">₹0</b></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

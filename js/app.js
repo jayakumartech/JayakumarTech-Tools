@@ -33,7 +33,13 @@
     {name:'Invitation Card Maker',ta:'அழைப்பிதழ் உருவாக்கி',badge:'NEW',desc:'Wedding, birthday & shop opening invite cards in HD PNG.',descTa:'திருமணம், பிறந்தநாள், கடை திறப்பு அழைப்பிதழ் HD PNG.',cat:'image',icon:'image',path:'invitation-card-maker'},
     {name:'Signature Maker PNG',ta:'கையொப்பம் (PNG)',badge:'NEW',desc:'Draw or type your signature and export crisp transparent PNG.',descTa:'வரைந்து அல்லது தட்டச்சு செய்து Transparent PNG கையொப்பம்.',cat:'image',icon:'text',path:'signature-maker-png'},
     {name:'Social Post Studio',ta:'சமூக போஸ்ட் ஸ்டுடியோ',badge:'NEW',desc:'Instagram, WhatsApp Status & YouTube text cards in PNG.',descTa:'Instagram, WhatsApp Status & YouTube போஸ்ட் PNG உருவாக்கி.',cat:'media',icon:'video',path:'social-post-studio'},
-    {name:'Image OCR Reader',ta:'OCR எழுத்து எடுப்பி',badge:'NEW',desc:'Extract English & Tamil text from images right in browser.',descTa:'படத்திலிருந்து தமிழ்/ஆங்கில எழுத்துகளைப் பிரித்தெடுங்கள்.',cat:'image',icon:'file',path:'image-ocr-reader'}
+    {name:'Image OCR Reader',ta:'OCR எழுத்து எடுப்பி',badge:'NEW',desc:'Extract English & Tamil text from images right in browser.',descTa:'படத்திலிருந்து தமிழ்/ஆங்கில எழுத்துகளைப் பிரித்தெடுங்கள்.',cat:'image',icon:'file',path:'image-ocr-reader'},
+    {name:'Age & Exam Calculator',ta:'வயது & தேர்வு கட்ஆஃப்',badge:'NEW',desc:'Exact age Y/M/D, birthday countdown & TNPSC/UPSC/SSC cutoff.',descTa:'துல்லியமான வயது, பிறந்தநாள் & TNPSC/UPSC/SSC வயது தகுதி.',cat:'utilities',icon:'convert',path:'age-exam-calculator'},
+    {name:'Fuel & Trip Calculator',ta:'எரிபொருள் & பயணச் செலவு',badge:'NEW',desc:'Petrol/Diesel/CNG/EV mileage, toll & per-person trip split.',descTa:'பெட்ரோல்/டீசல்/CNG/EV எரிபொருள், டோல் மற்றும் பங்குக் கணக்கீடு.',cat:'utilities',icon:'bolt',path:'fuel-trip-calculator'},
+    {name:'Split Bill Calculator',ta:'பில் பகிர்வு கணிப்பான்',badge:'NEW',desc:'Group expenses with minimal settlements & WhatsApp summary.',descTa:'குழு செலவு பகிர்வு மற்றும் WhatsApp சுருக்கம்.',cat:'business',icon:'wallet',path:'split-bill-calculator'},
+    {name:'CGPA & Cutoff Calculator',ta:'CGPA & கட்ஆஃப் கணிப்பான்',badge:'NEW',desc:'Anna Univ/CBSE CGPA to % & TN Engg/Medical cutoff.',descTa:'CGPA → சதவீதம் மற்றும் TN இன்ஜினியரிங்/மருத்துவ கட்ஆஃப்.',cat:'utilities',icon:'chart',path:'cgpa-marks-calculator'},
+    {name:'BMI & Calorie Calculator',ta:'BMI & கலோரி கணிப்பான்',badge:'NEW',desc:'BMI gauge, BMR, daily TDEE calories & water intake guide.',descTa:'BMI, BMR, தினசரி கலோரி மற்றும் குடிநீர் அளவு கணிப்பான்.',cat:'utilities',icon:'percent',path:'bmi-calorie-calculator'},
+    {name:'Event Countdown Planner',ta:'நிகழ்வு கவுண்டவுன்',badge:'NEW',desc:'Save countdown cards for exams, birthdays & festivals locally.',descTa:'தேர்வு, பிறந்தநாள், திருவிழாக்களுக்கான கவுண்டவுன் கார்டுகள்.',cat:'productivity',icon:'notes',path:'event-countdown-planner'}
   ];
 
   const iconPaths = {

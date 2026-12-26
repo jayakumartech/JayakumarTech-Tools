@@ -1,0 +1,3 @@
+/* fuel-trip-calculator — JK Tools */
+:root{--jk-acc:#f59e0b;--jk-acc-light:#b45309}
+@media(max-width:360px){.jk-main{padding:14px 10px 28px}}
