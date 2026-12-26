@@ -1,0 +1,19 @@
+/* resume-biodata-builder — JK Tools */
+:root{--jk-acc:#38bdf8;--jk-acc-light:#0369a1}
+.cv-sheet{background:#fff;color:#0f172a;border-radius:12px;padding:24px;min-height:420px;box-shadow:0 12px 32px rgba(0,0,0,.25);font-family:system-ui,-apple-system,sans-serif}
+.cv-sheet.tpl-modern .cv-head{border-left:5px solid var(--cv-accent,#0284c7);padding-left:14px}
+.cv-sheet.tpl-classic .cv-head{border-bottom:2px solid var(--cv-accent,#0284c7);padding-bottom:10px;text-align:center}
+.cv-sheet.tpl-biodata .cv-head{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fdba74;border-radius:10px;padding:14px;text-align:center}
+.cv-head{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.cv-sheet.tpl-classic .cv-head,.cv-sheet.tpl-biodata .cv-head{flex-direction:column}
+.cv-photo{width:76px;height:76px;border-radius:10px;object-fit:cover;border:2px solid var(--cv-accent,#0284c7)}
+.cv-head h3{margin:0;font-size:1.35rem;color:#0f172a}
+.cv-head p{margin:3px 0 0;font-size:.86rem;color:#475569}
+.cv-sec{margin-top:14px}
+.cv-sec h4{margin:0 0 6px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cv-accent,#0284c7);border-bottom:1px solid #e2e8f0;padding-bottom:3px}
+.cv-sec p,.cv-sec li{margin:0 0 4px;font-size:.86rem;line-height:1.45;color:#1e293b;white-space:pre-line}
+.cv-sec ul{margin:0;padding-left:18px}
+.cv-skills{display:flex;flex-wrap:wrap;gap:6px}
+.cv-skills span{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:99px;padding:3px 10px;font-size:.78rem;color:#0f172a}
+@media print{body *{visibility:hidden}.cv-sheet,.cv-sheet *{visibility:visible}.cv-sheet{position:fixed;inset:0;box-shadow:none;border-radius:0;padding:18mm;min-height:auto}}
+@media(max-width:360px){.jk-main{padding:14px 10px 28px}.cv-sheet{padding:14px}}

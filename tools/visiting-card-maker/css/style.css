@@ -1,0 +1,20 @@
+/* visiting-card-maker — JK Tools */
+:root{--jk-acc:#fbbf24;--jk-acc-light:#b45309}
+.vc-wrap{display:grid;gap:14px}
+.vc-card{aspect-ratio:3.5/2;width:100%;max-width:440px;margin:0 auto;border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 30px rgba(0,0,0,.35);overflow:hidden;position:relative}
+.vc-dark{background:linear-gradient(135deg,#0f172a,#1e293b);color:#f8fafc;border:1px solid rgba(251,191,36,.35)}
+.vc-light{background:linear-gradient(135deg,#ffffff,#f1f5f9);color:#0f172a;border:1px solid #cbd5e1}
+.vc-emerald{background:linear-gradient(135deg,#064e3b,#065f46);color:#ecfdf5}
+.vc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.vc-logo{width:44px;height:44px;border-radius:10px;object-fit:contain;background:rgba(255,255,255,.1)}
+.vc-card h3{margin:0;font-size:1.15rem}
+.vc-card p{margin:2px 0;font-size:.82rem;opacity:.9}
+.vc-back{align-items:center;justify-content:center;text-align:center}
+.vc-print-sheet{display:none}
+@media print{
+  body *{visibility:hidden}
+  .vc-print-sheet,.vc-print-sheet *{visibility:visible}
+  .vc-print-sheet{display:grid!important;grid-template-columns:repeat(2,88mm);gap:6mm;position:fixed;inset:8mm;justify-content:center;align-content:start}
+  .vc-print-sheet .vc-card{width:88mm;height:50mm;max-width:none;border-radius:3mm;box-shadow:none;border:1px dashed #94a3b8;padding:6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:360px){.jk-main{padding:14px 10px 28px}.vc-card{padding:14px}}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Resume &amp; Biodata Builder | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">Resume &amp; Biodata</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="DOCUMENTS · A4 PRINTABLE PDF · AUTO-SAVED" data-ta="ஆவணங்கள் · A4 PDF · தானியங்கி சேமிப்பு">DOCUMENTS · A4 PRINTABLE PDF · AUTO-SAVED</p>
+      <h1 data-en="Resume &amp; Biodata Builder" data-ta="ரெஸ்யூம் &amp; பயோடேட்டா உருவாக்கி">Resume &amp; Biodata Builder</h1>
+      <p class="jk-sub" data-en="Create clean job resumes or Indian marriage/job biodata with photo upload, templates, auto-save and instant A4 PDF print." data-ta="புகைப்படம், டெம்ப்ளேட், தானியங்கி சேமிப்பு மற்றும் உடனடி A4 PDF அச்சுடன் ரெஸ்யூம் அல்லது பயோடேட்டா உருவாக்குங்கள்.">Create clean job resumes or Indian marriage/job biodata with photo upload, templates, auto-save and instant A4 PDF print.</p>
+    </section>
+    <div class="jk-grid jk-aside">
+      <section class="jk-panel">
+        <div class="jk-chips">
+          <button type="button" class="active" data-tpl="modern">Modern CV</button>
+          <button type="button" data-tpl="classic">Classic CV</button>
+          <button type="button" data-tpl="biodata">Biodata</button>
+        </div>
+        <div class="jk-grid-2">
+          <label class="jk-field"><span>Full Name</span><input id="fName" value="Arun Kumar"></label>
+          <label class="jk-field"><span>Title / Profession</span><input id="fTitle" value="Frontend Developer"></label>
+          <label class="jk-field"><span>Phone</span><input id="fPhone" value="+91 98765 43210"></label>
+          <label class="jk-field"><span>Email</span><input id="fEmail" value="arun@example.com"></label>
+          <label class="jk-field"><span>City / Address</span><input id="fLoc" value="Chennai, Tamil Nadu"></label>
+          <label class="jk-field"><span>Accent Color</span><input id="fColor" type="color" value="#0284c7"></label>
+        </div>
+        <label class="jk-field"><span>Photo (optional)</span><input id="fPhoto" type="file" accept="image/*"></label>
+        <label class="jk-field"><span>Summary / Objective</span><textarea id="fSum" rows="3">Results-driven professional focused on building fast, user-friendly web applications and clean business solutions.</textarea></label>
+        <label class="jk-field"><span>Experience / Family Details (one per line)</span><textarea id="fExp" rows="4">Senior Developer · ABC Tech (2023–Present)
+Web Developer · XYZ Solutions (2021–2023)</textarea></label>
+        <label class="jk-field"><span>Education (one per line)</span><textarea id="fEdu" rows="2">B.E. Computer Science · Anna University (2021)</textarea></label>
+        <label class="jk-field"><span>Skills / Languages (comma separated)</span><input id="fSkills" value="HTML, CSS, JavaScript, React, Tamil, English"></label>
+        <div class="jk-actions">
+          <button id="printBtn" class="jk-btn jk-btn-primary" type="button">Print / Save PDF</button>
+          <button id="resetBtn" class="jk-btn jk-btn-secondary" type="button">Clear Saved</button>
+        </div>
+      </section>
+      <section class="jk-panel">
+        <div id="preview" class="cv-sheet tpl-modern"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

@@ -27,7 +27,13 @@
     {name:'GST, Discount & Margin',ta:'GST, தள்ளுபடி & லாபம்',badge:'NEW',desc:'Add/remove GST (3–28%), discount savings and profit margin.',descTa:'GST சேர்த்தல்/நீக்கல், தள்ளுபடி மற்றும் லாப விகிதக் கணக்கீடு.',cat:'business',icon:'percent',path:'gst-discount-margin'},
     {name:'Salary CTC Calculator',ta:'சம்பள CTC கணிப்பான்',badge:'NEW',desc:'CTC to monthly in-hand breakdown with PF, PT, tax & payslip.',descTa:'CTC-யிலிருந்து மாதக் கைச் சம்பளம், PF, வரி மற்றும் payslip.',cat:'business',icon:'wallet',path:'salary-ctc-calculator'},
     {name:'Chit & Vatti Calculator',ta:'சீட்டு & வட்டி கணிப்பான்',badge:'NEW',desc:'Calculate ₹ per ₹100 Vatti interest and monthly chit auction.',descTa:'ரூபாய் வட்டி (சாதாரண/கூட்டு) மற்றும் சீட்டு ஏலக் கணக்கீடு.',cat:'business',icon:'emi',path:'chit-vatti-calculator'},
-    {name:'Rent Receipt Maker',ta:'வாடகை ரசீது',badge:'NEW',desc:'Generate printable HRA rent receipts with landlord PAN & stamp.',descTa:'HRA வரி விலக்குக்கான அச்சிடக்கூடிய வாடகை ரசீதுகள்.',cat:'documents',icon:'invoice',path:'rent-receipt-maker'}
+    {name:'Rent Receipt Maker',ta:'வாடகை ரசீது',badge:'NEW',desc:'Generate printable HRA rent receipts with landlord PAN & stamp.',descTa:'HRA வரி விலக்குக்கான அச்சிடக்கூடிய வாடகை ரசீதுகள்.',cat:'documents',icon:'invoice',path:'rent-receipt-maker'},
+    {name:'Resume & Biodata Builder',ta:'ரெஸ்யூம் & பயோடேட்டா',badge:'NEW',desc:'Photo upload, templates, auto-save & printable A4 PDF resume.',descTa:'புகைப்படம், டெம்ப்ளேட் மற்றும் A4 PDF ரெஸ்யூம் / பயோடேட்டா.',cat:'documents',icon:'passport',path:'resume-biodata-builder'},
+    {name:'Visiting Card Maker',ta:'விசிட்டிங் கார்டு',badge:'NEW',desc:'Front & back business cards with logo & 10-card A4 print sheet.',descTa:'லோகோவுடன் முன்/பின் விசிட்டிங் கார்டு & 10 கார்டு A4 அச்சு.',cat:'business',icon:'invoice',path:'visiting-card-maker'},
+    {name:'Invitation Card Maker',ta:'அழைப்பிதழ் உருவாக்கி',badge:'NEW',desc:'Wedding, birthday & shop opening invite cards in HD PNG.',descTa:'திருமணம், பிறந்தநாள், கடை திறப்பு அழைப்பிதழ் HD PNG.',cat:'image',icon:'image',path:'invitation-card-maker'},
+    {name:'Signature Maker PNG',ta:'கையொப்பம் (PNG)',badge:'NEW',desc:'Draw or type your signature and export crisp transparent PNG.',descTa:'வரைந்து அல்லது தட்டச்சு செய்து Transparent PNG கையொப்பம்.',cat:'image',icon:'text',path:'signature-maker-png'},
+    {name:'Social Post Studio',ta:'சமூக போஸ்ட் ஸ்டுடியோ',badge:'NEW',desc:'Instagram, WhatsApp Status & YouTube text cards in PNG.',descTa:'Instagram, WhatsApp Status & YouTube போஸ்ட் PNG உருவாக்கி.',cat:'media',icon:'video',path:'social-post-studio'},
+    {name:'Image OCR Reader',ta:'OCR எழுத்து எடுப்பி',badge:'NEW',desc:'Extract English & Tamil text from images right in browser.',descTa:'படத்திலிருந்து தமிழ்/ஆங்கில எழுத்துகளைப் பிரித்தெடுங்கள்.',cat:'image',icon:'file',path:'image-ocr-reader'}
   ];
 
   const iconPaths = {

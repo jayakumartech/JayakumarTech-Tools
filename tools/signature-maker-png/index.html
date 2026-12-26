@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Signature Maker (Transparent PNG) | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">Signature Maker PNG</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="IMAGE · DRAW OR TYPE · TRANSPARENT PNG" data-ta="படங்கள் · வரையலாம் / தட்டச்சு · PNG">IMAGE · DRAW OR TYPE · TRANSPARENT PNG</p>
+      <h1 data-en="Signature Maker PNG" data-ta="கையொப்பம் உருவாக்கி (PNG)">Signature Maker PNG</h1>
+      <p class="jk-sub" data-en="Draw smoothly with mouse/touch or type a stylish signature, choose ink color and download a crisp transparent PNG." data-ta="விரலால்/மவுஸால் வரையவும் அல்லது தட்டச்சு செய்யவும் — தெளிவான Transparent PNG கையொப்பம்.">Draw smoothly with mouse/touch or type a stylish signature, choose ink color and download a crisp transparent PNG.</p>
+    </section>
+    <section class="jk-panel">
+      <div class="jk-chips">
+        <button type="button" class="active" data-mode="draw">Draw Mode</button>
+        <button type="button" data-mode="type">Type Mode</button>
+      </div>
+      <div class="jk-grid-2" id="drawControls">
+        <label class="jk-field"><span>Pen Color</span><select id="inkColor"><option value="#0f172a">Black Ink</option><option value="#1d4ed8">Blue Ink</option><option value="#111827">Charcoal</option><option value="#991b1b">Red Ink</option></select></label>
+        <label class="jk-field"><span>Pen Thickness</span><input id="penWidth" type="range" min="2" max="10" value="4"></label>
+      </div>
+      <div class="jk-grid-2" id="typeControls" hidden>
+        <label class="jk-field"><span>Your Name</span><input id="sigText" value="Jayakumar"></label>
+        <label class="jk-field"><span>Style</span><select id="sigFont"><option value="italic 72px Georgia,serif">Classic Serif Italic</option><option value="italic bold 68px 'Times New Roman',serif">Bold Signature</option><option value="64px 'Brush Script MT',cursive">Script Cursive</option></select></label>
+      </div>
+      <div class="sig-pad-wrap" style="margin-top:12px">
+        <canvas id="sigCanvas" width="900" height="320"></canvas>
+      </div>
+      <div class="jk-actions" style="margin-top:14px">
+        <button id="dlPng" class="jk-btn jk-btn-primary" type="button">Download Transparent PNG</button>
+        <button id="dlWhite" class="jk-btn jk-btn-secondary" type="button">Download White BG JPG</button>
+        <button id="clearBtn" class="jk-btn jk-btn-secondary" type="button">Clear</button>
+      </div>
+    </section>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

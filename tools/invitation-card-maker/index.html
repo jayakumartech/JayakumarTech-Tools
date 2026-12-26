@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Invitation Card Maker | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">Invitation Card Maker</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="IMAGE · WEDDING · BIRTHDAY · SHOP OPENING" data-ta="படங்கள் · திருமணம் · பிறந்தநாள் · கடை திறப்பு">IMAGE · WEDDING · BIRTHDAY · SHOP OPENING</p>
+      <h1 data-en="Invitation Card Maker" data-ta="அழைப்பிதழ் உருவாக்கி">Invitation Card Maker</h1>
+      <p class="jk-sub" data-en="Create festive Tamil or English invitations for weddings, birthdays, housewarming or shop openings and download as HD PNG." data-ta="திருமணம், பிறந்தநாள், புதுமனை புகுவிழா, கடை திறப்பு விழாவிற்கு தமிழ்/ஆங்கில அழைப்பிதழ் PNG உருவாக்குங்கள்.">Create festive Tamil or English invitations for weddings, birthdays, housewarming or shop openings and download as HD PNG.</p>
+    </section>
+    <div class="jk-grid jk-aside">
+      <section class="jk-panel">
+        <div class="jk-chips">
+          <button type="button" class="active" data-preset="wedding">Wedding / திருமணம்</button>
+          <button type="button" data-preset="birthday">Birthday</button>
+          <button type="button" data-preset="opening">Shop Opening</button>
+        </div>
+        <div class="jk-grid-2">
+          <label class="jk-field"><span>Heading</span><input id="iHead" value="Wedding Invitation"></label>
+          <label class="jk-field"><span>Theme</span><select id="iTheme"><option value="royal">Royal Maroon &amp; Gold</option><option value="emerald">Temple Emerald</option><option value="midnight">Midnight Blue</option><option value="rose">Festive Rose</option></select></label>
+        </div>
+        <label class="jk-field"><span>Main Names / Title</span><input id="iMain" value="Karthik &amp; Priya"></label>
+        <label class="jk-field"><span>Date &amp; Time</span><input id="iDate" value="Sunday, 14 Feb 2027 · 9:00 AM"></label>
+        <label class="jk-field"><span>Venue / Address</span><input id="iVenue" value="Sri Lakshmi Mahal, Anna Nagar, Chennai"></label>
+        <label class="jk-field"><span>Message / Note</span><textarea id="iMsg" rows="3">With the blessings of our families, we cordially invite you to grace the occasion and bless us with your presence.</textarea></label>
+        <div class="jk-actions">
+          <button id="dlBtn" class="jk-btn jk-btn-primary" type="button">Download HD PNG</button>
+          <button id="shareBtn" class="jk-btn jk-btn-secondary" type="button">Copy Invite Text</button>
+        </div>
+      </section>
+      <section class="jk-panel">
+        <canvas id="invCanvas" width="900" height="1200"></canvas>
+      </section>
+    </div>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
