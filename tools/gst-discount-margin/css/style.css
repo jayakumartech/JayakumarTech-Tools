@@ -1,0 +1,4 @@
+/* gst-discount-margin — JK Tools */
+:root{--jk-acc:#fbbf24;--jk-acc-light:#b45309}
+
+@media(max-width:360px){.jk-main{padding:14px 10px 28px}}

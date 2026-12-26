@@ -1,0 +1,4 @@
+/* rent-receipt-maker — JK Tools */
+:root{--jk-acc:#38d8f4;--jk-acc-light:#0369a1}
+.rr-list{display:grid;gap:14px;margin-top:12px}.rr-card{background:#fff;color:#0f172a;border:2px solid #0f172a;border-radius:10px;padding:18px;page-break-inside:avoid}.rr-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #cbd5e1;padding-bottom:8px;margin-bottom:10px;font-weight:800}.rr-body{font-size:13.5px;line-height:1.65}.rr-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;gap:12px}.rr-stamp{width:76px;height:54px;border:1px dashed #64748b;display:grid;place-items:center;font-size:9px;text-align:center;color:#475569}
+@media(max-width:360px){.jk-main{padding:14px 10px 28px}}

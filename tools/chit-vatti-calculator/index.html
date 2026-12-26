@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Chit Fund &amp; Vatti Calculator | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">Chit Fund &amp; Vatti</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="TAMIL NADU &amp; INDIA · CHIT &amp; INTEREST" data-ta="சீட்டு &amp; வட்டி கணிப்பான்">TAMIL NADU &amp; INDIA · CHIT &amp; INTEREST</p>
+      <h1 data-en="Chit Fund &amp; Vatti Calculator" data-ta="சீட்டு (Chit) &amp; வட்டி கணிப்பான்">Chit Fund &amp; Vatti Calculator</h1>
+      <p class="jk-sub" data-en="Calculate monthly chit fund auction payouts, dividends &amp; classic Tamil Nadu ₹-per-₹100 vatti (simple &amp; compound interest)." data-ta="மாத சீட்டு ஏலம், டிவிடெண்ட் மற்றும் 100 ரூபாய்க்கு வட்டி (₹ vatti) கணக்கீடு.">Calculate monthly chit fund auction payouts, dividends &amp; classic Tamil Nadu ₹-per-₹100 vatti (simple &amp; compound interest).</p>
+    </section>
+    <div class="jk-tabs" id="tabs">
+      <button class="active" type="button" data-t="vatti">₹ Vatti Calculator</button>
+      <button type="button" data-t="chit">Chit Fund (சீட்டு)</button>
+    </div>
+    <section class="jk-panel" id="p-vatti">
+      <div class="jk-grid-2">
+        <label class="jk-field"><span>Principal Amount (₹)</span><input id="vP" type="number" min="0" value="100000"></label>
+        <label class="jk-field"><span>Interest Rate (₹ per ₹100 / month)</span><input id="vR" type="number" min="0" step="0.1" value="1.5"></label>
+        <label class="jk-field"><span>Duration (Months)</span><input id="vM" type="number" min="1" value="12"></label>
+        <label class="jk-field"><span>Interest Type</span><select id="vType"><option value="simple">Simple Interest (தனிவட்டி)</option><option value="compound">Compound Monthly (கூட்டுவட்டி)</option></select></label>
+      </div>
+      <div class="jk-stats s3">
+        <div><small>Annual Rate (%)</small><b id="vApr">18% p.a.</b></div>
+        <div><small>Total Interest</small><b id="vInt">₹0</b></div>
+        <div><small>Total Payable</small><b id="vTot">₹0</b></div>
+      </div>
+      <p class="jk-muted" id="vMonthly"></p>
+    </section>
+    <section class="jk-panel" id="p-chit" hidden>
+      <div class="jk-grid-2">
+        <label class="jk-field"><span>Total Chit Value (₹)</span><input id="cVal" type="number" min="0" value="100000"></label>
+        <label class="jk-field"><span>Members / Months</span><input id="cMem" type="number" min="2" max="120" value="20"></label>
+        <label class="jk-field"><span>Foreman Commission (%)</span><input id="cCom" type="number" min="0" max="20" step="0.5" value="5"></label>
+        <label class="jk-field"><span>Auction Discount / Bid (₹)</span><input id="cBid" type="number" min="0" value="15000"></label>
+      </div>
+      <div class="jk-stats s3">
+        <div><small>Base Monthly Due</small><b id="cBase">₹0</b></div>
+        <div><small>Dividend / Member</small><b id="cDiv">₹0</b></div>
+        <div><small>Winner Payout</small><b id="cPay">₹0</b></div>
+      </div>
+      <p class="jk-muted" id="cNet"></p>
+    </section>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

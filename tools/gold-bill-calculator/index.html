@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Gold &amp; Jewellery Bill Calculator | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">Gold Bill Calculator</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="INDIA JEWELLERY · 3% GST · PAVAN (8G)" data-ta="நகைக்கடை பில் · 3% GST · பவுன் (8g)">INDIA JEWELLERY · 3% GST · PAVAN (8G)</p>
+      <h1 data-en="Gold &amp; Jewellery Bill Calculator" data-ta="தங்கம் &amp; நகை பில் கணிப்பான்">Gold &amp; Jewellery Bill Calculator</h1>
+      <p class="jk-sub" data-en="Verify jewellery bills with 22K/24K/18K rate, weight in grams or sovereigns (pavan), wastage (VA %), making charges, 3% GST &amp; old gold exchange." data-ta="22K/24K/18K விலை, கிராம்/பவுன், சேதாரம் (VA %), செய்கூலி, 3% GST மற்றும் பழைய தங்கம் exchange கணக்கீடு.">Verify jewellery bills with 22K/24K/18K rate, weight in grams or sovereigns (pavan), wastage (VA %), making charges, 3% GST &amp; old gold exchange.</p>
+    </section>
+    <div class="jk-grid jk-aside">
+      <section class="jk-panel">
+        <h2 data-en="Jewellery Details" data-ta="நகை விவரங்கள்">Jewellery Details</h2>
+        <div class="jk-chips">
+          <button type="button" data-p="22k">22K (916)</button>
+          <button type="button" data-p="24k">24K (999)</button>
+          <button type="button" data-p="18k">18K (750)</button>
+          <button type="button" data-p="1pav">1 Pavan (8g)</button>
+        </div>
+        <div class="jk-grid-2">
+          <label class="jk-field"><span data-en="Purity" data-ta="தரம்">Purity</span><select id="purity"><option value="22">22K (91.6% Hallmark)</option><option value="24">24K (99.9% Pure)</option><option value="18">18K (75%)</option></select></label>
+          <label class="jk-field"><span data-en="Gold Rate (₹ / gram)" data-ta="தங்க விலை (₹ / கிராம்)">Gold Rate (₹ / gram)</span><input id="rate" type="number" min="0" value="7800"></label>
+          <label class="jk-field"><span data-en="Weight" data-ta="எடை">Weight</span><input id="weight" type="number" min="0" step="0.01" value="8"></label>
+          <label class="jk-field"><span data-en="Unit" data-ta="அலகு">Unit</span><select id="unit"><option value="g">Grams (g)</option><option value="pavan">Sovereign / Pavan (8g)</option></select></label>
+          <label class="jk-field"><span data-en="Wastage / VA (%)" data-ta="சேதாரம் / VA (%)">Wastage / VA (%)</span><input id="va" type="number" min="0" max="100" step="0.1" value="12"></label>
+          <label class="jk-field"><span data-en="Making Charge (₹ flat)" data-ta="செய்கூலி (₹)">Making Charge (₹ flat)</span><input id="making" type="number" min="0" value="500"></label>
+          <label class="jk-field"><span data-en="Stone / Other (₹)" data-ta="கல் / பிற (₹)">Stone / Other (₹)</span><input id="stone" type="number" min="0" value="0"></label>
+          <label class="jk-field"><span data-en="GST (%)" data-ta="GST (%)">GST (%)</span><input id="gst" type="number" min="0" max="28" step="0.1" value="3"></label>
+        </div>
+        <label class="jk-field"><span data-en="Old Gold Exchange Value (₹, optional)" data-ta="பழைய தங்கம் மதிப்பு (₹)">Old Gold Exchange Value (₹, optional)</span><input id="oldGold" type="number" min="0" value="0"></label>
+      </section>
+      <section class="jk-panel">
+        <h2 data-en="Bill Summary" data-ta="பில் சுருக்கம்">Bill Summary</h2>
+        <div class="jk-kpi"><span data-en="Final Payable Amount" data-ta="செலுத்த வேண்டிய தொகை">Final Payable Amount</span><strong id="finalOut">₹0</strong></div>
+        <div class="jk-stats">
+          <div><small>Net Weight</small><b id="wtOut">8 g (1.00 pavan)</b></div>
+          <div><small>Base Gold Value</small><b id="baseOut">₹0</b></div>
+          <div><small>Wastage (VA)</small><b id="vaOut">₹0</b></div>
+          <div><small>Making + Stone</small><b id="mkOut">₹0</b></div>
+          <div><small>Subtotal</small><b id="subOut">₹0</b></div>
+          <div><small>GST (CGST + SGST)</small><b id="gstOut">₹0</b></div>
+        </div>
+        <div class="jk-actions">
+          <button id="copyBtn" class="jk-btn jk-btn-primary" type="button">Copy Breakdown</button>
+          <button id="printBtn" class="jk-btn jk-btn-secondary" type="button">Print Estimate</button>
+        </div>
+      </section>
+    </div>
+    <p class="jk-note">India gold jewellery standard GST is 3% (1.5% CGST + 1.5% SGST) on composite gold + making value. Verify HSN/BIS hallmark and final invoice at the store.</p>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

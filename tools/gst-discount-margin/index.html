@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>GST, Discount &amp; Margin Calculator | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">GST, Discount &amp; Margin</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="SHOPKEEPER &amp; BUSINESS · INDIA" data-ta="வியாபாரம் &amp; கடை கணிப்பான்">SHOPKEEPER &amp; BUSINESS · INDIA</p>
+      <h1 data-en="GST, Discount &amp; Margin Calculator" data-ta="GST, தள்ளுபடி &amp; லாப கணிப்பான்">GST, Discount &amp; Margin Calculator</h1>
+      <p class="jk-sub" data-en="Add/remove GST (5%, 12%, 18%, 28%), compute sale discounts, and compare profit margin vs markup instantly." data-ta="GST சேர்க்க/நீக்க (5/12/18/28%), தள்ளுபடி மற்றும் லாப சதவீதம் கணக்கிடுங்கள்.">Add/remove GST (5%, 12%, 18%, 28%), compute sale discounts, and compare profit margin vs markup instantly.</p>
+    </section>
+    <div class="jk-tabs" id="tabs">
+      <button class="active" type="button" data-t="gst">GST Add / Remove</button>
+      <button type="button" data-t="disc">Discount</button>
+      <button type="button" data-t="margin">Profit Margin</button>
+    </div>
+    <section class="jk-panel" id="p-gst">
+      <div class="jk-chips">
+        <button type="button" data-g="5">5%</button>
+        <button type="button" data-g="12">12%</button>
+        <button type="button" data-g="18" class="active">18%</button>
+        <button type="button" data-g="28">28%</button>
+        <button type="button" data-g="3">3% (Gold)</button>
+      </div>
+      <div class="jk-grid-3">
+        <label class="jk-field"><span>Amount (₹)</span><input id="gAmt" type="number" min="0" value="1000"></label>
+        <label class="jk-field"><span>GST Rate (%)</span><input id="gRate" type="number" min="0" max="100" value="18"></label>
+        <label class="jk-field"><span>Mode</span><select id="gMode"><option value="add">Add GST (Exclusive → Inclusive)</option><option value="remove">Remove GST (Inclusive → Base)</option></select></label>
+      </div>
+      <div class="jk-stats s3">
+        <div><small>Net / Base Price</small><b id="gBase">₹0</b></div>
+        <div><small>GST (CGST + SGST)</small><b id="gTax">₹0</b></div>
+        <div><small>Total Payable</small><b id="gTot">₹0</b></div>
+      </div>
+    </section>
+    <section class="jk-panel" id="p-disc" hidden>
+      <div class="jk-grid-2">
+        <label class="jk-field"><span>MRP / Original Price (₹)</span><input id="dPrice" type="number" min="0" value="2500"></label>
+        <label class="jk-field"><span>Discount (%)</span><input id="dPct" type="number" min="0" max="100" value="20"></label>
+      </div>
+      <div class="jk-stats s3">
+        <div><small>Original Price</small><b id="dOrig">₹0</b></div>
+        <div><small>You Save</small><b id="dSave">₹0</b></div>
+        <div><small>Final Price</small><b id="dFinal">₹0</b></div>
+      </div>
+    </section>
+    <section class="jk-panel" id="p-margin" hidden>
+      <div class="jk-grid-2">
+        <label class="jk-field"><span>Cost Price (₹)</span><input id="mCost" type="number" min="0" value="400"></label>
+        <label class="jk-field"><span>Selling Price (₹)</span><input id="mSell" type="number" min="0" value="550"></label>
+      </div>
+      <div class="jk-stats s3">
+        <div><small>Profit / Loss</small><b id="mProfit">₹0</b></div>
+        <div><small>Profit Margin (%)</small><b id="mMargin">0%</b></div>
+        <div><small>Markup (%)</small><b id="mMarkup">0%</b></div>
+      </div>
+    </section>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

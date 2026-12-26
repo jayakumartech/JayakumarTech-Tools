@@ -21,7 +21,13 @@
     {name:'Secure Password Toolkit',ta:'Secure Password Toolkit',badge:'OFFLINE',desc:'Generate strong passwords and check strength locally.',descTa:'வலுவான கடவுச்சொல் உருவாக்கி பாதுகாப்பைச் சரிபாருங்கள்.',cat:'productivity',icon:'shield',path:'secure-password-toolkit'},
     {name:'File Utility Box',ta:'File Utility Box',desc:'Inspect files and calculate file hashes.',descTa:'கோப்புகளை ஆய்வு செய்து hash மதிப்பைக் கணக்கிடுங்கள்.',cat:'productivity',icon:'file',path:'file-utility-box'},
     {name:'Quick Notes & Tasks',ta:'Quick Notes & Tasks',desc:'Keep notes and to-do lists in your browser.',descTa:'குறிப்புகள் மற்றும் பணிப் பட்டியலை இங்கேயே சேமியுங்கள்.',cat:'productivity',icon:'notes',path:'quick-notes-tasks'},
-    {name:'Barcode & Label Studio',ta:'Barcode & Label Studio',desc:'Create printable product barcodes and labels.',descTa:'அச்சிடக்கூடிய barcode மற்றும் label உருவாக்குங்கள்.',cat:'business',icon:'barcode',path:'barcode-label-studio'}
+    {name:'Barcode & Label Studio',ta:'Barcode & Label Studio',desc:'Create printable product barcodes and labels.',descTa:'அச்சிடக்கூடிய barcode மற்றும் label உருவாக்குங்கள்.',cat:'business',icon:'barcode',path:'barcode-label-studio'},
+    {name:'Gold Bill Calculator',ta:'தங்க பில் கணிப்பான்',badge:'NEW',desc:'22K/24K/18K Pavan rate, VA %, making, 3% GST & old gold exchange.',descTa:'22K/24K/18K பவுன், சேதாரம், செய்கூலி, 3% GST & பழைய தங்க கழிவு.',cat:'business',icon:'gold',path:'gold-bill-calculator'},
+    {name:'SIP, FD, RD & PPF Calculator',ta:'SIP, FD, RD & PPF',badge:'NEW',desc:'Estimate SIP, Step-up SIP, FD, RD and PPF maturity returns.',descTa:'SIP, Step-up SIP, FD, RD மற்றும் PPF முதிர்வுத் தொகையைக் கணக்கிடுங்கள்.',cat:'business',icon:'chart',path:'sip-fd-ppf-calculator'},
+    {name:'GST, Discount & Margin',ta:'GST, தள்ளுபடி & லாபம்',badge:'NEW',desc:'Add/remove GST (3–28%), discount savings and profit margin.',descTa:'GST சேர்த்தல்/நீக்கல், தள்ளுபடி மற்றும் லாப விகிதக் கணக்கீடு.',cat:'business',icon:'percent',path:'gst-discount-margin'},
+    {name:'Salary CTC Calculator',ta:'சம்பள CTC கணிப்பான்',badge:'NEW',desc:'CTC to monthly in-hand breakdown with PF, PT, tax & payslip.',descTa:'CTC-யிலிருந்து மாதக் கைச் சம்பளம், PF, வரி மற்றும் payslip.',cat:'business',icon:'wallet',path:'salary-ctc-calculator'},
+    {name:'Chit & Vatti Calculator',ta:'சீட்டு & வட்டி கணிப்பான்',badge:'NEW',desc:'Calculate ₹ per ₹100 Vatti interest and monthly chit auction.',descTa:'ரூபாய் வட்டி (சாதாரண/கூட்டு) மற்றும் சீட்டு ஏலக் கணக்கீடு.',cat:'business',icon:'emi',path:'chit-vatti-calculator'},
+    {name:'Rent Receipt Maker',ta:'வாடகை ரசீது',badge:'NEW',desc:'Generate printable HRA rent receipts with landlord PAN & stamp.',descTa:'HRA வரி விலக்குக்கான அச்சிடக்கூடிய வாடகை ரசீதுகள்.',cat:'documents',icon:'invoice',path:'rent-receipt-maker'}
   ];
 
   const iconPaths = {
@@ -44,7 +50,10 @@
     shield:'M12 3 20 6v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z M8 12l3 3 5-6',
     file:'M6 3h8l5 5v13H6z M14 3v5h5 M9 13h7 M9 17h5',
     notes:'M5 4h14v16H5z M8 9h8 M8 13h8 M8 17h5',
-    barcode:'M4 5v14 M7 5v14 M10 5v14 M13 5v14 M17 5v14 M20 5v14'
+    barcode:'M4 5v14 M7 5v14 M10 5v14 M13 5v14 M17 5v14 M20 5v14',
+    gold:'M12 3l7 4v10l-7 4-7-4V7z M12 8v8 M9 10h6',
+    chart:'M4 19h16 M7 16v-5 M12 16V8 M17 16v-3',
+    percent:'M19 5 5 19 M7.5 7.5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M16.5 16.5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0'
   };
 
   function iconSvg(key) {

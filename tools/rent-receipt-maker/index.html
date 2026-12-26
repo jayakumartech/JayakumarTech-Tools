@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Rent Receipt Maker (HRA) | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">Rent Receipt Maker</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero jk-no-print">
+      <p class="jk-eyebrow" data-en="INDIA HRA CLAIM · PRINT READY PDF" data-ta="HRA வாடகை ரசீது · PDF">INDIA HRA CLAIM · PRINT READY PDF</p>
+      <h1 data-en="Rent Receipt Maker (HRA)" data-ta="வாடகை ரசீது உருவாக்கி (HRA)">Rent Receipt Maker (HRA)</h1>
+      <p class="jk-sub" data-en="Generate monthly or quarterly HRA rent receipts with landlord PAN, property address, revenue stamp box &amp; clean PDF print." data-ta="மாதாந்திர/காலாண்டு HRA வாடகை ரசீதுகளை Revenue Stamp box-உடன் உடனே அச்சிடுங்கள்.">Generate monthly or quarterly HRA rent receipts with landlord PAN, property address, revenue stamp box &amp; clean PDF print.</p>
+    </section>
+    <section class="jk-panel jk-no-print">
+      <div class="jk-grid-2">
+        <label class="jk-field"><span>Tenant Name</span><input id="tenant" type="text" value="Karthik R"></label>
+        <label class="jk-field"><span>Landlord Name</span><input id="landlord" type="text" value="S. Sundaram"></label>
+        <label class="jk-field"><span>Monthly Rent (₹)</span><input id="rent" type="number" min="0" value="15000"></label>
+        <label class="jk-field"><span>Landlord PAN (required if > ₹1L/yr)</span><input id="pan" type="text" placeholder="ABCDE1234F"></label>
+        <label class="jk-field"><span>Start Month</span><input id="start" type="month" value="2026-04"></label>
+        <label class="jk-field"><span>Number of Months</span><select id="months"><option value="1">1 Month</option><option value="3" selected>3 Months (Quarter)</option><option value="6">6 Months</option><option value="12">12 Months (Full Year)</option></select></label>
+      </div>
+      <label class="jk-field"><span>Property Address</span><input id="addr" type="text" value="12, Anna Nagar, Chennai - 600040"></label>
+      <div class="jk-actions">
+        <button id="genBtn" class="jk-btn jk-btn-primary" type="button">Generate Receipts</button>
+        <button id="printBtn" class="jk-btn jk-btn-secondary" type="button">Print / Save PDF</button>
+      </div>
+    </section>
+    <div id="receipts" class="rr-list"></div>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
