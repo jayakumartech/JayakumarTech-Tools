@@ -1,9 +1,10 @@
-/* JK Tools — Network-first Service Worker for auto-updating PWA */
-const CACHE_NAME = 'jk-tools-shell-v2';
+/* JK Tools — Network-first Service Worker with in-app update support */
+const CACHE_NAME = 'jk-tools-shell-v3';
 const CORE_SHELL = [
   './',
   './index.html',
   './manifest.json',
+  './version.json',
   './assets/favicon.svg',
   './assets/logo-mark.svg',
   './assets/icon-192.png',
@@ -17,7 +18,6 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => cache.addAll(CORE_SHELL).catch(() => {}))
-      .then(() => self.skipWaiting())
   );
 });
 
@@ -29,12 +29,24 @@ self.addEventListener('activate', event => {
   );
 });
 
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Always bypass cache for version.json so the in-app update prompt is accurate
+  if (url.pathname.endsWith('/version.json')) {
+    event.respondWith(fetch(req, { cache: 'no-store' }).catch(() => caches.match(req)));
+    return;
+  }
 
   // Network-first so every push to GitHub main updates the installed app automatically
   event.respondWith(

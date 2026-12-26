@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "build": 50,
+  "date": "2026-12-26",
+  "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
+  "notes": "50 tools, unified 3-theme UI, Android APK wrapper & in-app update checker."
+}
