@@ -1302,10 +1302,10 @@ body.palette-open {
     bottom: max(10px, env(safe-area-inset-bottom));
     z-index: 880;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
     padding: 6px;
-    border-radius: 16px;
+    border-radius: 18px;
     border: 1px solid var(--border-strong);
     background: var(--topbar-bg);
     backdrop-filter: blur(16px) saturate(145%);
@@ -1318,19 +1318,72 @@ body.palette-open {
     border: 0;
     background: transparent;
     color: var(--text-soft);
-    padding: 6px 4px;
-    border-radius: 10px;
+    padding: 7px 2px;
+    min-height: 48px;
+    border-radius: 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2px;
-    font-size: 16px;
+    justify-content: center;
+    gap: 3px;
+    font-size: 17px;
     line-height: 1;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+
+  .mobile-glass-nav a.is-active,
+  .mobile-glass-nav button.is-active {
+    background: rgba(45, 212, 191, 0.16);
+    color: var(--accent, #2dd4bf);
   }
 
   .mobile-glass-nav small {
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Native Mobile App Mode (Android APK / installed PWA) */
+  :root[data-app-mode="app"] .github-link,
+  :root[data-app-mode="app"] #install-pwa-btn,
+  :root[data-app-mode="app"] .principles {
+    display: none !important;
+  }
+  :root[data-app-mode="app"] .hero {
+    padding-top: 16px;
+    padding-bottom: 14px;
+  }
+  :root[data-app-mode="app"] .hero-copy p,
+  :root[data-app-mode="app"] .hero-stats {
+    display: none;
+  }
+  :root[data-app-mode="app"] .hero h1 {
+    font-size: 1.55rem;
+    margin: 6px 0 10px;
+  }
+  :root[data-app-mode="app"] .tool-grid:not(.is-list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  :root[data-app-mode="app"] .tool-card-main {
+    padding: 12px;
+  }
+  :root[data-app-mode="app"] .tool-card-copy p {
+    display: none;
+  }
+  :root[data-app-mode="app"] .mobile-glass-nav {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    padding: 6px 6px max(10px, env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
+  }
+  :root[data-app-mode="app"] .footer {
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
   }
 }
 

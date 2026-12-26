@@ -354,8 +354,25 @@
     }
   });
 
-  document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => {
+  function detectDeviceMode() {
+    const isStandalone =
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true ||
+      new URLSearchParams(location.search).get('source') === 'pwa' ||
+      /Capacitor|wv\)/i.test(navigator.userAgent || '');
+    root.dataset.appMode = isStandalone ? 'app' : 'web';
+    const w = window.innerWidth || 1024;
+    root.dataset.device = w <= 700 ? 'mobile' : w < 1024 ? 'tablet' : 'desktop';
+  }
+  detectDeviceMode();
+  window.addEventListener('resize', detectDeviceMode, { passive: true });
+  window.addEventListener('orientationchange', detectDeviceMode, { passive: true });
+
+  const navBtns = [...document.querySelectorAll('[data-nav]')];
+  navBtns.forEach(b => b.addEventListener('click', () => {
     const action = b.dataset.nav;
+    navBtns.forEach(x => x.classList.toggle('is-active', x === b));
+    if (action === 'search') { openPalette(true); return; }
     if (action === 'favorites') document.getElementById('favorites-section').scrollIntoView({ behavior: 'smooth' });
     if (action === 'recent') {
       const sec = document.getElementById('last-section');

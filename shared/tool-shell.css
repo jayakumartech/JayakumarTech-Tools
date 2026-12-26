@@ -431,3 +431,74 @@ body :where(button,a,input,select,textarea):focus-visible { outline: 2px solid v
 @keyframes jt-vt-out { to { opacity: 0.78; transform: scale(0.996); } }
 @keyframes jt-vt-in { from { opacity: 0.82; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 @media(prefers-reduced-motion:reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; } .jt-busy-ring, .jt-busy-bar { animation: none !important; } }
+
+/* One-handed Mobile Bottom Navigation Bar inside all 50 tools */
+.jt-tool-bottom-nav {
+  display: none;
+}
+@media(max-width:700px) {
+  body {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+  .jt-tool-bottom-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 950;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 2px;
+    padding: 5px;
+    border-radius: 18px;
+    border: 1px solid var(--jt-border-strong);
+    background: var(--jt-header-bg);
+    color: var(--jt-text);
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    box-shadow: var(--jt-shadow);
+  }
+  :root[data-app-mode="app"] .jt-tool-bottom-nav {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    padding: 6px 6px max(10px, env(safe-area-inset-bottom));
+  }
+  .jt-tool-bottom-nav button,
+  .jt-tool-bottom-nav a {
+    border: 0;
+    background: transparent;
+    color: var(--jt-text-muted);
+    text-decoration: none;
+    min-height: 46px;
+    padding: 6px 2px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font: 700 10px/1 "DM Sans", "Noto Sans Tamil", system-ui, sans-serif;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .jt-tool-bottom-nav button span,
+  .jt-tool-bottom-nav a span {
+    font-size: 17px;
+    line-height: 1;
+  }
+  .jt-tool-bottom-nav button:active,
+  .jt-tool-bottom-nav a:active {
+    background: var(--jt-surface-2);
+    color: var(--jt-accent);
+  }
+}
+@media print {
+  .jt-tool-bottom-nav { display: none !important; }
+  body { padding-bottom: 0 !important; }
+}

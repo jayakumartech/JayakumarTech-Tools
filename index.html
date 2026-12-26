@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=redesign2">
+  <link rel="stylesheet" href="css/style.css?v=adaptive1">
 </head>
 <body>
   <header class="topbar">
@@ -89,9 +89,15 @@
 
   <div class="command-backdrop" id="command-backdrop" hidden><section class="command-palette" role="dialog" aria-modal="true" aria-labelledby="command-title"><div class="command-heading"><span id="command-title" data-en="Quick launch" data-ta="விரைவாகத் திறக்க">Quick launch</span><kbd>ESC</kbd></div><label class="command-search"><span aria-hidden="true">⌕</span><input id="command-search" type="search" autocomplete="off" placeholder="Search all tools…" aria-label="Search all tools"></label><div class="command-results" id="command-results" role="listbox" aria-label="Tools"></div><div class="command-hint"><span>↑ ↓ <span data-en="Navigate" data-ta="தேர்வு">Navigate</span></span><span>↵ <span data-en="Open" data-ta="திறக்க">Open</span></span><span>ESC <span data-en="Close" data-ta="மூட">Close</span></span></div></section></div>
 
-  <nav class="mobile-glass-nav" id="mobile-nav" aria-label="Quick navigation"><a href="./" data-nav="home"><span aria-hidden="true">⌂</span><small data-en="Home" data-ta="முகப்பு">Home</small></a><button type="button" data-nav="favorites"><span aria-hidden="true">☆</span><small data-en="Favorites" data-ta="பிடித்தவை">Favorites</small></button><button type="button" data-nav="recent"><span aria-hidden="true">◷</span><small data-en="Recent" data-ta="சமீபம்">Recent</small></button><button type="button" data-nav="categories"><span aria-hidden="true">☷</span><small data-en="Categories" data-ta="வகைகள்">Categories</small></button></nav>
+  <nav class="mobile-glass-nav" id="mobile-nav" aria-label="Quick navigation">
+    <a href="./" data-nav="home" class="is-active"><span aria-hidden="true">⌂</span><small data-en="Home" data-ta="முகப்பு">Home</small></a>
+    <button type="button" data-nav="search"><span aria-hidden="true">⌕</span><small data-en="Search" data-ta="தேடு">Search</small></button>
+    <button type="button" data-nav="favorites"><span aria-hidden="true">☆</span><small data-en="Favorites" data-ta="பிடித்தவை">Favorites</small></button>
+    <button type="button" data-nav="recent"><span aria-hidden="true">◷</span><small data-en="Recent" data-ta="சமீபம்">Recent</small></button>
+    <button type="button" data-nav="categories"><span aria-hidden="true">☷</span><small data-en="Categories" data-ta="வகைகள்">Categories</small></button>
+  </nav>
 
-  <script src="js/app.js?v=50tools" defer></script>
+  <script src="js/app.js?v=adaptive1" defer></script>
   <script src="js/view-toggle.js?v=redesign1" defer></script>
   <script src="js/launcher.js?v=50tools" defer></script>
   <script src="js/pwa.js?v=2" defer></script>

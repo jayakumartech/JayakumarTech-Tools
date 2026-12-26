@@ -248,6 +248,51 @@
     });
   } catch {}
 
+  // Adaptive device & app mode detection across all 50 tools
+  function detectMode() {
+    const isStandalone =
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true ||
+      new URLSearchParams(location.search).get('source') === 'pwa' ||
+      /Capacitor|wv\)/i.test(navigator.userAgent || '');
+    document.documentElement.dataset.appMode = isStandalone ? 'app' : 'web';
+    const w = window.innerWidth || 1024;
+    document.documentElement.dataset.device = w <= 700 ? 'mobile' : w < 1024 ? 'tablet' : 'desktop';
+  }
+  detectMode();
+  window.addEventListener('resize', detectMode, { passive: true });
+  window.addEventListener('orientationchange', detectMode, { passive: true });
+
+  // Inject one-handed mobile bottom navigation bar inside every tool
+  if (!document.querySelector('.jt-tool-bottom-nav')) {
+    const bnav = document.createElement('nav');
+    bnav.className = 'jt-tool-bottom-nav';
+    bnav.setAttribute('aria-label', 'Mobile tool navigation');
+    const langBtn = document.getElementById('lang') || actions.querySelector('#lang');
+    bnav.innerHTML =
+      '<a href="../../index.html" data-t="home"><span aria-hidden="true">⌂</span><small>Home</small></a>' +
+      '<button type="button" data-t="back"><span aria-hidden="true">←</span><small>Back</small></button>' +
+      '<button type="button" data-t="top"><span aria-hidden="true">↑</span><small>Top</small></button>' +
+      '<button type="button" data-t="theme"><span aria-hidden="true">◐</span><small>Theme</small></button>' +
+      (langBtn ? '<button type="button" data-t="lang"><span aria-hidden="true">அ</span><small>Lang</small></button>' : '');
+    bnav.querySelector('[data-t="home"]')?.addEventListener('click', () => {
+      try { sessionStorage.setItem('jk-stay-home', '1'); } catch {}
+    });
+    bnav.querySelector('[data-t="back"]')?.addEventListener('click', () => {
+      if (history.length > 1) history.back();
+      else location.href = '../../index.html';
+    });
+    bnav.querySelector('[data-t="top"]')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    bnav.querySelector('[data-t="theme"]')?.addEventListener('click', () => {
+      const current = safeReadTheme();
+      applyTheme(THEMES[(THEMES.indexOf(current) + 1) % THEMES.length]);
+    });
+    bnav.querySelector('[data-t="lang"]')?.addEventListener('click', () => langBtn?.click());
+    document.body.appendChild(bnav);
+  }
+
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('../../sw.js').catch(() => {});
