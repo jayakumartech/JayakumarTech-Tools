@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Screen &amp; Mic Recorder | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">Screen &amp; Mic Recorder</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="MEDIA · NO WATERMARK · LOCAL .WEBM RECORDING" data-ta="மீடியா · ஸ்கிரீன் &amp; மைக் ரெக்கார்டர்">MEDIA · NO WATERMARK · LOCAL .WEBM RECORDING</p>
+      <h1 data-en="Screen &amp; Mic Recorder" data-ta="ஸ்கிரீன் &amp; மைக் ரெக்கார்டர்">Screen &amp; Mic Recorder</h1>
+      <p class="jk-sub" data-en="Record your screen, browser tab or microphone directly in the browser with no uploads and download as .webm." data-ta="உங்கள் திரை அல்லது மைக் ஆடியோவை எங்கும் பதிவேற்றாமல் .webm கோப்பாகப் பதிவு செய்யுங்கள்.">Record your screen, browser tab or microphone directly in the browser with no uploads and download as .webm.</p>
+    </section>
+    <section class="jk-panel">
+      <div class="jk-chips">
+        <button type="button" class="active" data-src="screen">Screen + Audio</button>
+        <button type="button" data-src="mic">Mic Audio Only</button>
+      </div>
+      <div class="jk-actions" style="margin:12px 0">
+        <button id="startBtn" class="jk-btn jk-btn-primary" type="button">● Start Recording</button>
+        <button id="stopBtn" class="jk-btn jk-btn-secondary" type="button" disabled>■ Stop</button>
+        <a id="dlBtn" class="jk-btn jk-btn-secondary" hidden download="jk-recording.webm">Download .webm</a>
+      </div>
+      <p id="status" class="jk-note" style="margin:0 0 10px">Ready to record locally. Click Start Recording to begin.</p>
+      <video id="recPreview" controls playsinline muted></video>
+      <audio id="audPreview" controls hidden style="width:100%;margin-top:10px"></audio>
+    </section>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

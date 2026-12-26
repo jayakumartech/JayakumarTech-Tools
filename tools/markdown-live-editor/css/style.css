@@ -1,0 +1,9 @@
+/* markdown-live-editor — JK Tools */
+:root{--jk-acc:#34d399;--jk-acc-light:#047857}
+.md-prev{min-height:320px;padding:16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--jt-border,rgba(255,255,255,.1));line-height:1.6}
+.md-prev h1,.md-prev h2,.md-prev h3{margin:.5em 0 .3em}
+.md-prev pre{background:#020617;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto}
+.md-prev code{background:rgba(255,255,255,.1);padding:2px 5px;border-radius:4px}
+.md-prev blockquote{border-left:3px solid var(--jk-acc);margin:8px 0;padding-left:12px;opacity:.85}
+@media print{body *{visibility:hidden}.md-prev,.md-prev *{visibility:visible}.md-prev{position:fixed;inset:0;background:#fff;color:#0f172a;border:none}}
+@media(max-width:360px){.jk-main{padding:14px 10px 28px}}

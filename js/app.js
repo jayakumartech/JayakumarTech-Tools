@@ -39,7 +39,13 @@
     {name:'Split Bill Calculator',ta:'பில் பகிர்வு கணிப்பான்',badge:'NEW',desc:'Group expenses with minimal settlements & WhatsApp summary.',descTa:'குழு செலவு பகிர்வு மற்றும் WhatsApp சுருக்கம்.',cat:'business',icon:'wallet',path:'split-bill-calculator'},
     {name:'CGPA & Cutoff Calculator',ta:'CGPA & கட்ஆஃப் கணிப்பான்',badge:'NEW',desc:'Anna Univ/CBSE CGPA to % & TN Engg/Medical cutoff.',descTa:'CGPA → சதவீதம் மற்றும் TN இன்ஜினியரிங்/மருத்துவ கட்ஆஃப்.',cat:'utilities',icon:'chart',path:'cgpa-marks-calculator'},
     {name:'BMI & Calorie Calculator',ta:'BMI & கலோரி கணிப்பான்',badge:'NEW',desc:'BMI gauge, BMR, daily TDEE calories & water intake guide.',descTa:'BMI, BMR, தினசரி கலோரி மற்றும் குடிநீர் அளவு கணிப்பான்.',cat:'utilities',icon:'percent',path:'bmi-calorie-calculator'},
-    {name:'Event Countdown Planner',ta:'நிகழ்வு கவுண்டவுன்',badge:'NEW',desc:'Save countdown cards for exams, birthdays & festivals locally.',descTa:'தேர்வு, பிறந்தநாள், திருவிழாக்களுக்கான கவுண்டவுன் கார்டுகள்.',cat:'productivity',icon:'notes',path:'event-countdown-planner'}
+    {name:'Event Countdown Planner',ta:'நிகழ்வு கவுண்டவுன்',badge:'NEW',desc:'Save countdown cards for exams, birthdays & festivals locally.',descTa:'தேர்வு, பிறந்தநாள், திருவிழாக்களுக்கான கவுண்டவுன் கார்டுகள்.',cat:'productivity',icon:'notes',path:'event-countdown-planner'},
+    {name:'Screen & Mic Recorder',ta:'ஸ்கிரீன் & மைக் ரெக்கார்டர்',badge:'NEW',desc:'Record screen, tab or mic locally and download .webm.',descTa:'திரை அல்லது மைக் ஆடியோவை .webm கோப்பாகப் பதிவு செய்யுங்கள்.',cat:'media',icon:'video',path:'screen-mic-recorder'},
+    {name:'Voice Speech-to-Text',ta:'குரல் வழி தட்டச்சு',badge:'NEW',desc:'Live Tamil (ta-IN) & English (en-IN) voice dictation to text.',descTa:'தமிழ் / ஆங்கிலத்தில் பேசினால் உடனே எழுத்தாக மாற்றும்.',cat:'media',icon:'audio',path:'voice-speech-to-text'},
+    {name:'Text-to-Speech Reader',ta:'உரையை ஒலியாக வாசிப்பி',badge:'NEW',desc:'Read Tamil & English text aloud with voice & speed controls.',descTa:'தமிழ்/ஆங்கில உரையை வேகக் கட்டுப்பாட்டுடன் ஒலியாகக் கேளுங்கள்.',cat:'text',icon:'audio',path:'text-to-speech-reader'},
+    {name:'Symbols & Fancy Text',ta:'குறியீடுகள் & Fancy உரை',badge:'NEW',desc:'Tamil symbols, arrows, math & fancy Unicode font copy.',descTa:'தமிழ் சின்னங்கள், அம்புகள் மற்றும் Fancy Unicode எழுத்துக்கள்.',cat:'text',icon:'tamil',path:'symbols-emoji-picker'},
+    {name:'Markdown Live Editor',ta:'மார்க்டவுன் எடிட்டர்',badge:'NEW',desc:'Split live preview, toolbar & export to .md, .html or PDF.',descTa:'நேரடி முன்னோட்டத்துடன் Markdown எழுதி PDF/HTML ஏற்றுமதி.',cat:'text',icon:'text',path:'markdown-live-editor'},
+    {name:'Visual Diff Checker',ta:'உரை வேறுபாடு காட்டி',badge:'NEW',desc:'Compare code or text with green/red line-by-line highlights.',descTa:'இரண்டு உரை/கோடுகளின் வேறுபாடுகளைப் பச்சை/சிவப்பு நிறத்தில் ஒப்பிடுங்கள்.',cat:'developer',icon:'code',path:'visual-diff-checker'}
   ];
 
   const iconPaths = {

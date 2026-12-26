@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Voice Typing (Tamil &amp; English Speech-to-Text) | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">Voice Speech-to-Text</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="MEDIA · TAMIL (ta-IN) &amp; ENGLISH (en-IN) DICTATION" data-ta="மீடியா · தமிழ் &amp; ஆங்கில குரல் தட்டச்சு">MEDIA · TAMIL (ta-IN) &amp; ENGLISH (en-IN) DICTATION</p>
+      <h1 data-en="Voice Speech-to-Text" data-ta="குரல் வழி தட்டச்சு">Voice Speech-to-Text</h1>
+      <p class="jk-sub" data-en="Speak naturally in Tamil or English and transcribe live into editable text. Copy or download as a .txt file." data-ta="தமிழ் அல்லது ஆங்கிலத்தில் பேசினால் உடனே எழுத்தாக மாற்றும். Copy / .txt Download செய்யலாம்.">Speak naturally in Tamil or English and transcribe live into editable text. Copy or download as a .txt file.</p>
+    </section>
+    <section class="jk-panel">
+      <div class="jk-grid-2">
+        <label class="jk-field"><span>Language</span><select id="sttLang"><option value="ta-IN">Tamil (தமிழ் - India)</option><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="hi-IN">Hindi (हिन्दी)</option></select></label>
+        <div class="jk-actions" style="align-items:flex-end">
+          <button id="startBtn" class="jk-btn jk-btn-primary" type="button">🎤 Start Listening</button>
+          <button id="stopBtn" class="jk-btn jk-btn-secondary" type="button" disabled>Stop</button>
+        </div>
+      </div>
+      <p id="status" class="jk-note" style="margin:10px 0">Click Start Listening and allow microphone access (works best in Chrome / Edge).</p>
+      <textarea id="out" rows="10" placeholder="Your spoken text will appear here..." style="width:100%"></textarea>
+      <div class="jk-actions" style="margin-top:12px">
+        <button id="copyBtn" class="jk-btn jk-btn-primary" type="button">Copy Text</button>
+        <button id="dlBtn" class="jk-btn jk-btn-secondary" type="button">Download .txt</button>
+        <button id="clearBtn" class="jk-btn jk-btn-secondary" type="button">Clear</button>
+      </div>
+    </section>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
