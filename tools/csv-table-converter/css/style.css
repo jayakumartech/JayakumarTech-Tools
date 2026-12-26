@@ -1,0 +1,7 @@
+/* csv-table-converter — JK Tools */
+:root{--jk-acc:#34d399;--jk-acc-light:#047857}
+.csv-wrap{overflow:auto;max-height:320px;border:1px solid var(--jt-border,rgba(255,255,255,.12));border-radius:10px}
+table.csv-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.csv-tbl th,.csv-tbl td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+.csv-tbl th{background:rgba(255,255,255,.06);position:sticky;top:0}
+@media(max-width:360px){.jk-main{padding:14px 10px 28px}}

@@ -76,8 +76,8 @@ jobs:
 
           if 'js/view-toggle.js' not in html or 'data-view-choice' not in view_js:
               raise SystemExit("Dashboard grid/list view controls are missing.")
-          if len(re.findall(r"path:'[^']+'", js)) != 44:
-              raise SystemExit("Expected exactly 44 registered tool paths.")
+          if len(re.findall(r"path:'[^']+'", js)) != 50:
+              raise SystemExit("Expected exactly 50 registered tool paths.")
 
           for marker in [
               ':root[data-theme=light]', ':root[data-theme=grey]',
@@ -96,13 +96,13 @@ jobs:
                   raise SystemExit("Missing shared responsive rule: " + marker)
 
           tool_pages = sorted(Path("tools").glob("*/index.html"))
-          if len(tool_pages) != 44:
-              raise SystemExit(f"Expected 44 tool pages, found {len(tool_pages)}.")
+          if len(tool_pages) != 50:
+              raise SystemExit(f"Expected 50 tool pages, found {len(tool_pages)}.")
 
           # Every tool must include an extra-narrow phone layout and valid CSS braces.
           tool_css = sorted(Path("tools").glob("*/css/style.css"))
-          if len(tool_css) != 44:
-              raise SystemExit(f"Expected 44 tool stylesheets, found {len(tool_css)}.")
+          if len(tool_css) != 50:
+              raise SystemExit(f"Expected 50 tool stylesheets, found {len(tool_css)}.")
           for stylesheet in tool_css:
               content = stylesheet.read_text(encoding="utf-8")
               if not re.search(r"@media[^\n]*max-width\s*:\s*360px", content):
@@ -133,5 +133,5 @@ jobs:
               if key not in js:
                   raise SystemExit("Missing local preference storage: " + key)
 
-          print(f"Dashboard, 44 tool pages and {checked_assets} local asset references passed.")
+          print(f"Dashboard, 50 tool pages and {checked_assets} local asset references passed.")
           PY

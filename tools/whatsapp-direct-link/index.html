@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>WhatsApp Direct Chat &amp; Link Generator | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">WhatsApp Direct Link</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="PRODUCTIVITY · +91 NO-SAVE CHAT · SHOP TEMPLATES" data-ta="உற்பத்தித்திறன் · எண் சேமிக்காமல் WhatsApp">PRODUCTIVITY · +91 NO-SAVE CHAT · SHOP TEMPLATES</p>
+      <h1 data-en="WhatsApp Direct Chat &amp; Link" data-ta="வாட்ஸ்அப் நேரடி சாட் &amp; இணைப்பு">WhatsApp Direct Chat &amp; Link</h1>
+      <p class="jk-sub" data-en="Start a WhatsApp chat without saving the contact number, or generate a ready-to-share wa.me link with pre-filled message." data-ta="எண்ணை சேமிக்காமலேயே WhatsApp சாட் தொடங்கவும் மற்றும் wa.me இணைப்பு உருவாக்கவும்.">Start a WhatsApp chat without saving the contact number, or generate a ready-to-share wa.me link with pre-filled message.</p>
+    </section>
+    <section class="jk-panel">
+      <div class="jk-grid-2">
+        <label class="jk-field"><span>Country Code</span><input id="cc" value="91"></label>
+        <label class="jk-field"><span>Mobile Number</span><input id="num" type="tel" placeholder="9876543210"></label>
+      </div>
+      <div class="jk-chips" style="margin:10px 0">
+        <button type="button" data-msg="Hello! I would like to know the price and availability.">Price Inquiry</button>
+        <button type="button" data-msg="Hi, please share your shop location on Google Maps.">Location</button>
+        <button type="button" data-msg="Thank you for your order! Your bill is ready.">Order Ready</button>
+        <button type="button" data-msg="வணக்கம்! விவரங்கள் தெரிந்து கொள்ளலாமா?">தமிழ் வணக்கம்</button>
+      </div>
+      <label class="jk-field"><span>Pre-filled Message (optional)</span><textarea id="msg" rows="3">Hello! Reaching out via WhatsApp.</textarea></label>
+      <div id="linkOut" class="wa-link">https://wa.me/91</div>
+      <div class="jk-actions">
+        <a id="openWa" class="jk-btn jk-btn-primary" href="https://wa.me/91" target="_blank" rel="noopener noreferrer">Open WhatsApp Chat ↗</a>
+        <button id="copyBtn" class="jk-btn jk-btn-secondary" type="button">Copy Link</button>
+      </div>
+    </section>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

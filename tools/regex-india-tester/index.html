@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Regex Tester &amp; India Pattern Presets | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">Regex India Tester</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="DEVELOPER · PAN · GSTIN · IFSC · PINCODE · UPI" data-ta="டெவலப்பர் · Regex சோதனை &amp; இந்திய வடிவங்கள்">DEVELOPER · PAN · GSTIN · IFSC · PINCODE · UPI</p>
+      <h1 data-en="Regex Tester &amp; India Presets" data-ta="Regex சோதனை &amp; இந்திய Presets">Regex Tester &amp; India Presets</h1>
+      <p class="jk-sub" data-en="Test regular expressions with live match highlights plus 1-tap presets for PAN, GSTIN, IFSC, Pincode, Mobile and UPI IDs." data-ta="PAN, GSTIN, IFSC, Pincode, Mobile, UPI ID உள்ளிட்ட Regex வடிவங்களை நேரடியாகச் சோதிக்கவும்.">Test regular expressions with live match highlights plus 1-tap presets for PAN, GSTIN, IFSC, Pincode, Mobile and UPI IDs.</p>
+    </section>
+    <section class="jk-panel">
+      <div class="jk-chips">
+        <button type="button" class="active" data-rx="pan">PAN</button>
+        <button type="button" data-rx="gst">GSTIN</button>
+        <button type="button" data-rx="ifsc">IFSC</button>
+        <button type="button" data-rx="pin">Pincode</button>
+        <button type="button" data-rx="mob">Mobile</button>
+        <button type="button" data-rx="upi">UPI ID</button>
+      </div>
+      <div class="jk-grid-2" style="margin-top:10px">
+        <label class="jk-field"><span>Pattern</span><input id="pat" value="\b[A-Z]{5}[0-9]{4}[A-Z]\b"></label>
+        <label class="jk-field"><span>Flags</span><input id="flags" value="g"></label>
+      </div>
+      <label class="jk-field"><span>Test String</span><textarea id="txt" rows="4">PAN: ABCDE1234F, Invalid: 12345
+GSTIN: 33ABCDE1234F1Z5 | IFSC: SBIN0001234
+Pincode: 600001 | Mobile: 9876543210 | UPI: jktools@okaxis</textarea></label>
+      <p id="rxCount" class="jk-note" style="margin:8px 0"></p>
+      <div id="rxOut" class="rx-out"></div>
+    </section>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

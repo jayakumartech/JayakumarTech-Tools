@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Pomodoro Timer &amp; Habit Tracker | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">Pomodoro &amp; Habits</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="PRODUCTIVITY · 25/5 FOCUS TIMER · DAILY STREAKS" data-ta="உற்பத்தித்திறன் · 25/5 கவனம் &amp; பழக்கங்கள்">PRODUCTIVITY · 25/5 FOCUS TIMER · DAILY STREAKS</p>
+      <h1 data-en="Pomodoro &amp; Habit Tracker" data-ta="போமோடோரோ &amp; பழக்க கண்காணிப்பி">Pomodoro &amp; Habit Tracker</h1>
+      <p class="jk-sub" data-en="Stay focused with a 25/5 Pomodoro timer with audio chime and track your daily habit streaks locally." data-ta="25 நிமிட கவனம் + 5 நிமிட ஓய்வு அலாரத்துடன் தினசரி பழக்கங்களைப் பின்பற்றுங்கள்.">Stay focused with a 25/5 Pomodoro timer with audio chime and track your daily habit streaks locally.</p>
+    </section>
+    <div class="jk-grid jk-grid-2">
+      <section class="jk-panel" style="text-align:center">
+        <div class="jk-chips" style="justify-content:center">
+          <button type="button" class="active" data-min="25">Focus 25m</button>
+          <button type="button" data-min="5">Break 5m</button>
+          <button type="button" data-min="15">Long 15m</button>
+        </div>
+        <div id="timeOut" class="pomo-time">25:00</div>
+        <div class="jk-actions" style="justify-content:center">
+          <button id="startBtn" class="jk-btn jk-btn-primary" type="button">Start</button>
+          <button id="resetBtn" class="jk-btn jk-btn-secondary" type="button">Reset</button>
+        </div>
+      </section>
+      <section class="jk-panel">
+        <h2 style="margin:0 0 8px">Daily Habits</h2>
+        <div style="display:flex;gap:8px">
+          <input id="habIn" placeholder="e.g. Drink 3L Water" style="flex:1">
+          <button id="addHab" class="jk-btn jk-btn-primary" type="button">Add</button>
+        </div>
+        <div id="habList"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

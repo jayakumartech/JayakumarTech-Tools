@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>CSV Viewer &amp; JSON/Markdown Converter | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">CSV Table Converter</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="DEVELOPER · CSV ↔ JSON ↔ MARKDOWN TABLE" data-ta="டெவலப்பர் · CSV ↔ JSON ↔ அட்டவணை">DEVELOPER · CSV ↔ JSON ↔ MARKDOWN TABLE</p>
+      <h1 data-en="CSV Table Converter" data-ta="CSV அட்டவணை மாற்றி">CSV Table Converter</h1>
+      <p class="jk-sub" data-en="Paste or upload CSV, preview as a searchable table and convert instantly to JSON or Markdown table." data-ta="CSV கோப்பை அட்டவணையாகப் பார்த்து JSON அல்லது Markdown அட்டவணையாக மாற்றவும்.">Paste or upload CSV, preview as a searchable table and convert instantly to JSON or Markdown table.</p>
+    </section>
+    <section class="jk-panel">
+      <div class="jk-grid-2">
+        <label class="jk-field"><span>Upload CSV (optional)</span><input id="csvFile" type="file" accept=".csv,text/csv"></label>
+        <label class="jk-field"><span>Filter Rows</span><input id="filterIn" placeholder="Search table..."></label>
+      </div>
+      <textarea id="csvIn" rows="5" style="width:100%;margin-top:8px;font-family:ui-monospace,monospace">Name,Role,City
+Arun,Developer,Chennai
+Priya,Designer,Madurai
+Karthik,Analyst,Coimbatore</textarea>
+      <div class="jk-actions" style="margin:10px 0">
+        <button id="toJson" class="jk-btn jk-btn-primary" type="button">Copy JSON</button>
+        <button id="toMd" class="jk-btn jk-btn-secondary" type="button">Copy Markdown Table</button>
+      </div>
+      <div id="tblWrap" class="csv-wrap"></div>
+    </section>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

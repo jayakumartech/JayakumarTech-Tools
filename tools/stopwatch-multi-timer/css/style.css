@@ -1,0 +1,6 @@
+/* stopwatch-multi-timer — JK Tools */
+:root{--jk-acc:#2dd4bf;--jk-acc-light:#0f766e}
+.sw-time{font-size:3rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.lap-list{max-height:180px;overflow:auto;font-family:ui-monospace,monospace;font-size:.88rem;margin-top:10px}
+.lap-item{display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.07)}
+@media(max-width:360px){.jk-main{padding:14px 10px 28px}.sw-time{font-size:2.3rem}}

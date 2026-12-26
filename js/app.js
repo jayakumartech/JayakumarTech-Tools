@@ -45,7 +45,13 @@
     {name:'Text-to-Speech Reader',ta:'உரையை ஒலியாக வாசிப்பி',badge:'NEW',desc:'Read Tamil & English text aloud with voice & speed controls.',descTa:'தமிழ்/ஆங்கில உரையை வேகக் கட்டுப்பாட்டுடன் ஒலியாகக் கேளுங்கள்.',cat:'text',icon:'audio',path:'text-to-speech-reader'},
     {name:'Symbols & Fancy Text',ta:'குறியீடுகள் & Fancy உரை',badge:'NEW',desc:'Tamil symbols, arrows, math & fancy Unicode font copy.',descTa:'தமிழ் சின்னங்கள், அம்புகள் மற்றும் Fancy Unicode எழுத்துக்கள்.',cat:'text',icon:'tamil',path:'symbols-emoji-picker'},
     {name:'Markdown Live Editor',ta:'மார்க்டவுன் எடிட்டர்',badge:'NEW',desc:'Split live preview, toolbar & export to .md, .html or PDF.',descTa:'நேரடி முன்னோட்டத்துடன் Markdown எழுதி PDF/HTML ஏற்றுமதி.',cat:'text',icon:'text',path:'markdown-live-editor'},
-    {name:'Visual Diff Checker',ta:'உரை வேறுபாடு காட்டி',badge:'NEW',desc:'Compare code or text with green/red line-by-line highlights.',descTa:'இரண்டு உரை/கோடுகளின் வேறுபாடுகளைப் பச்சை/சிவப்பு நிறத்தில் ஒப்பிடுங்கள்.',cat:'developer',icon:'code',path:'visual-diff-checker'}
+    {name:'Visual Diff Checker',ta:'உரை வேறுபாடு காட்டி',badge:'NEW',desc:'Compare code or text with green/red line-by-line highlights.',descTa:'இரண்டு உரை/கோடுகளின் வேறுபாடுகளைப் பச்சை/சிவப்பு நிறத்தில் ஒப்பிடுங்கள்.',cat:'developer',icon:'code',path:'visual-diff-checker'},
+    {name:'Color & Gradient Studio',ta:'வண்ணம் & Gradient',badge:'NEW',desc:'HEX/RGB picker, WCAG contrast checker & CSS gradient builder.',descTa:'HEX/RGB வண்ண மாற்றம், WCAG Contrast & CSS Gradient.',cat:'developer',icon:'image',path:'color-gradient-studio'},
+    {name:'Regex India Tester',ta:'Regex சோதனை & Presets',badge:'NEW',desc:'Live match highlights with PAN, GSTIN, IFSC, Pincode & UPI presets.',descTa:'PAN, GSTIN, IFSC, Pincode, Mobile, UPI Regex சோதனை.',cat:'developer',icon:'code',path:'regex-india-tester'},
+    {name:'CSV Table Converter',ta:'CSV அட்டவணை மாற்றி',badge:'NEW',desc:'Upload/filter CSV tables & convert to JSON or Markdown.',descTa:'CSV அட்டவணைப் பார்வை மற்றும் JSON / Markdown மாற்றம்.',cat:'developer',icon:'json',path:'csv-table-converter'},
+    {name:'WhatsApp Direct Link',ta:'WhatsApp நேரடி சாட்',badge:'NEW',desc:'Chat on +91 WhatsApp without saving contact & copy wa.me links.',descTa:'எண் சேமிக்காமல் WhatsApp சாட் மற்றும் wa.me இணைப்பு.',cat:'productivity',icon:'qr',path:'whatsapp-direct-link'},
+    {name:'Pomodoro & Habit Tracker',ta:'போமோடோரோ & பழக்கங்கள்',badge:'NEW',desc:'25/5 focus timer with audio chime & daily habit streaks.',descTa:'25/5 கவனம் அலாரம் மற்றும் தினசரி பழக்கக் கண்காணிப்பி.',cat:'productivity',icon:'bolt',path:'pomodoro-habit-tracker'},
+    {name:'Stopwatch & Multi-Timer',ta:'ஸ்டாப்வாட்ச் & பல டைமர்',badge:'NEW',desc:'Lap stopwatch plus multiple parallel countdown timers.',descTa:'Lap ஸ்டாப்வாட்ச் மற்றும் பல இணையான டைமர்கள்.',cat:'productivity',icon:'bolt',path:'stopwatch-multi-timer'}
   ];
 
   const iconPaths = {
