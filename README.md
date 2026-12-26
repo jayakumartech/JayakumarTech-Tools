@@ -6,7 +6,7 @@
 📦 **Repository:** https://github.com/jayakumartech/JayakumarTech-Tools  
 📄 **License:** [MIT License](LICENSE)
 
-JK Tools is a free, privacy-first, mobile-friendly **installable Chrome PWA** suite of **20 browser-based utilities** for everyday work, Indian forms/finance, documents, media, text, and web development. No account, no ads, and local processing wherever practical.
+JK Tools is a free, privacy-first, mobile-friendly **installable Chrome PWA** suite of **50 browser-based utilities** for everyday work, Indian forms/finance, documents, design, media, voice, text, productivity, and web development. No account, no ads, and local processing wherever practical.
 
 ---
 
@@ -14,16 +14,17 @@ JK Tools is a free, privacy-first, mobile-friendly **installable Chrome PWA** su
 
 - **Installable Chrome App (PWA) with Auto-Updates:** Real `manifest.json` + PNG icons (`192×192`, `512×512`, `maskable`) + network-first Service Worker (`sw.js`). Every push to GitHub `main` updates your installed app automatically!
 - **Resume Where You Left Off:** Reopening the installed app automatically returns you straight to the **last tool you used** (clicking `JK Tools` Home stays on Home cleanly).
-- **Unified 3-Theme Design System:** Crisp **Dark / Light / Grey** themes persisted across all 20 tools via [`shared/tool-shell.css`](shared/tool-shell.css) & [`shared/tool-shell.js`](shared/tool-shell.js)
-- **Global Processing Animation & Progress Bar (`window.JK.busy`):** Smooth frosted-glass spinner + live `%` progress bar during heavy PDF, image, ZIP, and audio processing. Previews render cleanly in the background and appear all at once!
-- **Bilingual UI:** Persistent **English / தமிழ் (Tamil)** toggle on the dashboard and core Indian tools
+- **Unified 3-Theme Design System:** Crisp **Dark / Light / Grey** themes persisted across all 50 tools via [`shared/tool-shell.css`](shared/tool-shell.css), [`shared/tool-shell.js`](shared/tool-shell.js), and [`shared/tool-suite.css`](shared/tool-suite.css)
+- **Global Processing Animation & Progress Bar (`window.JK.busy`):** Smooth frosted-glass spinner + live `%` progress bar during heavy PDF, image, OCR, ZIP, and audio processing. Previews render cleanly in the background and appear all at once!
+- **Bilingual UI:** Persistent **English / தமிழ் (Tamil)** toggle on the dashboard and Indian tools
 - **Fast Discovery:** Instant search, category filters, **Favorites** pin, **Last Used** shortcut, **Grid / List** view switcher, and **`Ctrl+K` / `/`** Command Palette
 - **Zero Blocking Popups:** All legacy `alert()` / `confirm()` dialogs replaced with crisp non-blocking `window.JK.toast()` notifications
 
 ---
 
-## 🧰 Complete Tool Directory (20 / 20 Upgraded)
+## 🧰 Complete Tool Directory (50 Tools)
 
+### Core Suite (20 Upgraded Tools)
 | # | Tool | Folder | Category | Status |
 |---:|---|---|---|---|
 | 1 | **JK PDF Studio** (47 PDF tools, AES-256 Lock/Unlock, iLovePDF-style flow, Batch Previews + Progress) | `tools/jk-pdf-studio` | Documents | ✅ Complete |
@@ -47,6 +48,40 @@ JK Tools is a free, privacy-first, mobile-friendly **installable Chrome PWA** su
 | 19 | **VideoKit** (Browser video trim/adjust/watermark, Unified 3-theme) | `tools/videokit` | Media | ✅ Complete |
 | 20 | **AudioKit** (Join/fade/trim WAV with `JK.busy` progress bar, Unified 3-theme) | `tools/audiokit` | Media | ✅ Complete |
 
+### Newly Added Suite (30 Tools — Batches A–E, Marked `NEW`)
+| # | Tool | Folder | Category | Batch |
+|---:|---|---|---|---|
+| 21 | **Gold Bill Calculator** (22K/24K/18K Pavan, VA %, Making, 3% GST, Old Gold Exchange) | `tools/gold-bill-calculator` | Business | Batch A |
+| 22 | **SIP, FD, RD & PPF Calculator** (Step-up SIP, FD, RD, PPF 7.1% default, invested vs gain bar) | `tools/sip-fd-ppf-calculator` | Business | Batch A |
+| 23 | **GST, Discount & Margin** (Add/remove GST 3–28%, Discount & Profit Margin tabs) | `tools/gst-discount-margin` | Business | Batch A |
+| 24 | **Salary CTC Calculator** (CTC → Monthly In-Hand, PF/PT/Tax, Printable A4 Payslip) | `tools/salary-ctc-calculator` | Business | Batch A |
+| 25 | **Chit & Vatti Calculator** (₹ per ₹100 Vatti simple/compound + Chit auction calculator) | `tools/chit-vatti-calculator` | Business | Batch A |
+| 26 | **Rent Receipt Maker** (HRA 1/3/6/12-month receipts, Landlord PAN, Revenue Stamp, Print PDF) | `tools/rent-receipt-maker` | Documents | Batch A |
+| 27 | **Resume & Biodata Builder** (Photo upload, 3 templates, auto-save, Printable A4 PDF) | `tools/resume-biodata-builder` | Documents | Batch B |
+| 28 | **Visiting Card Maker** (Front & Back preview, Logo, 10-card A4 print sheet, PNG download) | `tools/visiting-card-maker` | Business | Batch B |
+| 29 | **Invitation Card Maker** (Wedding/Birthday/Shop Opening Tamil/English invite + HD PNG) | `tools/invitation-card-maker` | Image | Batch B |
+| 30 | **Signature Maker PNG** (Draw/Type modes, ink colors, transparent PNG & white JPG) | `tools/signature-maker-png` | Image | Batch B |
+| 31 | **Social Post Studio** (Instagram 1:1, Story 9:16, YouTube 16:9 quote/offer PNG maker) | `tools/social-post-studio` | Media | Batch B |
+| 32 | **Image OCR Reader** (Client-side Tesseract.js English & Tamil OCR + copy/download `.txt`) | `tools/image-ocr-reader` | Image | Batch B |
+| 33 | **Age & Exam Calculator** (Exact Y/M/D, birthday countdown, TNPSC/UPSC/SSC cutoffs) | `tools/age-exam-calculator` | Utilities | Batch C |
+| 34 | **Fuel & Trip Calculator** (Petrol/Diesel/CNG/EV, mileage, toll, per-person split) | `tools/fuel-trip-calculator` | Utilities | Batch C |
+| 35 | **Split Bill Calculator** (Group expenses, minimal settlements, WhatsApp summary) | `tools/split-bill-calculator` | Business | Batch C |
+| 36 | **CGPA & Cutoff Calculator** (Anna Univ/CBSE CGPA ↔ %, TN Engg/Medical cutoffs) | `tools/cgpa-marks-calculator` | Utilities | Batch C |
+| 37 | **BMI & Calorie Calculator** (BMI gauge, BMR, daily TDEE, weight-loss & water intake) | `tools/bmi-calorie-calculator` | Utilities | Batch C |
+| 38 | **Event Countdown Planner** (Saved exam, birthday & festival countdown cards) | `tools/event-countdown-planner` | Productivity | Batch C |
+| 39 | **Screen & Mic Recorder** (MediaRecorder API — screen/mic capture & `.webm` download) | `tools/screen-mic-recorder` | Media | Batch D |
+| 40 | **Voice Speech-to-Text** (Tamil `ta-IN` & English `en-IN` live dictation + `.txt`) | `tools/voice-speech-to-text` | Media | Batch D |
+| 41 | **Text-to-Speech Reader** (Read Tamil/English aloud, voice & speed controls) | `tools/text-to-speech-reader` | Text | Batch D |
+| 42 | **Symbols & Fancy Text** (Tamil auspicious symbols, arrows, math, Unicode fancy fonts) | `tools/symbols-emoji-picker` | Text | Batch D |
+| 43 | **Markdown Live Editor** (Split preview, toolbar, word count, `.md`/`.html`/PDF export) | `tools/markdown-live-editor` | Text | Batch D |
+| 44 | **Visual Diff Checker** (Line-by-line green/red highlights, stats, ignore whitespace) | `tools/visual-diff-checker` | Developer | Batch D |
+| 45 | **Color & Gradient Studio** (HEX/RGB, WCAG contrast checker, CSS gradient builder) | `tools/color-gradient-studio` | Developer | Batch E |
+| 46 | **Regex India Tester** (Live match highlight + PAN/GSTIN/IFSC/Pincode/Mobile/UPI presets) | `tools/regex-india-tester` | Developer | Batch E |
+| 47 | **CSV Table Converter** (Upload/filter CSV table & convert to JSON / Markdown table) | `tools/csv-table-converter` | Developer | Batch E |
+| 48 | **WhatsApp Direct Link** (`+91` no-save direct chat, templates, `wa.me` link copy) | `tools/whatsapp-direct-link` | Productivity | Batch E |
+| 49 | **Pomodoro & Habit Tracker** (25/5 focus timer with Web Audio chime + habit streaks) | `tools/pomodoro-habit-tracker` | Productivity | Batch E |
+| 50 | **Stopwatch & Multi-Timer** (Lap stopwatch + parallel countdown timers with alarm) | `tools/stopwatch-multi-timer` | Productivity | Batch E |
+
 ---
 
 ## 📱 Install as Chrome App (PWA)
@@ -55,7 +90,7 @@ JK Tools is a free, privacy-first, mobile-friendly **installable Chrome PWA** su
 2. Tap **`Install App`** in the top bar (or Chrome menu `⋮` → **Install app**).
 3. Close and reopen the app anytime — it automatically resumes the **last tool you used** and updates itself automatically whenever new changes are pushed to GitHub `main`.
 
-> **Note:** Local data saved via `localStorage` (Pocket Finance, GST Invoices, Smart QR History, Quick Notes, themes, language) persists across app restarts. Due to browser security rules, raw file uploads (`<input type="file">`) must be re-selected after fully closing the app.
+> **Note:** Local data saved via `localStorage` (Pocket Finance, GST Invoices, Smart QR History, Quick Notes, Resume/Biodata, Countdowns, Habits, themes, language) persists across app restarts. Due to browser security rules, raw file uploads (`<input type="file">`) must be re-selected after fully closing the app.
 
 ---
 
@@ -69,7 +104,8 @@ python3 -m http.server 8080
 ```
 
 ### Automated Checks
-- `node --check` passes on all **32 JS files**
-- **20/20** tool pages link `shared/tool-shell.css` & `shared/tool-shell.js`
-- **20/20** tool stylesheets have balanced braces & `@media(max-width:360px)`
-- **0** blocking `alert()` calls across all tool scripts
+- `node --check` passes on **all tool scripts** (`js/app.js`, `js/launcher.js`, and all 30 new tools)
+- **50/50** tool pages link `shared/tool-shell.css` & `shared/tool-shell.js`
+- **50/50** tool stylesheets have balanced braces & `@media(max-width:360px)`
+- **286** local asset references verified
+- **0** blocking `alert()` / `confirm()` / `prompt()` calls across the new 30 tools
