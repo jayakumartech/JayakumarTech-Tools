@@ -1,7 +1,8 @@
 {
+  "id": "./",
   "name": "JK Tools — Tools for everything",
   "short_name": "JK Tools",
-  "description": "20 fast, private, browser-based utilities for PDF, images, GST invoices, finance, QR codes, Tamil typing, and web development.",
+  "description": "50 fast, private, browser-based utilities for PDF, images, GST invoices, gold bill, finance, QR codes, Tamil typing, voice, and web development.",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",

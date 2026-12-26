@@ -1,5 +1,5 @@
 /* JK Tools — Network-first Service Worker for auto-updating PWA */
-const CACHE_NAME = 'jk-tools-shell-v1';
+const CACHE_NAME = 'jk-tools-shell-v2';
 const CORE_SHELL = [
   './',
   './index.html',
@@ -9,7 +9,8 @@ const CORE_SHELL = [
   './assets/icon-192.png',
   './assets/icon-512.png',
   './shared/tool-shell.css',
-  './shared/tool-shell.js'
+  './shared/tool-shell.js',
+  './shared/tool-suite.css'
 ];
 
 self.addEventListener('install', event => {

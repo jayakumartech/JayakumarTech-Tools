@@ -1,0 +1,101 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'capacitor.config.json'
+      - 'package.json'
+      - '.github/workflows/build-android-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Capacitor dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Create fallback offline splash page
+        run: |
+          mkdir -p www
+          cat > www/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <title>JK Tools</title>
+            <style>
+              body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a0e16;color:#f8fafc;font-family:system-ui,sans-serif;text-align:center;padding:24px}
+              h1{margin:0 0 8px;font-size:1.6rem}
+              p{margin:0 0 18px;opacity:.75;font-size:.95rem}
+              a{display:inline-block;padding:12px 20px;border-radius:12px;background:#38bdf8;color:#020617;text-decoration:none;font-weight:700}
+            </style>
+          </head>
+          <body>
+            <div>
+              <h1>JK Tools</h1>
+              <p>Connect to the internet to load the latest 50 tools automatically from GitHub.</p>
+              <a href="https://jayakumartech.github.io/JayakumarTech-Tools/">Retry</a>
+            </div>
+          </body>
+          </html>
+          HTML
+
+      - name: Add and sync Android platform
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Enable network permissions & app branding
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          txt = manifest.read_text(encoding="utf-8")
+          if "android.permission.INTERNET" not in txt:
+              txt = txt.replace("<application", '    <uses-permission android:name="android.permission.INTERNET" />\n    <application', 1)
+          manifest.write_text(txt, encoding="utf-8")
+          icon = Path("assets/icon-512.png")
+          if icon.exists():
+              for d in Path("android/app/src/main/res").glob("mipmap-*"):
+                  for name in ("ic_launcher.png", "ic_launcher_round.png"):
+                      target = d / name
+                      if target.exists():
+                          shutil.copyfile(icon, target)
+          PY
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk JK-Tools-v1.0.0.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JK-Tools-Android-APK
+          path: JK-Tools-v1.0.0.apk
+          retention-days: 90

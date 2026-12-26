@@ -1,0 +1,18 @@
+{
+  "appId": "in.jayakumartech.tools",
+  "appName": "JK Tools",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "url": "https://jayakumartech.github.io/JayakumarTech-Tools/",
+    "cleartext": false,
+    "allowNavigation": [
+      "jayakumartech.github.io",
+      "*.github.io"
+    ]
+  },
+  "android": {
+    "backgroundColor": "#0a0e16",
+    "allowMixedContent": false
+  }
+}
