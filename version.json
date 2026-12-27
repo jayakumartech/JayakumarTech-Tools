@@ -1,7 +1,7 @@
 {
-  "version": "2.1.0",
-  "build": 51,
-  "date": "2026-12-26",
+  "version": "2.2.0",
+  "build": 52,
+  "date": "2026-12-27",
   "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
-  "notes": "Device-adaptive Mobile App UI, 5-tab bottom navigation & one-handed tool controls."
+  "notes": "Updated custom JK Tools logo across web, PWA & Android app."
 }

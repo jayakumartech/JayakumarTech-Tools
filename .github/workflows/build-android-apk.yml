@@ -7,6 +7,7 @@ on:
     paths:
       - 'capacitor.config.json'
       - 'package.json'
+      - 'assets/**'
       - '.github/workflows/build-android-apk.yml'
 
 permissions:
@@ -85,23 +86,34 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Enable network permissions & app branding
+      - name: Enable network permissions & custom app logo
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import shutil
+          import shutil, re
           manifest = Path("android/app/src/main/AndroidManifest.xml")
           txt = manifest.read_text(encoding="utf-8")
           if "android.permission.INTERNET" not in txt:
               txt = txt.replace("<application", '    <uses-permission android:name="android.permission.INTERNET" />\n    <application', 1)
           manifest.write_text(txt, encoding="utf-8")
-          icon = Path("assets/icon-512.png")
-          if icon.exists():
-              for d in Path("android/app/src/main/res").glob("mipmap-*"):
-                  for name in ("ic_launcher.png", "ic_launcher_round.png"):
-                      target = d / name
-                      if target.exists():
-                          shutil.copyfile(icon, target)
+
+          icon_sq = Path("assets/icon-512.png")
+          icon_mask = Path("assets/icon-maskable-512.png")
+          for d in Path("android/app/src/main/res").glob("mipmap-*"):
+              for name in ("ic_launcher.png",):
+                  t = d / name
+                  if t.exists() and icon_sq.exists():
+                      shutil.copyfile(icon_sq, t)
+              for name in ("ic_launcher_round.png", "ic_launcher_foreground.png"):
+                  t = d / name
+                  if t.exists() and icon_mask.exists():
+                      shutil.copyfile(icon_mask, t)
+
+          bg_xml = Path("android/app/src/main/res/values/ic_launcher_background.xml")
+          if bg_xml.exists():
+              btxt = bg_xml.read_text(encoding="utf-8")
+              btxt = re.sub(r"#([0-9A-Fa-f]{6,8})", "#FEF8F1", btxt)
+              bg_xml.write_text(btxt, encoding="utf-8")
           PY
 
       - name: Build Debug APK
@@ -111,11 +123,11 @@ jobs:
           ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk JK-Tools-v2.0.0.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk JK-Tools-v2.2.0.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: JK-Tools-Android-APK
-          path: JK-Tools-v2.0.0.apk
+          path: JK-Tools-v2.2.0.apk
           retention-days: 90
