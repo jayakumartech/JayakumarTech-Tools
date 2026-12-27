@@ -156,11 +156,14 @@ jobs:
               }
               buildTypes {"""
               gtxt = gtxt.replace("buildTypes {", signing_block, 1)
-              gtxt = gtxt.replace(
-                  "release {\n",
-                  "release {\n            signingConfig signingConfigs.release\n",
-                  1
+              parts = gtxt.split("buildTypes {", 1)
+              parts[1] = re.sub(
+                  r"(release\s*\{)",
+                  r"\1\n            signingConfig signingConfigs.release",
+                  parts[1],
+                  count=1
               )
+              gtxt = "buildTypes {".join(parts)
           gradle.write_text(gtxt, encoding="utf-8")
           print(f"Configured APK version {app_ver} (code {app_build}) with permanent signing!")
           PY
