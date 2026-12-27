@@ -1,7 +1,7 @@
 {
-  "version": "2.2.3",
-  "build": 55,
+  "version": "2.2.4",
+  "build": 56,
   "date": "2026-12-27",
   "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
-  "notes": "Fixed in-app Update Now button to clear cache & reload reliably on Android."
+  "notes": "Fixed Android swipe-back gesture to go back to the previous page / Home instead of closing the app."
 }

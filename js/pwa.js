@@ -182,7 +182,8 @@
       const last = localStorage.getItem(LAST_ROUTE_KEY) || '';
       if (last && /\/tools\/[a-z0-9-]+\/(index\.html)?(\?.*)?$/i.test(last) && last !== location.pathname) {
         sessionStorage.setItem(RESUMED_KEY, '1');
-        location.replace(last);
+        // Keep Home dashboard in history so Android swipe-back returns to Home instead of closing the app
+        location.href = last;
         return;
       }
     }

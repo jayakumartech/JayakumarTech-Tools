@@ -280,7 +280,10 @@
     });
     bnav.querySelector('[data-t="back"]')?.addEventListener('click', () => {
       if (history.length > 1) history.back();
-      else location.href = '../../index.html';
+      else {
+        try { sessionStorage.setItem('jk-stay-home', '1'); } catch {}
+        location.href = '../../index.html';
+      }
     });
     bnav.querySelector('[data-t="top"]')?.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });

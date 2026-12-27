@@ -115,7 +115,51 @@ jobs:
           txt = manifest.read_text(encoding="utf-8")
           if "android.permission.INTERNET" not in txt:
               txt = txt.replace("<application", '    <uses-permission android:name="android.permission.INTERNET" />\n    <application', 1)
+          if "android:enableOnBackInvokedCallback" not in txt:
+              txt = txt.replace("<application", '<application\n        android:enableOnBackInvokedCallback="false"', 1)
           manifest.write_text(txt, encoding="utf-8")
+
+          # Override Android Back / edge-swipe gesture so it navigates WebView history or returns to Home
+          for ma in Path("android/app/src/main/java").rglob("MainActivity.java"):
+              pkg_match = re.search(r"package\s+([^;]+);", ma.read_text(encoding="utf-8"))
+              pkg = pkg_match.group(1) if pkg_match else "in.jayakumartech.tools"
+              ma.write_text(f"""package {pkg};
+
+import android.os.Bundle;
+import android.webkit.WebView;
+import androidx.activity.OnBackPressedCallback;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {{
+    private static final String HOME_URL = "https://jayakumartech.github.io/JayakumarTech-Tools/";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {{
+        super.onCreate(savedInstanceState);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {{
+            @Override
+            public void handleOnBackPressed() {{
+                WebView webView = getBridge() != null ? getBridge().getWebView() : null;
+                if (webView != null) {{
+                    String url = webView.getUrl();
+                    if (webView.canGoBack()) {{
+                        webView.goBack();
+                        return;
+                    }}
+                    if (url != null && url.contains("/tools/")) {{
+                        webView.loadUrl(HOME_URL);
+                        return;
+                    }}
+                }}
+                setEnabled(false);
+                getOnBackPressedDispatcher().onBackPressed();
+                setEnabled(true);
+            }}
+        }});
+    }}
+}}
+""", encoding="utf-8")
+              print("Patched back-gesture handler in:", ma)
 
           icon_sq = Path("assets/icon-512.png")
           icon_mask = Path("assets/icon-maskable-512.png")
