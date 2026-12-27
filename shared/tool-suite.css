@@ -1,7 +1,7 @@
 /* JK Tools — Shared Suite Design System for Tools 21–50 (Dark / Light / Grey) */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html, body { overflow-x: clip; }
+.jk-main { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--jt-bg, #0a0e16);

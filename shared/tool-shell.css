@@ -316,7 +316,8 @@ body.jt-light :where(input, select, textarea) {
 
 /* Shared responsive safety layer — preserves each tool's own workspace design. */
 html { scroll-padding-top: 72px; }
-body { min-width: 320px; overflow-x:clip; }
+body { min-width: 320px; }
+body > main, .jk-main, main { overflow-x:clip; }
 body :where(main,.wrap,.layout,.workspace,.panel,.editor,.sidebar,.preview,.previewwrap,.canvaswrap,.toolpanel,.section,.card,.paper) { min-width: 0; }
 body :where(img,svg,canvas,video,iframe) { max-width: 100%; }
 body :where(input,select,textarea) { min-width: 0; max-width: 100%; }
@@ -437,15 +438,20 @@ body :where(button,a,input,select,textarea):focus-visible { outline: 2px solid v
   display: none;
 }
 @media(max-width:700px) {
+  html, body {
+    overflow-x: visible !important;
+  }
   body {
     padding-bottom: calc(82px + env(safe-area-inset-bottom));
   }
   .jt-tool-bottom-nav {
-    position: fixed;
+    position: fixed !important;
     left: 12px;
     right: 12px;
-    bottom: max(10px, env(safe-area-inset-bottom));
-    z-index: 950;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    z-index: 2147483000 !important;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
@@ -460,9 +466,9 @@ body :where(button,a,input,select,textarea):focus-visible { outline: 2px solid v
     box-shadow: var(--jt-shadow);
   }
   :root[data-app-mode="app"] .jt-tool-bottom-nav {
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
     border-radius: 0;
     border-left: 0;
     border-right: 0;

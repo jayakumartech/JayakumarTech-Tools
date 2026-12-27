@@ -1,7 +1,7 @@
 {
-  "version": "2.2.1",
-  "build": 53,
+  "version": "2.2.2",
+  "build": 54,
   "date": "2026-12-27",
   "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
-  "notes": "Permanent signed Release APK — future APK updates install directly without uninstalling."
+  "notes": "Fixed mobile bottom navbar so it always stays pinned at the bottom of the screen on all 50 tools."
 }
