@@ -6,6 +6,15 @@
   const RESUMED_KEY = 'jk-pwa-resumed';
   const BUILD_KEY = 'jk-app-build';
 
+  // Clean temporary cache-busting ?_u= param left by Update Now
+  try {
+    const cur = new URL(location.href);
+    if (cur.searchParams.has('_u')) {
+      cur.searchParams.delete('_u');
+      history.replaceState(null, '', cur.pathname + cur.search + cur.hash);
+    }
+  } catch {}
+
   let pendingWorker = null;
   let bannerShown = false;
 
@@ -61,15 +70,33 @@
     btn.type = 'button';
     btn.textContent = ta ? 'அப்டேட்' : 'Update Now';
     btn.style.cssText = 'flex:none;border:0;border-radius:10px;padding:8px 12px;background:#38bdf8;color:#020617;font-weight:800;font-size:13px;cursor:pointer';
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+      btn.textContent = ta ? 'புதுப்பிக்கிறது…' : 'Updating…';
       if (opts.build) {
         try { localStorage.setItem(BUILD_KEY, String(opts.build)); } catch {}
       }
-      if (pendingWorker) {
-        pendingWorker.postMessage({ type: 'SKIP_WAITING' });
-      } else {
-        location.reload();
-      }
+      const forceReload = () => {
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set('_u', String(Date.now()));
+          location.replace(u.toString());
+        } catch {
+          location.reload();
+        }
+      };
+      // Safety fallback: ALWAYS reload even if SW controllerchange never fires on Android WebView
+      const timer = setTimeout(forceReload, 600);
+      try {
+        if (pendingWorker) pendingWorker.postMessage({ type: 'SKIP_WAITING' });
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch {}
+      clearTimeout(timer);
+      forceReload();
     });
 
     const close = document.createElement('button');

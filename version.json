@@ -1,7 +1,7 @@
 {
-  "version": "2.2.2",
-  "build": 54,
+  "version": "2.2.3",
+  "build": 55,
   "date": "2026-12-27",
   "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
-  "notes": "Fixed mobile bottom navbar so it always stays pinned at the bottom of the screen on all 50 tools."
+  "notes": "Fixed in-app Update Now button to clear cache & reload reliably on Android."
 }
