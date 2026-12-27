@@ -1,7 +1,7 @@
 {
-  "version": "2.2.0",
-  "build": 52,
+  "version": "2.2.1",
+  "build": 53,
   "date": "2026-12-27",
   "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
-  "notes": "Updated custom JK Tools logo across web, PWA & Android app."
+  "notes": "Permanent signed Release APK — future APK updates install directly without uninstalling."
 }

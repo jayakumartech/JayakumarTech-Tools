@@ -3,5 +3,7 @@ android/
 www/
 *.apk
 *.aab
+*.jks
+*.keystore
 .DS_Store
 tools/yt-media-studio/

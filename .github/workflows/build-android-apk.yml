@@ -7,6 +7,7 @@ on:
     paths:
       - 'capacitor.config.json'
       - 'package.json'
+      - 'version.json'
       - 'assets/**'
       - '.github/workflows/build-android-apk.yml'
 
@@ -19,6 +20,17 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Read app version from version.json
+        id: ver
+        run: |
+          python3 - <<'PY'
+          import json, os
+          d = json.load(open("version.json", encoding="utf-8"))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"version={d.get('version','2.2.1')}\n")
+              f.write(f"build={d.get('build',53)}\n")
+          PY
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -86,11 +98,19 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Enable network permissions & custom app logo
+      - name: Enable network permissions, custom logo & permanent release signing
+        env:
+          APP_VERSION: ${{ steps.ver.outputs.version }}
+          APP_BUILD: ${{ steps.ver.outputs.build }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import shutil, re
+          import base64, os, re, shutil
+
           manifest = Path("android/app/src/main/AndroidManifest.xml")
           txt = manifest.read_text(encoding="utf-8")
           if "android.permission.INTERNET" not in txt:
@@ -114,20 +134,53 @@ jobs:
               btxt = bg_xml.read_text(encoding="utf-8")
               btxt = re.sub(r"#([0-9A-Fa-f]{6,8})", "#FEF8F1", btxt)
               bg_xml.write_text(btxt, encoding="utf-8")
+
+          gradle = Path("android/app/build.gradle")
+          gtxt = gradle.read_text(encoding="utf-8")
+          app_ver = os.environ["APP_VERSION"]
+          app_build = int(os.environ["APP_BUILD"])
+          gtxt = re.sub(r"versionCode\s+\d+", f"versionCode {app_build}", gtxt)
+          gtxt = re.sub(r'versionName\s+"[^"]+"', f'versionName "{app_ver}"', gtxt)
+
+          ks_b64 = os.environ.get("ANDROID_KEYSTORE_BASE64", "")
+          if ks_b64:
+              Path("android/app/jk-tools-release.jks").write_bytes(base64.b64decode(ks_b64))
+              signing_block = """
+              signingConfigs {
+                  release {
+                      storeFile file('jk-tools-release.jks')
+                      storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                      keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                      keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+                  }
+              }
+              buildTypes {"""
+              gtxt = gtxt.replace("buildTypes {", signing_block, 1)
+              gtxt = gtxt.replace(
+                  "release {\n",
+                  "release {\n            signingConfig signingConfigs.release\n",
+                  1
+              )
+          gradle.write_text(gtxt, encoding="utf-8")
+          print(f"Configured APK version {app_ver} (code {app_build}) with permanent signing!")
           PY
 
-      - name: Build Debug APK
+      - name: Build Signed Release APK
         working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleRelease --no-daemon --stacktrace
 
-      - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk JK-Tools-v2.2.0.apk
+      - name: Rename Signed APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk "JK-Tools-v${{ steps.ver.outputs.version }}.apk"
 
-      - name: Upload APK artifact
+      - name: Upload Signed APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: JK-Tools-Android-APK
-          path: JK-Tools-v2.2.0.apk
+          path: "JK-Tools-v${{ steps.ver.outputs.version }}.apk"
           retention-days: 90
