@@ -7,7 +7,54 @@
   const BUILD_KEY = 'jk-app-build';
   const JUST_UPDATED_KEY = 'jk-just-updated';
 
-  // Clean temporary ?_u= param left by Update Now & show success toast
+  function isTamil() {
+    return (document.documentElement.lang || '').toLowerCase().startsWith('ta') ||
+      (localStorage.getItem('jt-lang') || '') === 'ta';
+  }
+
+  function showPwaToast(message, duration = 4500) {
+    try {
+      const old = document.getElementById('jk-pwa-toast');
+      if (old) old.remove();
+      const el = document.createElement('div');
+      el.id = 'jk-pwa-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.style.cssText = [
+        'position:fixed',
+        'left:16px',
+        'right:16px',
+        'bottom:max(84px,calc(76px + env(safe-area-inset-bottom)))',
+        'max-width:420px',
+        'margin:0 auto',
+        'z-index:2147483060',
+        'display:flex',
+        'align-items:center',
+        'justify-content:center',
+        'gap:8px',
+        'padding:12px 16px',
+        'border-radius:14px',
+        'background:rgba(6,78,59,.96)',
+        'color:#ecfdf5',
+        'border:1px solid rgba(52,211,153,.55)',
+        'box-shadow:0 14px 36px rgba(0,0,0,.45)',
+        'backdrop-filter:blur(12px)',
+        'font-family:system-ui,-apple-system,sans-serif',
+        'font-size:14px',
+        'font-weight:700',
+        'text-align:center'
+      ].join(';');
+      el.textContent = message;
+      document.body.appendChild(el);
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.25s ease';
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 260);
+      }, duration);
+    } catch {}
+  }
+
+  // Clean temporary ?_u= param left by Update Now & show guaranteed success toast
   try {
     const cur = new URL(location.href);
     if (cur.searchParams.has('_u')) {
@@ -17,20 +64,17 @@
     const updatedVer = sessionStorage.getItem(JUST_UPDATED_KEY);
     if (updatedVer) {
       sessionStorage.removeItem(JUST_UPDATED_KEY);
-      setTimeout(() => {
+      const runToast = () => {
         const ta = isTamil();
-        window.JK?.toast?.(ta ? `JK Tools v${updatedVer} புதுப்பிக்கப்பட்டது!` : `Updated to JK Tools v${updatedVer}!`, 'success', 4000);
-      }, 450);
+        showPwaToast(ta ? `✅ JK Tools v${updatedVer} புதுப்பிக்கப்பட்டது!` : `✅ Updated to JK Tools v${updatedVer}!`, 4500);
+      };
+      if (document.body) setTimeout(runToast, 350);
+      else window.addEventListener('DOMContentLoaded', () => setTimeout(runToast, 350), { once: true });
     }
   } catch {}
 
   let pendingWorker = null;
   let bannerShown = false;
-
-  function isTamil() {
-    return (document.documentElement.lang || '').toLowerCase().startsWith('ta') ||
-      (localStorage.getItem('jt-lang') || '') === 'ta';
-  }
 
   async function sendSystemNotification(title, body) {
     try {
@@ -154,6 +198,8 @@
       const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) return false;
       const data = await res.json();
+      const verEl = document.getElementById('jk-app-version');
+      if (verEl && data.version) verEl.textContent = 'v' + data.version;
       const remoteBuild = Number(data.build) || 0;
       const savedBuild = Number(localStorage.getItem(BUILD_KEY) || '0');
       if (!savedBuild) {
@@ -164,7 +210,7 @@
         showUpdateBanner({ version: data.version, build: remoteBuild, notes: data.notes });
         return true;
       }
-      if (!silent) window.JK?.toast?.(isTamil() ? 'நீங்கள் புதிய பதிப்பில் உள்ளீர்கள்!' : 'You are on the latest version!');
+      if (!silent) showPwaToast(isTamil() ? 'நீங்கள் புதிய பதிப்பில் உள்ளீர்கள்!' : 'You are on the latest version!', 3000);
       return false;
     } catch {
       return false;
