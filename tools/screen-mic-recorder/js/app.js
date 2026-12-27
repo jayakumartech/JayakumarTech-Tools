@@ -15,8 +15,26 @@
     $('startBtn').disabled = false; $('stopBtn').disabled = true;
   }
 
+  const isAndroidWV = /Android/i.test(navigator.userAgent || '') && (/; wv\)/i.test(navigator.userAgent || '') || typeof window.Capacitor !== 'undefined');
+
+  function showWebViewScreenNotice() {
+    const ta = (localStorage.getItem('jt-lang') || '') === 'ta' || (document.documentElement.lang || '').toLowerCase().startsWith('ta');
+    const chromeIntent = 'intent://jayakumartech.github.io/JayakumarTech-Tools/tools/screen-mic-recorder/#Intent;scheme=https;package=com.android.chrome;end';
+    $('status').innerHTML = ta
+      ? 'Android WebView-ல் Screen Recording அனுமதி கிடைக்காது (OS வரம்பு). <a href="' + chromeIntent + '" style="color:var(--jk-acc);font-weight:700;text-decoration:underline">Chrome-ல் திறக்க ↗</a> அல்லது <strong>Mic Audio Only</strong> பயன்படுத்தவும்.'
+      : 'Screen recording (getDisplayMedia) is blocked inside Android WebView by the OS. <a href="' + chromeIntent + '" style="color:var(--jk-acc);font-weight:700;text-decoration:underline">Open in Chrome ↗</a> or switch to <strong>Mic Audio Only</strong>.';
+    window.JK?.toast?.(ta ? 'Screen Record: Chrome-ல் திறக்கவும்' : 'Open in Chrome for Screen Recording');
+  }
+
   $('startBtn').addEventListener('click', async () => {
-    if (!navigator.mediaDevices) return $('status').textContent = 'Recording API not supported in this browser.';
+    if (!navigator.mediaDevices) {
+      showWebViewScreenNotice();
+      return;
+    }
+    if (mode === 'screen' && (!navigator.mediaDevices.getDisplayMedia || isAndroidWV)) {
+      showWebViewScreenNotice();
+      return;
+    }
     try {
       chunks = [];
       if (mode === 'screen') {
@@ -24,11 +42,13 @@
       } else {
         stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       }
-      const mime = mode === 'screen' ? (MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm') : 'audio/webm';
-      recorder = new MediaRecorder(stream, { mimeType: mime });
+      const mime = mode === 'screen'
+        ? (MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm')
+        : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
+      recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
       recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
       recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: mime });
+        const blob = new Blob(chunks, { type: mime || recorder.mimeType || 'audio/webm' });
         const url = URL.createObjectURL(blob);
         $('dlBtn').href = url;
         $('dlBtn').download = (mode === 'screen' ? 'screen-recording-' : 'mic-recording-') + new Date().toISOString().slice(0,19).replace(/[:T]/g,'-') + '.webm';
@@ -48,6 +68,10 @@
       }, 500);
       $('startBtn').disabled = true; $('stopBtn').disabled = false; $('dlBtn').hidden = true;
     } catch (e) {
+      if (mode === 'screen' && (e?.name === 'NotSupportedError' || e?.name === 'TypeError')) {
+        showWebViewScreenNotice();
+        return;
+      }
       $('status').textContent = 'Cancelled or permission denied: ' + (e?.message || e);
       window.JK?.showPermissionNotice?.(mode === 'screen' ? 'screen' : 'microphone');
     }

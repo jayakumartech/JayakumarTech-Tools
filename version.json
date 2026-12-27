@@ -1,7 +1,7 @@
 {
-  "version": "2.3.0",
-  "build": 58,
+  "version": "2.3.1",
+  "build": 59,
   "date": "2026-12-27",
   "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
-  "notes": "3 recent tools, matching 5-tab bottom navbar, ESC/× search close, Android Mic/Camera/Notification permissions & update notifications."
+  "notes": "Live update test: hardened SW cache reset on Update Now & improved Screen Recorder Android WebView fallback."
 }
