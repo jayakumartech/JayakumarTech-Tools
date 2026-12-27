@@ -1,7 +1,7 @@
 {
-  "version": "2.2.5",
-  "build": 57,
+  "version": "2.3.0",
+  "build": 58,
   "date": "2026-12-27",
   "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
-  "notes": "Fixed body transform animation bug so the bottom navbar stays permanently pinned on screen across all 50 tools."
+  "notes": "3 recent tools, matching 5-tab bottom navbar, ESC/× search close, Android Mic/Camera/Notification permissions & update notifications."
 }

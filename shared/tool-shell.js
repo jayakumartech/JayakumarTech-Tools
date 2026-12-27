@@ -263,38 +263,66 @@
   window.addEventListener('resize', detectMode, { passive: true });
   window.addEventListener('orientationchange', detectMode, { passive: true });
 
-  // Inject one-handed mobile bottom navigation bar inside every tool
+  // Inject one-handed mobile bottom navigation bar matching Dashboard (Home | Search | Favorites | Recent | Back)
   if (!document.querySelector('.jt-tool-bottom-nav')) {
     const bnav = document.createElement('nav');
     bnav.className = 'jt-tool-bottom-nav';
     bnav.setAttribute('aria-label', 'Mobile tool navigation');
-    const langBtn = document.getElementById('lang') || actions.querySelector('#lang');
+    const goHome = hash => {
+      try { sessionStorage.setItem('jk-stay-home', '1'); } catch {}
+      location.href = '../../index.html' + (hash || '');
+    };
+    const isTa = (localStorage.getItem('jt-lang') || '') === 'ta' ||
+      (document.documentElement.lang || '').toLowerCase().startsWith('ta');
     bnav.innerHTML =
-      '<a href="../../index.html" data-t="home"><span aria-hidden="true">⌂</span><small>Home</small></a>' +
-      '<button type="button" data-t="back"><span aria-hidden="true">←</span><small>Back</small></button>' +
-      '<button type="button" data-t="top"><span aria-hidden="true">↑</span><small>Top</small></button>' +
-      '<button type="button" data-t="theme"><span aria-hidden="true">◐</span><small>Theme</small></button>' +
-      (langBtn ? '<button type="button" data-t="lang"><span aria-hidden="true">அ</span><small>Lang</small></button>' : '');
+      '<a href="../../index.html" data-t="home"><span aria-hidden="true">⌂</span><small>' + (isTa ? 'முகப்பு' : 'Home') + '</small></a>' +
+      '<button type="button" data-t="search"><span aria-hidden="true">⌕</span><small>' + (isTa ? 'தேடு' : 'Search') + '</small></button>' +
+      '<button type="button" data-t="fav"><span aria-hidden="true">☆</span><small>' + (isTa ? 'பிடித்தவை' : 'Favorites') + '</small></button>' +
+      '<button type="button" data-t="recent"><span aria-hidden="true">◷</span><small>' + (isTa ? 'சமீபம்' : 'Recent') + '</small></button>' +
+      '<button type="button" data-t="back"><span aria-hidden="true">←</span><small>' + (isTa ? 'பின்' : 'Back') + '</small></button>';
     bnav.querySelector('[data-t="home"]')?.addEventListener('click', () => {
       try { sessionStorage.setItem('jk-stay-home', '1'); } catch {}
     });
+    bnav.querySelector('[data-t="search"]')?.addEventListener('click', () => goHome('#search'));
+    bnav.querySelector('[data-t="fav"]')?.addEventListener('click', () => goHome('#favorites-section'));
+    bnav.querySelector('[data-t="recent"]')?.addEventListener('click', () => goHome('#last-section'));
     bnav.querySelector('[data-t="back"]')?.addEventListener('click', () => {
       if (history.length > 1) history.back();
-      else {
-        try { sessionStorage.setItem('jk-stay-home', '1'); } catch {}
-        location.href = '../../index.html';
-      }
+      else goHome('');
     });
-    bnav.querySelector('[data-t="top"]')?.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    bnav.querySelector('[data-t="theme"]')?.addEventListener('click', () => {
-      const current = safeReadTheme();
-      applyTheme(THEMES[(THEMES.indexOf(current) + 1) % THEMES.length]);
-    });
-    bnav.querySelector('[data-t="lang"]')?.addEventListener('click', () => langBtn?.click());
     document.body.appendChild(bnav);
   }
+
+  // Reusable bilingual permission prompt modal (Mic / Screen / Camera / Notifications)
+  window.JK = Object.assign(window.JK || {}, {
+    showPermissionNotice(kind = 'microphone') {
+      const existing = document.getElementById('jt-perm-modal');
+      if (existing) existing.remove();
+      const ta = (localStorage.getItem('jt-lang') || '') === 'ta' ||
+        (document.documentElement.lang || '').toLowerCase().startsWith('ta');
+      const labels = {
+        microphone: ta ? ['மைக்ரோஃபோன் அனுமதி தேவை', 'குரல் பதிவு மற்றும் Speech-to-Text பயன்படுத்த Android Settings → Apps → JK Tools → Permissions-ல் Microphone அனுமதியை Allow செய்யவும்.'] : ['Microphone Permission Required', 'To use voice recording or speech-to-text, please allow Microphone permission in browser prompt or Android Settings → Apps → JK Tools → Permissions.'],
+        screen: ta ? ['திரை பதிவு அனுமதி தேவை', 'ஸ்கிரீன் ரெக்கார்டிங் தொடங்க Android/Chrome கேட்கும் Share Screen அனுமதியை Allow செய்யவும்.'] : ['Screen Recording Permission Required', 'Please allow screen capture when prompted by your browser or Android device to record your screen.'],
+        camera: ta ? ['கேமரா அனுமதி தேவை', 'இந்த வசதியைப் பயன்படுத்த Camera அனுமதியை Allow செய்யவும்.'] : ['Camera Permission Required', 'Please allow Camera permission in Settings → Apps → JK Tools → Permissions to use this feature.'],
+        notifications: ta ? ['அறிவிப்பு அனுமதி தேவை', 'புதிய ஆப் அப்டேட்களை மேலே Notification-ல் பெற அனுமதி வழங்கவும்.'] : ['Notification Permission Required', 'Allow Notifications to receive instant alerts whenever a new JK Tools update is available.']
+      };
+      const [title, body] = labels[kind] || labels.microphone;
+      const wrap = document.createElement('div');
+      wrap.id = 'jt-perm-modal';
+      wrap.style.cssText = 'position:fixed;inset:0;z-index:2147483100;background:rgba(2,6,23,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px';
+      wrap.innerHTML =
+        '<div style="max-width:360px;width:100%;background:var(--jt-surface,#121826);color:var(--jt-text,#f1f5f9);border:1px solid var(--jt-border-strong,rgba(255,255,255,.2));border-radius:16px;padding:18px;box-shadow:0 18px 42px rgba(0,0,0,.45)">' +
+          '<h3 style="margin:0 0 8px;font-size:1.05rem">' + title + '</h3>' +
+          '<p style="margin:0 0 14px;font-size:.9rem;line-height:1.5;opacity:.88">' + body + '</p>' +
+          '<div style="display:flex;gap:8px;justify-content:flex-end">' +
+            '<button type="button" id="jt-perm-close" style="border:1px solid var(--jt-border-strong,rgba(255,255,255,.2));background:transparent;color:inherit;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer">' + (ta ? 'சரி' : 'Got it') + '</button>' +
+          '</div>' +
+        '</div>';
+      wrap.querySelector('#jt-perm-close')?.addEventListener('click', () => wrap.remove());
+      wrap.addEventListener('click', e => { if (e.target === wrap) wrap.remove(); });
+      document.body.appendChild(wrap);
+    }
+  });
 
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     window.addEventListener('load', () => {

@@ -5,13 +5,22 @@
   const STAY_HOME_KEY = 'jk-stay-home';
   const RESUMED_KEY = 'jk-pwa-resumed';
   const BUILD_KEY = 'jk-app-build';
+  const JUST_UPDATED_KEY = 'jk-just-updated';
 
-  // Clean temporary cache-busting ?_u= param left by Update Now
+  // Clean temporary ?_u= param left by Update Now & show success toast
   try {
     const cur = new URL(location.href);
     if (cur.searchParams.has('_u')) {
       cur.searchParams.delete('_u');
       history.replaceState(null, '', cur.pathname + cur.search + cur.hash);
+    }
+    const updatedVer = sessionStorage.getItem(JUST_UPDATED_KEY);
+    if (updatedVer) {
+      sessionStorage.removeItem(JUST_UPDATED_KEY);
+      setTimeout(() => {
+        const ta = isTamil();
+        window.JK?.toast?.(ta ? `JK Tools v${updatedVer} புதுப்பிக்கப்பட்டது!` : `Updated to JK Tools v${updatedVer}!`, 'success', 4000);
+      }, 450);
     }
   } catch {}
 
@@ -23,12 +32,38 @@
       (localStorage.getItem('jt-lang') || '') === 'ta';
   }
 
+  async function sendSystemNotification(title, body) {
+    try {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg && reg.showNotification) {
+          await reg.showNotification(title, {
+            body,
+            icon: './assets/icon-192.png',
+            badge: './assets/icon-192.png',
+            tag: 'jk-tools-update',
+            renotify: true
+          });
+          return;
+        }
+      }
+      new Notification(title, { body, icon: './assets/icon-192.png' });
+    } catch {}
+  }
+
   function showUpdateBanner(opts = {}) {
     if (bannerShown) return;
     bannerShown = true;
     const ta = isTamil();
     const version = opts.version ? ` v${opts.version}` : '';
     const notes = opts.notes ? String(opts.notes) : (ta ? 'புதிய மாற்றங்கள் தயாராக உள்ளன.' : 'A newer version is ready to load.');
+
+    // Also notify in top system notification bar when permitted
+    sendSystemNotification(
+      ta ? `JK Tools அப்டேட்${version}` : `JK Tools Update${version}`,
+      notes
+    );
 
     const bar = document.createElement('div');
     bar.id = 'jk-update-banner';
@@ -38,19 +73,19 @@
       'position:fixed',
       'left:12px',
       'right:12px',
-      'bottom:max(14px,env(safe-area-inset-bottom))',
+      'bottom:max(78px,calc(70px + env(safe-area-inset-bottom)))',
       'max-width:460px',
       'margin:0 auto',
-      'z-index:99999',
+      'z-index:2147483050',
       'display:flex',
       'align-items:center',
       'gap:10px',
       'padding:12px 14px',
       'border-radius:14px',
-      'background:rgba(15,23,42,.96)',
+      'background:rgba(15,23,42,.97)',
       'color:#f8fafc',
-      'border:1px solid rgba(56,189,248,.45)',
-      'box-shadow:0 14px 36px rgba(0,0,0,.45)',
+      'border:1px solid rgba(56,189,248,.5)',
+      'box-shadow:0 14px 36px rgba(0,0,0,.48)',
       'backdrop-filter:blur(12px)',
       'font-family:system-ui,-apple-system,sans-serif',
       'font-size:13.5px'
@@ -72,11 +107,13 @@
     btn.style.cssText = 'flex:none;border:0;border-radius:10px;padding:8px 12px;background:#38bdf8;color:#020617;font-weight:800;font-size:13px;cursor:pointer';
     btn.addEventListener('click', async () => {
       btn.disabled = true;
-      btn.style.opacity = '0.7';
+      btn.style.opacity = '0.75';
       btn.textContent = ta ? 'புதுப்பிக்கிறது…' : 'Updating…';
-      if (opts.build) {
-        try { localStorage.setItem(BUILD_KEY, String(opts.build)); } catch {}
-      }
+      try {
+        if (opts.build) localStorage.setItem(BUILD_KEY, String(opts.build));
+        if (opts.version) sessionStorage.setItem(JUST_UPDATED_KEY, String(opts.version));
+        else sessionStorage.setItem(JUST_UPDATED_KEY, 'latest');
+      } catch {}
       const forceReload = () => {
         try {
           const u = new URL(location.href);
@@ -86,8 +123,7 @@
           location.reload();
         }
       };
-      // Safety fallback: ALWAYS reload even if SW controllerchange never fires on Android WebView
-      const timer = setTimeout(forceReload, 600);
+      const timer = setTimeout(forceReload, 700);
       try {
         if (pendingWorker) pendingWorker.postMessage({ type: 'SKIP_WAITING' });
         if ('caches' in window) {
@@ -110,7 +146,6 @@
     document.body.appendChild(bar);
   }
 
-  // Expose manual check hook for future settings buttons
   window.JKUpdateCheck = async function checkForAppUpdate(silent = true) {
     try {
       const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
@@ -133,13 +168,29 @@
     }
   };
 
+  // Gently request notification permission once on web/PWA (Android APK handles it natively too)
+  if ('Notification' in window && Notification.permission === 'default') {
+    const askedKey = 'jk-notif-asked';
+    if (!localStorage.getItem(askedKey)) {
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          try {
+            localStorage.setItem(askedKey, '1');
+            Notification.requestPermission().catch(() => {});
+          } catch {}
+        }, 4500);
+      }, { once: true });
+    }
+  }
+
   // 1. Register network-first Service Worker & detect live updates
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').then(reg => {
         if (reg.waiting && navigator.serviceWorker.controller) {
           pendingWorker = reg.waiting;
-          showUpdateBanner();
+          // Prefer version.json check for accurate version banner
+          window.JKUpdateCheck(true);
         }
         reg.addEventListener('updatefound', () => {
           const nw = reg.installing;
@@ -147,27 +198,20 @@
           nw.addEventListener('statechange', () => {
             if (nw.state === 'installed' && navigator.serviceWorker.controller) {
               pendingWorker = nw;
-              showUpdateBanner();
+              window.JKUpdateCheck(true).then(shown => {
+                if (!shown) showUpdateBanner();
+              });
             }
           });
         });
-        // Check for a fresh SW update every time app loads
         reg.update().catch(() => {});
       }).catch(() => {});
 
-      let refreshing = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (refreshing) return;
-        refreshing = true;
-        location.reload();
-      });
-
-      // Check version.json shortly after load (works inside Android APK WebView too)
-      setTimeout(() => window.JKUpdateCheck(true), 2500);
+      setTimeout(() => window.JKUpdateCheck(true), 2000);
     });
   }
 
-  // 2. Resume where you left off when reopening the installed PWA / standalone app
+  // 2. Resume last tool when reopening installed PWA (keep Home in history for swipe-back!)
   try {
     const params = new URLSearchParams(location.search);
     const isStandalone =
@@ -178,11 +222,10 @@
     const stayHome = sessionStorage.getItem(STAY_HOME_KEY) === '1';
     if (stayHome) {
       sessionStorage.removeItem(STAY_HOME_KEY);
-    } else if (isStandalone && !sessionStorage.getItem(RESUMED_KEY)) {
+    } else if (isStandalone && !sessionStorage.getItem(RESUMED_KEY) && !location.hash) {
       const last = localStorage.getItem(LAST_ROUTE_KEY) || '';
       if (last && /\/tools\/[a-z0-9-]+\/(index\.html)?(\?.*)?$/i.test(last) && last !== location.pathname) {
         sessionStorage.setItem(RESUMED_KEY, '1');
-        // Keep Home dashboard in history so Android swipe-back returns to Home instead of closing the app
         location.href = last;
         return;
       }

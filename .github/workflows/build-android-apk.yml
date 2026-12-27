@@ -113,27 +113,64 @@ jobs:
 
           manifest = Path("android/app/src/main/AndroidManifest.xml")
           txt = manifest.read_text(encoding="utf-8")
-          if "android.permission.INTERNET" not in txt:
-              txt = txt.replace("<application", '    <uses-permission android:name="android.permission.INTERNET" />\n    <application', 1)
+          perms = [
+              "android.permission.INTERNET",
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS",
+              "android.permission.CAMERA",
+              "android.permission.POST_NOTIFICATIONS",
+              "android.permission.FOREGROUND_SERVICE",
+              "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+          ]
+          perm_lines = "".join(
+              f'    <uses-permission android:name="{p}" />\n'
+              for p in perms if p not in txt
+          )
+          if perm_lines:
+              txt = txt.replace("<application", perm_lines + "    <application", 1)
           if "android:enableOnBackInvokedCallback" not in txt:
               txt = txt.replace("<application", '<application\n        android:enableOnBackInvokedCallback="false"', 1)
           manifest.write_text(txt, encoding="utf-8")
 
-          # Override Android Back / edge-swipe gesture so it navigates WebView history or returns to Home
+          # Override Back gesture, request runtime permissions on first launch, and allow WebView mic/camera
           java_src = "\n".join([
               "package __PKG__;",
               "",
+              "import android.Manifest;",
+              "import android.app.NotificationChannel;",
+              "import android.app.NotificationManager;",
+              "import android.content.pm.PackageManager;",
+              "import android.os.Build;",
               "import android.os.Bundle;",
+              "import android.webkit.PermissionRequest;",
               "import android.webkit.WebView;",
               "import androidx.activity.OnBackPressedCallback;",
+              "import androidx.core.app.ActivityCompat;",
+              "import androidx.core.content.ContextCompat;",
               "import com.getcapacitor.BridgeActivity;",
+              "import com.getcapacitor.BridgeWebChromeClient;",
+              "import java.util.ArrayList;",
+              "import java.util.List;",
               "",
               "public class MainActivity extends BridgeActivity {",
               '    private static final String HOME_URL = "https://jayakumartech.github.io/JayakumarTech-Tools/";',
+              "    private static final int REQ_PERMS = 1001;",
               "",
               "    @Override",
               "    protected void onCreate(Bundle savedInstanceState) {",
               "        super.onCreate(savedInstanceState);",
+              "        createNotificationChannel();",
+              "        requestAppPermissionsIfNeeded();",
+              "",
+              "        if (getBridge() != null && getBridge().getWebView() != null) {",
+              "            getBridge().getWebView().setWebChromeClient(new BridgeWebChromeClient(getBridge()) {",
+              "                @Override",
+              "                public void onPermissionRequest(final PermissionRequest request) {",
+              "                    runOnUiThread(() -> request.grant(request.getResources()));",
+              "                }",
+              "            });",
+              "        }",
+              "",
               "        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {",
               "            @Override",
               "            public void handleOnBackPressed() {",
@@ -155,6 +192,31 @@ jobs:
               "            }",
               "        });",
               "    }",
+              "",
+              "    private void createNotificationChannel() {",
+              "        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {",
+              '            NotificationChannel ch = new NotificationChannel("jk_tools_updates", "JK Tools Updates", NotificationManager.IMPORTANCE_DEFAULT);',
+              '            ch.setDescription("Notifications for new JK Tools app updates");',
+              "            NotificationManager nm = getSystemService(NotificationManager.class);",
+              "            if (nm != null) nm.createNotificationChannel(ch);",
+              "        }",
+              "    }",
+              "",
+              "    private void requestAppPermissionsIfNeeded() {",
+              "        List<String> needed = new ArrayList<>();",
+              "        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {",
+              "            needed.add(Manifest.permission.RECORD_AUDIO);",
+              "        }",
+              "        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {",
+              "            needed.add(Manifest.permission.CAMERA);",
+              "        }",
+              "        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {",
+              "            needed.add(Manifest.permission.POST_NOTIFICATIONS);",
+              "        }",
+              "        if (!needed.isEmpty()) {",
+              "            ActivityCompat.requestPermissions(this, needed.toArray(new String[0]), REQ_PERMS);",
+              "        }",
+              "    }",
               "}",
               ""
           ])
@@ -162,7 +224,7 @@ jobs:
               pkg_match = re.search(r"package\s+([^;]+);", ma.read_text(encoding="utf-8"))
               pkg = pkg_match.group(1) if pkg_match else "in.jayakumartech.tools"
               ma.write_text(java_src.replace("__PKG__", pkg), encoding="utf-8")
-              print("Patched back-gesture handler in:", ma)
+              print("Patched back-gesture & permissions handler in:", ma)
 
           icon_sq = Path("assets/icon-512.png")
           icon_mask = Path("assets/icon-maskable-512.png")

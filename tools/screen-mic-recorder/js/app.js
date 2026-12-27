@@ -49,6 +49,7 @@
       $('startBtn').disabled = true; $('stopBtn').disabled = false; $('dlBtn').hidden = true;
     } catch (e) {
       $('status').textContent = 'Cancelled or permission denied: ' + (e?.message || e);
+      window.JK?.showPermissionNotice?.(mode === 'screen' ? 'screen' : 'microphone');
     }
   });
   $('stopBtn').addEventListener('click', stopAll);

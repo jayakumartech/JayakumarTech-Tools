@@ -1387,6 +1387,29 @@ body.palette-open {
   }
 }
 
+/* Search Palette Close Button: ESC on desktop, × on mobile */
+.command-close {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2, rgba(255, 255, 255, 0.06));
+  color: var(--text-soft);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font: 700 11px/1.2 var(--font-sans);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.command-close:hover { background: var(--accent, #2dd4bf); color: #042f2e; }
+.command-close .cmd-x { display: none; font-size: 20px; line-height: 1; }
+@media(max-width:700px) {
+  .command-close { min-width: 36px; min-height: 36px; padding: 0; border-radius: 10px; }
+  .command-close .cmd-esc { display: none; }
+  .command-close .cmd-x { display: inline; }
+  .command-hint { display: none !important; }
+}
+
 @media(max-width:390px) {
   .shell { width: calc(100% - 20px); }
   .tool-grid, .quick-grid { grid-template-columns: 1fr; }

@@ -20,7 +20,10 @@
       }
       $('out').value = finalTxt + interim;
     };
-    rec.onerror = e => { $('status').textContent = 'Error: ' + e.error; };
+    rec.onerror = e => {
+      $('status').textContent = 'Error: ' + e.error;
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') window.JK?.showPermissionNotice?.('microphone');
+    };
     rec.onend = () => { listening = false; $('startBtn').disabled = false; $('stopBtn').disabled = true; $('status').textContent = 'Stopped listening.'; };
     rec.start();
   });

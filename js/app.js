@@ -211,14 +211,26 @@
     });
   }
 
+  function getLastUsed() {
+    const arr = safeArray('jk-tools-last-used-list');
+    if (arr.length) return arr.slice(0, 3);
+    const single = safeGet('jk-tools-last-used', '');
+    return single ? [single] : [];
+  }
+  function recordLastUsed(slug) {
+    if (!slug) return;
+    safeSet('jk-tools-last-used', slug);
+    const next = [slug, ...getLastUsed().filter(p => p !== slug)].slice(0, 3);
+    safeSet('jk-tools-last-used-list', JSON.stringify(next));
+  }
+
   function render() {
     const q = search.value.trim().toLocaleLowerCase();
     const favs = safeArray('jk-tools-favorites');
-    const last = safeGet('jk-tools-last-used', '');
-    const lastTool = tools.find(t => t.path === last);
+    const lastTools = getLastUsed().map(p => tools.find(t => t.path === p)).filter(Boolean);
 
-    lastSection.hidden = !lastTool;
-    lastGrid.innerHTML = lastTool ? toolCard(lastTool, { quick: true }) : '';
+    lastSection.hidden = lastTools.length === 0;
+    lastGrid.innerHTML = lastTools.map(t => toolCard(t, { quick: true })).join('');
 
     const favTools = favs.map(p => tools.find(t => t.path === p)).filter(Boolean);
     favGrid.innerHTML = favTools.map(t => toolCard(t, { quick: true })).join('');
@@ -256,7 +268,7 @@
       return;
     }
     const link = event.target.closest('a[data-tool]');
-    if (link) safeSet('jk-tools-last-used', link.dataset.tool);
+    if (link) recordLastUsed(link.dataset.tool);
   });
 
   search.addEventListener('input', render);
@@ -321,9 +333,10 @@
   });
   paletteResults.addEventListener('click', e => {
     const item = e.target.closest('[data-palette-tool]');
-    if (item) safeSet('jk-tools-last-used', item.dataset.paletteTool);
+    if (item) recordLastUsed(item.dataset.paletteTool);
   });
   paletteInput.addEventListener('input', () => { paletteIndex = 0; renderPalette(); });
+  document.getElementById('command-close')?.addEventListener('click', () => closePalette());
 
   document.addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
@@ -348,7 +361,7 @@
       e.preventDefault();
       const t = paletteItems[paletteIndex];
       if (t) {
-        safeSet('jk-tools-last-used', t.path);
+        recordLastUsed(t.path);
         paletteResults.querySelector('[data-palette-tool="' + t.path + '"]')?.click();
       }
     }
@@ -384,4 +397,5 @@
   document.getElementById('year').textContent = new Date().getFullYear();
   applyTheme(safeGet('jt-theme', safeGet('jk-tools-theme', 'dark')));
   setLanguage(safeGet(LANG_KEY, 'en'));
+  if (location.hash === '#search') setTimeout(() => openPalette(true), 120);
 })();
