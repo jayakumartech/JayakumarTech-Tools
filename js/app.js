@@ -51,7 +51,8 @@
     {name:'CSV Table Converter',ta:'CSV அட்டவணை மாற்றி',badge:'NEW',desc:'Upload/filter CSV tables & convert to JSON or Markdown.',descTa:'CSV அட்டவணைப் பார்வை மற்றும் JSON / Markdown மாற்றம்.',cat:'developer',icon:'json',path:'csv-table-converter'},
     {name:'WhatsApp Direct Link',ta:'WhatsApp நேரடி சாட்',badge:'NEW',desc:'Chat on +91 WhatsApp without saving contact & copy wa.me links.',descTa:'எண் சேமிக்காமல் WhatsApp சாட் மற்றும் wa.me இணைப்பு.',cat:'productivity',icon:'qr',path:'whatsapp-direct-link'},
     {name:'Pomodoro & Habit Tracker',ta:'போமோடோரோ & பழக்கங்கள்',badge:'NEW',desc:'25/5 focus timer with audio chime & daily habit streaks.',descTa:'25/5 கவனம் அலாரம் மற்றும் தினசரி பழக்கக் கண்காணிப்பி.',cat:'productivity',icon:'bolt',path:'pomodoro-habit-tracker'},
-    {name:'Stopwatch & Multi-Timer',ta:'ஸ்டாப்வாட்ச் & பல டைமர்',badge:'NEW',desc:'Lap stopwatch plus multiple parallel countdown timers.',descTa:'Lap ஸ்டாப்வாட்ச் மற்றும் பல இணையான டைமர்கள்.',cat:'productivity',icon:'bolt',path:'stopwatch-multi-timer'}
+    {name:'Stopwatch & Multi-Timer',ta:'ஸ்டாப்வாட்ச் & பல டைமர்',badge:'NEW',desc:'Lap stopwatch plus multiple parallel countdown timers.',descTa:'Lap ஸ்டாப்வாட்ச் மற்றும் பல இணையான டைமர்கள்.',cat:'productivity',icon:'bolt',path:'stopwatch-multi-timer'},
+    {name:'Universal ZIP Compressor',ta:'ஃபைல் கம்ப்ரசர் & Split ZIP',badge:'NEW',desc:'Compress ANY file (APK, Video, Image, PDF) to ZIP, Split-ZIP parts & Rejoin/Extract.',descTa:'APK, வீடியோ, படம் என எந்த ஃபைலையும் கஸ்டம் சைஸ் ZIP / Split-ZIP parts ஆக மாற்றலாம்.',cat:'productivity',icon:'file',path:'universal-zip-compressor'}
   ];
 
   const iconPaths = {

@@ -1,7 +1,7 @@
 {
-  "version": "2.4.0",
-  "build": 61,
+  "version": "2.5.0",
+  "build": 62,
   "date": "2026-12-28",
   "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
-  "notes": "Native Android WebView cache-free updater (JKAndroid bridge) — always loads the latest version cleanly."
+  "notes": "Added Tool #51: Universal File Compressor & Split ZIP (compress ANY file, custom-size Split-ZIP parts & Extract/Rejoin)."
 }

@@ -81,6 +81,7 @@ JK Tools is a free, privacy-first, mobile-friendly **installable Chrome PWA** su
 | 48 | **WhatsApp Direct Link** (`+91` no-save direct chat, templates, `wa.me` link copy) | `tools/whatsapp-direct-link` | Productivity | Batch E |
 | 49 | **Pomodoro & Habit Tracker** (25/5 focus timer with Web Audio chime + habit streaks) | `tools/pomodoro-habit-tracker` | Productivity | Batch E |
 | 50 | **Stopwatch & Multi-Timer** (Lap stopwatch + parallel countdown timers with alarm) | `tools/stopwatch-multi-timer` | Productivity | Batch E |
+| 51 | **Universal ZIP Compressor** (Compress ANY file APK/Video/Image/PDF, Custom-size Split-ZIP parts & Rejoin/Extract) | `tools/universal-zip-compressor` | Productivity | New |
 
 ---
 

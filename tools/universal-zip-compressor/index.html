@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Universal File Compressor &amp; Split ZIP | JK Tools</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/tool-suite.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="../../shared/tool-shell.css">
+</head>
+<body>
+  <header><a href="../../index.html">Universal ZIP Compressor</a><button id="lang" type="button">தமிழ்</button></header>
+  <main class="jk-main">
+    <section class="jk-hero">
+      <p class="jk-eyebrow" data-en="PRODUCTIVITY · ANY FILE · CUSTOM SIZE · SPLIT ZIP" data-ta="உற்பத்தித்திறன் · எந்த ஃபைலும் · கஸ்டம் சைஸ் ZIP">PRODUCTIVITY · ANY FILE · CUSTOM SIZE · SPLIT ZIP</p>
+      <h1 data-en="Universal File Compressor &amp; Split ZIP" data-ta="அனைத்து ஃபைல் கம்ப்ரசர் &amp; Split ZIP">Universal File Compressor &amp; Split ZIP</h1>
+      <p class="jk-sub" data-en="Upload any file (APK, Video, Image, PDF, Docs) to compress into ZIP with adjustable DEFLATE level, smart image optimization, custom-size Split-ZIP parts, and instant Extract/Rejoin — 100% local in your browser." data-ta="APK, வீடியோ, படம், PDF என எந்த ஃபைலையும் நீங்கள் விரும்பும் சைஸில் கம்ப்ரஸ் செய்து ZIP அல்லது Split-ZIP parts-ஆக மாற்றலாம் — முழுதும் உங்கள் உலாவியிலேயே.">Upload any file (APK, Video, Image, PDF, Docs) to compress into ZIP with adjustable DEFLATE level, smart image optimization, custom-size Split-ZIP parts, and instant Extract/Rejoin — 100% local in your browser.</p>
+    </section>
+
+    <div class="uz-tabs" role="tablist">
+      <button type="button" class="uz-tab active" data-tab="compress" data-en="Compress → ZIP" data-ta="கம்ப்ரஸ் → ZIP">Compress → ZIP</button>
+      <button type="button" class="uz-tab" data-tab="split" data-en="Custom-Size Split ZIP" data-ta="கஸ்டம் சைஸ் Split ZIP">Custom-Size Split ZIP</button>
+      <button type="button" class="uz-tab" data-tab="extract" data-en="Join / Extract ZIP" data-ta="இணை / பிரி (Extract)">Join / Extract ZIP</button>
+    </div>
+
+    <div class="jk-grid jk-aside">
+      <section class="jk-panel">
+        <div id="dropZone" class="uz-drop" tabindex="0" role="button" aria-label="Upload files">
+          <strong id="dropTitle" data-en="Tap or Drop ANY files here" data-ta="எந்த ஃபைலையும் இங்கே தேர்ந்தெடுங்கள்">Tap or Drop ANY files here</strong>
+          <small id="dropHint" data-en="APK, MP4, JPG, PNG, PDF, DOCX, TXT, ZIP — files never leave your device." data-ta="APK, MP4, படம், PDF, Docs — கோப்புகள் எங்கும் பதிவேற்றப்படாது.">APK, MP4, JPG, PNG, PDF, DOCX, TXT, ZIP — files never leave your device.</small>
+          <input id="fileInput" type="file" multiple hidden>
+        </div>
+        <div id="fileList" class="uz-files"></div>
+
+        <!-- Compress Panel -->
+        <div id="panelCompress" style="margin-top:14px">
+          <label class="jk-field">
+            <span class="uz-range-row"><span data-en="Compression Level (DEFLATE)" data-ta="கம்ப்ரஷன் அளவு">Compression Level (DEFLATE)</span><strong id="levelLbl">6 (Balanced)</strong></span>
+            <input id="levelRange" type="range" min="0" max="9" value="6">
+          </label>
+          <label class="uz-check">
+            <input id="optImg" type="checkbox" checked>
+            <span data-en="Smart-compress JPG/PNG/WebP images before zipping" data-ta="ZIP செய்வதற்கு முன் படங்களைச் சுருக்கு">Smart-compress JPG/PNG/WebP images before zipping</span>
+          </label>
+          <div id="imgOpts" class="jk-grid-2" style="margin-top:8px">
+            <label class="jk-field"><span data-en="Image Quality (%)" data-ta="படத் தரம் (%)">Image Quality (%)</span><input id="imgQuality" type="number" min="10" max="95" value="72"></label>
+            <label class="jk-field"><span data-en="Target Image Width (px, optional)" data-ta="அதிகபட்ச அகலம் (px)">Target Image Width (px, optional)</span><input id="imgMaxW" type="number" min="0" max="4000" placeholder="Keep original" value="1600"></label>
+          </div>
+          <label class="jk-field" style="margin-top:10px">
+            <span data-en="Output ZIP Filename" data-ta="வெளியீட்டு ZIP பெயர்">Output ZIP Filename</span>
+            <input id="zipName" placeholder="Auto from uploaded file (-JK.zip)">
+          </label>
+          <div class="jk-actions" style="margin-top:12px">
+            <button id="compressBtn" class="jk-btn jk-btn-primary" type="button" data-en="Compress &amp; Download ZIP" data-ta="கம்ப்ரஸ் செய்து ZIP டவுன்லோட்">Compress &amp; Download ZIP</button>
+            <button id="clearBtn" class="jk-btn jk-btn-secondary" type="button" data-en="Clear" data-ta="நீக்கு">Clear</button>
+          </div>
+        </div>
+
+        <!-- Split Panel -->
+        <div id="panelSplit" hidden style="margin-top:14px">
+          <div class="jk-chips">
+            <button type="button" data-mb="1">1 MB</button>
+            <button type="button" class="active" data-mb="5">5 MB</button>
+            <button type="button" data-mb="10">10 MB</button>
+            <button type="button" data-mb="25">25 MB</button>
+            <button type="button" data-mb="50">50 MB</button>
+          </div>
+          <div class="jk-grid-2" style="margin-top:10px">
+            <label class="jk-field"><span data-en="Custom Part Size" data-ta="கஸ்டம் Part சைஸ்">Custom Part Size</span><input id="partSize" type="number" min="0.1" step="0.1" value="5"></label>
+            <label class="jk-field"><span data-en="Unit" data-ta="அலகு">Unit</span><select id="partUnit"><option value="MB">MB</option><option value="KB">KB</option></select></label>
+          </div>
+          <label class="jk-field" style="margin-top:8px">
+            <span data-en="DEFLATE Level per Part" data-ta="கம்ப்ரஷன் அளவு">DEFLATE Level per Part</span>
+            <input id="splitLevel" type="range" min="0" max="9" value="6">
+          </label>
+          <div class="jk-actions" style="margin-top:12px">
+            <button id="splitBtn" class="jk-btn jk-btn-primary" type="button" data-en="Split into Custom-Size ZIP Parts" data-ta="Split-ZIP Parts உருவாக்கு">Split into Custom-Size ZIP Parts</button>
+            <button id="clearBtn2" class="jk-btn jk-btn-secondary" type="button" data-en="Clear" data-ta="நீக்கு">Clear</button>
+          </div>
+        </div>
+
+        <!-- Extract / Join Panel -->
+        <div id="panelExtract" hidden style="margin-top:14px">
+          <p class="jk-note" style="margin:0 0 10px" data-en="Upload all .partXX-JK.zip files from a split archive to rejoin the exact original file, OR upload any standard .zip to inspect &amp; extract its files." data-ta="பிரித்த அனைத்து .partXX-JK.zip ஃபைல்களையும் சேர்த்து அசல் ஃபைலைத் திரும்பப் பெறவும், அல்லது எந்த .zip ஃபைலையும் extract செய்யவும்.">Upload all .partXX-JK.zip files from a split archive to rejoin the exact original file, OR upload any standard .zip to inspect &amp; extract its files.</p>
+          <div class="jk-actions">
+            <button id="extractBtn" class="jk-btn jk-btn-primary" type="button" data-en="Join Parts / Extract ZIP" data-ta="இணை / Extract செய்">Join Parts / Extract ZIP</button>
+            <button id="clearBtn3" class="jk-btn jk-btn-secondary" type="button" data-en="Clear" data-ta="நீக்கு">Clear</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="jk-panel">
+        <h2 style="margin:0 0 10px" data-en="Compression Summary" data-ta="கம்ப்ரஷன் சுருக்கம்">Compression Summary</h2>
+        <div class="jk-kpi"><span data-en="Original Size" data-ta="அசல் அளவு">Original Size</span><strong id="origOut">0 B</strong></div>
+        <div class="jk-stats">
+          <div><small data-en="Output Size" data-ta="புதிய அளவு">Output Size</small><b id="newOut">—</b></div>
+          <div><small data-en="Saved / Ratio" data-ta="சேமிப்பு">Saved / Ratio</small><b id="savedOut">—</b></div>
+          <div><small data-en="Files Queued" data-ta="ஃபைல்கள்">Files Queued</small><b id="countOut">0</b></div>
+          <div><small data-en="Est. Parts" data-ta="Parts">Est. Parts</small><b id="partsOut">—</b></div>
+        </div>
+        <div id="resultBox" class="uz-results"></div>
+        <p class="uz-info" data-en="Note: Text, CSV, JSON, PDF &amp; raw images shrink strongly. Already-compressed binaries (.apk, .mp4, .jpg, .zip) rarely shrink further with ZIP alone — use Custom-Size Split ZIP to break them into exact MB/KB parts!" data-ta="குறிப்பு: Text, Docs, படங்கள் நன்றாகச் சுருங்கும். ஏற்கனவே கம்ப்ரஸ் ஆன .apk / .mp4 / .zip ஃபைல்களை ZIP-ஆல் மேலும் சிறியதாக்குவது குறைவு — அவற்றை Custom-Size Split ZIP மூலம் நீங்கள் விரும்பும் MB/KB அளவில் பிரித்துப் பகிரலாம்!">Note: Text, CSV, JSON, PDF &amp; raw images shrink strongly. Already-compressed binaries (.apk, .mp4, .jpg, .zip) rarely shrink further with ZIP alone — use Custom-Size Split ZIP to break them into exact MB/KB parts!</p>
+      </section>
+    </div>
+  </main>
+  <footer class="jk-footer">© JK Tools · MIT License</footer>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script src="../../shared/tool-shell.js"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

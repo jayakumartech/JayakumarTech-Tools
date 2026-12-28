@@ -1,0 +1,21 @@
+/* universal-zip-compressor — JK Tools */
+:root{--jk-acc:#38bdf8;--jk-acc-light:#0369a1}
+.uz-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.uz-tab{border:1px solid var(--jt-border-strong,rgba(255,255,255,.16));background:transparent;color:var(--jt-text);padding:9px 14px;border-radius:10px;font-weight:700;font-size:.88rem;cursor:pointer;transition:background .15s,border-color .15s}
+.uz-tab.active{background:var(--jk-acc);border-color:var(--jk-acc);color:#041e2e}
+.uz-drop{border:2px dashed var(--jt-border-strong,rgba(255,255,255,.22));border-radius:14px;padding:24px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.uz-drop.is-drag{border-color:var(--jk-acc);background:rgba(56,189,248,.1)}
+.uz-drop strong{display:block;margin-bottom:4px;font-size:1rem}
+.uz-drop small{opacity:.75;font-size:.84rem}
+.uz-files{margin-top:12px;display:grid;gap:8px;max-height:240px;overflow:auto}
+.uz-file{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--jt-border,rgba(255,255,255,.1));font-size:.86rem}
+.uz-file-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.uz-file-size{opacity:.75;flex:none;font-variant-numeric:tabular-nums}
+.uz-del{border:0;background:transparent;color:var(--jt-danger,#f87171);font-size:18px;line-height:1;padding:2px 6px;cursor:pointer}
+.uz-range-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.uz-results{display:grid;gap:8px;margin-top:12px}
+.uz-part{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.28);font-size:.86rem}
+.uz-part a{color:var(--jk-acc);font-weight:700;text-decoration:none;white-space:nowrap}
+.uz-check{display:flex;align-items:center;gap:8px;font-size:.88rem;cursor:pointer;margin-top:8px}
+.uz-info{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.08);font-size:.82rem;line-height:1.45}
+@media(max-width:360px){.jk-main{padding:14px 10px 28px}.uz-tab{flex:1;text-align:center;padding:8px 10px;font-size:.8rem}.uz-drop{padding:18px 10px}}
