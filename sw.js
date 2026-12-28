@@ -1,5 +1,5 @@
 /* JK Tools — Network-first Service Worker with in-app update support */
-const CACHE_NAME = 'jk-tools-shell-v11';
+const CACHE_NAME = 'jk-tools-shell-v12';
 const CORE_SHELL = [
   './',
   './index.html',

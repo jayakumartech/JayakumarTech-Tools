@@ -160,6 +160,10 @@
       } catch {}
       const forceReload = () => {
         try {
+          if (window.JKAndroid && typeof window.JKAndroid.reloadFresh === 'function') {
+            window.JKAndroid.reloadFresh();
+            return;
+          }
           const u = new URL(location.href);
           u.searchParams.set('_u', String(Date.now()));
           location.replace(u.toString());
@@ -167,7 +171,7 @@
           location.reload();
         }
       };
-      const timer = setTimeout(forceReload, 700);
+      const timer = setTimeout(forceReload, 800);
       try {
         if ('serviceWorker' in navigator) {
           const regs = await navigator.serviceWorker.getRegistrations();
@@ -257,6 +261,9 @@
       }).catch(() => {});
 
       setTimeout(() => window.JKUpdateCheck(true), 2000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) window.JKUpdateCheck(true);
+      });
     });
   }
 

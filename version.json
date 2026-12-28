@@ -1,7 +1,7 @@
 {
-  "version": "2.3.2",
-  "build": 60,
-  "date": "2026-12-27",
+  "version": "2.4.0",
+  "build": 61,
+  "date": "2026-12-28",
   "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
-  "notes": "Guaranteed update confirmation toast & visible version badge in dashboard footer."
+  "notes": "Native Android WebView cache-free updater (JKAndroid bridge) — always loads the latest version cleanly."
 }
