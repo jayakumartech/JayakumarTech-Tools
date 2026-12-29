@@ -1,7 +1,7 @@
 {
-  "version": "2.5.0",
-  "build": 62,
-  "date": "2026-12-28",
+  "version": "2.5.1",
+  "build": 63,
+  "date": "2026-12-29",
   "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
-  "notes": "Added Tool #51: Universal File Compressor & Split ZIP (compress ANY file, custom-size Split-ZIP parts & Extract/Rejoin)."
+  "notes": "Added manual Check Update button, native Android top-bar notifications & unconditional update checks."
 }

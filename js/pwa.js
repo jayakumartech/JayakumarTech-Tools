@@ -78,6 +78,10 @@
 
   async function sendSystemNotification(title, body) {
     try {
+      if (window.JKAndroid && typeof window.JKAndroid.notify === 'function') {
+        window.JKAndroid.notify(String(title), String(body));
+        return;
+      }
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
       if ('serviceWorker' in navigator) {
         const reg = await navigator.serviceWorker.getRegistration();
@@ -103,7 +107,6 @@
     const version = opts.version ? ` v${opts.version}` : '';
     const notes = opts.notes ? String(opts.notes) : (ta ? 'புதிய மாற்றங்கள் தயாராக உள்ளன.' : 'A newer version is ready to load.');
 
-    // Also notify in top system notification bar when permitted
     sendSystemNotification(
       ta ? `JK Tools அப்டேட்${version}` : `JK Tools Update${version}`,
       notes
@@ -200,7 +203,10 @@
   window.JKUpdateCheck = async function checkForAppUpdate(silent = true) {
     try {
       const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) return false;
+      if (!res.ok) {
+        if (!silent) showPwaToast(isTamil() ? 'அப்டேட் சரிபார்க்க முடியவில்லை.' : 'Could not check for updates.', 3000);
+        return false;
+      }
       const data = await res.json();
       const verEl = document.getElementById('jk-app-version');
       if (verEl && data.version) verEl.textContent = 'v' + data.version;
@@ -208,18 +214,42 @@
       const savedBuild = Number(localStorage.getItem(BUILD_KEY) || '0');
       if (!savedBuild) {
         localStorage.setItem(BUILD_KEY, String(remoteBuild));
+        if (!silent) showPwaToast(isTamil() ? `நீங்கள் புதிய பதிப்பில் உள்ளீர்கள் (v${data.version})` : `You are on the latest version (v${data.version})`, 3000);
         return false;
       }
       if (remoteBuild > savedBuild) {
         showUpdateBanner({ version: data.version, build: remoteBuild, notes: data.notes });
         return true;
       }
-      if (!silent) showPwaToast(isTamil() ? 'நீங்கள் புதிய பதிப்பில் உள்ளீர்கள்!' : 'You are on the latest version!', 3000);
+      if (!silent) showPwaToast(isTamil() ? `✅ நீங்கள் புதிய பதிப்பில் உள்ளீர்கள் (v${data.version})` : `✅ You are on the latest version (v${data.version})`, 3000);
       return false;
     } catch {
+      if (!silent) showPwaToast(isTamil() ? 'இணைய இணைப்பைச் சரிபார்க்கவும்.' : 'Check your internet connection.', 3000);
       return false;
     }
   };
+
+  // Wire manual "Check Update" button in footer
+  const manualBtn = document.getElementById('jk-check-update-btn');
+  if (manualBtn) {
+    manualBtn.addEventListener('click', async () => {
+      const ta = isTamil();
+      manualBtn.disabled = true;
+      const old = manualBtn.textContent;
+      manualBtn.textContent = ta ? 'சரிபார்க்கிறது…' : 'Checking…';
+      await window.JKUpdateCheck(false);
+      manualBtn.disabled = false;
+      manualBtn.textContent = old;
+    });
+  }
+
+  // Always check for updates on load and when returning to foreground (not dependent on SW!)
+  window.addEventListener('load', () => {
+    setTimeout(() => window.JKUpdateCheck(true), 1200);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) window.JKUpdateCheck(true);
+  });
 
   // Gently request notification permission once on web/PWA (Android APK handles it natively too)
   if ('Notification' in window && Notification.permission === 'default') {
@@ -236,13 +266,12 @@
     }
   }
 
-  // 1. Register network-first Service Worker & detect live updates
+  // 1. Register network-first Service Worker & sync with version.json on update
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').then(reg => {
         if (reg.waiting && navigator.serviceWorker.controller) {
           pendingWorker = reg.waiting;
-          // Prefer version.json check for accurate version banner
           window.JKUpdateCheck(true);
         }
         reg.addEventListener('updatefound', () => {
@@ -251,19 +280,12 @@
           nw.addEventListener('statechange', () => {
             if (nw.state === 'installed' && navigator.serviceWorker.controller) {
               pendingWorker = nw;
-              window.JKUpdateCheck(true).then(shown => {
-                if (!shown) showUpdateBanner();
-              });
+              window.JKUpdateCheck(true);
             }
           });
         });
         reg.update().catch(() => {});
       }).catch(() => {});
-
-      setTimeout(() => window.JKUpdateCheck(true), 2000);
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) window.JKUpdateCheck(true);
-      });
     });
   }
 
