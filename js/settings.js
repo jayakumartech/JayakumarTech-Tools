@@ -109,12 +109,13 @@
   // Check for Updates inside Settings
   document.getElementById('set-check-update')?.addEventListener('click', async e => {
     const btn = e.currentTarget;
+    const labelEl = btn.querySelector('span') || btn;
     btn.disabled = true;
-    const prev = btn.textContent;
-    btn.textContent = isTa() ? 'சரிபார்க்கிறது…' : 'Checking…';
+    const prev = labelEl.textContent;
+    labelEl.textContent = isTa() ? 'சரிபார்க்கிறது…' : 'Checking…';
     if (typeof window.JKUpdateCheck === 'function') await window.JKUpdateCheck(false);
     btn.disabled = false;
-    btn.textContent = prev;
+    labelEl.textContent = prev;
     syncUI();
   });
 
