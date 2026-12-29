@@ -297,10 +297,11 @@
       (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
       window.navigator.standalone === true;
 
+    const resumeEnabled = localStorage.getItem('jk-pref-resume') !== '0';
     const stayHome = sessionStorage.getItem(STAY_HOME_KEY) === '1';
     if (stayHome) {
       sessionStorage.removeItem(STAY_HOME_KEY);
-    } else if (isStandalone && !sessionStorage.getItem(RESUMED_KEY) && !location.hash) {
+    } else if (resumeEnabled && isStandalone && !sessionStorage.getItem(RESUMED_KEY) && !location.hash) {
       const last = localStorage.getItem(LAST_ROUTE_KEY) || '';
       if (last && /\/tools\/[a-z0-9-]+\/(index\.html)?(\?.*)?$/i.test(last) && last !== location.pathname) {
         sessionStorage.setItem(RESUMED_KEY, '1');

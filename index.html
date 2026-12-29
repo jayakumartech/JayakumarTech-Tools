@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0e16">
+  <meta name="theme-color" content="#ff6b35">
   <meta name="description" content="JK Tools — 51 fast, private, browser-based utilities for PDF, images, GST invoices, finance, QR codes, Tamil typing, and web development.">
   <title>JK Tools — Tools for everything. Simple by design.</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=adaptive1">
+  <link rel="stylesheet" href="css/style.css?v=3.0.0">
 </head>
 <body>
   <header class="topbar">
@@ -26,6 +26,7 @@
     <nav class="top-actions" aria-label="Main actions">
       <button class="text-button" id="lang" type="button" aria-label="Switch language">தமிழ்</button>
       <button class="theme-button" id="theme" type="button" aria-label="Change colour theme"><span class="theme-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.7 8.7 0 1 0 20.5 15.2Z"/></svg></span><span class="theme-label">Dark</span></button>
+      <button class="settings-trigger" id="settings-btn" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg><span class="settings-btn-label" data-en="Settings" data-ta="அமைப்புகள்">Settings</span></button>
       <button class="text-button" id="install-pwa-btn" type="button" hidden data-en="Install App" data-ta="ஆப் நிறுவு">Install App</button>
       <a class="github-link" href="https://github.com/jayakumartech/JayakumarTech-Tools" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
@@ -85,9 +86,84 @@
     </section>
   </main>
 
-  <footer class="footer shell"><a class="brand" href="./"><span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="24" height="24"></span><span class="brand-copy"><strong>JK Tools</strong><small data-en="TOOLS FOR EVERYTHING" data-ta="அனைத்து கருவிகளும்">TOOLS FOR EVERYTHING</small></span></a><p data-en="Tools for everything. Simple by design." data-ta="அன்றாட வேலைக்கு எளிய கருவிகள்.">Tools for everything. Simple by design.</p><div class="footer-links"><a href="https://github.com/jayakumartech/JayakumarTech-Tools" target="_blank" rel="noopener noreferrer" data-en="GitHub ↗" data-ta="கிட்ஹப் ↗">GitHub ↗</a><a href="LICENSE" data-en="MIT License" data-ta="MIT உரிமம்">MIT License</a><button type="button" id="jk-check-update-btn" class="text-button" data-en="↻ Check Update" data-ta="↻ அப்டேட் பார்">↻ Check Update</button></div><small>© <span id="year"></span> JK Tools · <span id="jk-app-version">v2.5.1</span></small></footer>
+  <footer class="footer shell"><a class="brand" href="./"><span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="24" height="24"></span><span class="brand-copy"><strong>JK Tools</strong><small data-en="TOOLS FOR EVERYTHING" data-ta="அனைத்து கருவிகளும்">TOOLS FOR EVERYTHING</small></span></a><p data-en="Tools for everything. Simple by design." data-ta="அன்றாட வேலைக்கு எளிய கருவிகள்.">Tools for everything. Simple by design.</p><div class="footer-links"><a href="https://github.com/jayakumartech/JayakumarTech-Tools" target="_blank" rel="noopener noreferrer" data-en="GitHub ↗" data-ta="கிட்ஹப் ↗">GitHub ↗</a><a href="LICENSE" data-en="MIT License" data-ta="MIT உரிமம்">MIT License</a><button type="button" id="jk-check-update-btn" class="text-button" data-en="↻ Check Update" data-ta="↻ அப்டேட் பார்">↻ Check Update</button></div><small>© <span id="year"></span> JK Tools · <span id="jk-app-version">v3.0.0</span></small></footer>
 
   <div class="command-backdrop" id="command-backdrop" hidden><section class="command-palette" role="dialog" aria-modal="true" aria-labelledby="command-title"><div class="command-heading"><span id="command-title" data-en="Quick launch" data-ta="விரைவாகத் திறக்க">Quick launch</span><button type="button" class="command-close" id="command-close" aria-label="Close search"><span class="cmd-esc">ESC</span><span class="cmd-x" aria-hidden="true">×</span></button></div><label class="command-search"><span aria-hidden="true">⌕</span><input id="command-search" type="search" autocomplete="off" placeholder="Search all tools…" aria-label="Search all tools"></label><div class="command-results" id="command-results" role="listbox" aria-label="Tools"></div><div class="command-hint"><span>↑ ↓ <span data-en="Navigate" data-ta="தேர்வு">Navigate</span></span><span>↵ <span data-en="Open" data-ta="திறக்க">Open</span></span><span>ESC <span data-en="Close" data-ta="மூட">Close</span></span></div></section></div>
+
+  <div class="settings-backdrop" id="settings-backdrop" hidden>
+    <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="settings-header">
+        <h2 id="settings-title"><span aria-hidden="true">⚙</span> <span data-en="Settings" data-ta="அமைப்புகள்">Settings</span></h2>
+        <button type="button" class="settings-close" id="settings-close" aria-label="Close settings">×</button>
+      </div>
+
+      <div class="settings-group">
+        <span class="settings-group-label" data-en="Theme" data-ta="நிறத் தீம்">Theme</span>
+        <div class="settings-pills">
+          <button type="button" class="settings-pill" data-set-theme="dark">🌙 <span data-en="Dark" data-ta="இருள்">Dark</span></button>
+          <button type="button" class="settings-pill" data-set-theme="light">☀️ <span data-en="Light" data-ta="ஒளி">Light</span></button>
+          <button type="button" class="settings-pill" data-set-theme="grey">🌫 <span data-en="Grey" data-ta="சாம்பல்">Grey</span></button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <span class="settings-group-label" data-en="Language" data-ta="மொழி">Language</span>
+        <div class="settings-pills">
+          <button type="button" class="settings-pill" data-set-lang="en">English</button>
+          <button type="button" class="settings-pill" data-set-lang="ta">தமிழ்</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <span class="settings-group-label" data-en="Tool Layout" data-ta="கருவி அமைப்பு">Tool Layout</span>
+        <div class="settings-pills">
+          <button type="button" class="settings-pill" data-set-view="grid">⊞ <span data-en="Grid" data-ta="கட்டம்">Grid</span></button>
+          <button type="button" class="settings-pill" data-set-view="list">☰ <span data-en="List" data-ta="பட்டியல்">List</span></button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <span class="settings-group-label" data-en="Preferences" data-ta="விருப்பங்கள்">Preferences</span>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <strong data-en="Resume last tool" data-ta="கடைசி கருவியை மீண்டும் திற">Resume last tool</strong>
+            <small data-en="Reopen where you left off in app mode" data-ta="ஆப் திறக்கும் போது கடைசி இடத்திற்குச் செல்லும்">Reopen where you left off in app mode</small>
+          </div>
+          <label class="settings-toggle"><input type="checkbox" id="set-resume-toggle" aria-label="Resume last tool"></label>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <strong data-en="Update notifications" data-ta="அப்டேட் அறிவிப்புகள்">Update notifications</strong>
+            <small data-en="Get notified when new versions arrive" data-ta="புதிய பதிப்பு வந்தால் அறிவிப்பு பெற">Get notified when new versions arrive</small>
+          </div>
+          <button type="button" class="settings-pill" id="set-notif-btn">Enable</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <span class="settings-group-label" data-en="Updates & Version" data-ta="அப்டேட் மற்றும் பதிப்பு">Updates & Version</span>
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <strong data-en="Current version" data-ta="தற்போதைய பதிப்பு">Current version</strong>
+            <small data-en="JK Tools Suite · 51 tools" data-ta="JK Tools · 51 கருவிகள்">JK Tools Suite · 51 tools</small>
+          </div>
+          <span class="settings-ver-badge" id="set-version-text">v3.0.0</span>
+        </div>
+        <div class="settings-actions-grid" style="margin-top:10px">
+          <button type="button" class="settings-action-btn primary" id="set-check-update" data-en="↻ Check Updates" data-ta="↻ அப்டேட் சரிபார்">↻ Check Updates</button>
+          <button type="button" class="settings-action-btn" id="set-clear-cache" data-en="🧹 Clear Cache" data-ta="🧹 Cache அழி">🧹 Clear Cache</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <span class="settings-group-label" data-en="Data & History" data-ta="தரவு மற்றும் வரலாறு">Data & History</span>
+        <div class="settings-actions-grid">
+          <button type="button" class="settings-action-btn danger" id="set-clear-recent" data-en="Clear Recent" data-ta="சமீப வரலாறு அழி">Clear Recent</button>
+          <button type="button" class="settings-action-btn danger" id="set-clear-favs" data-en="Clear Favorites" data-ta="பிடித்தவை அழி">Clear Favorites</button>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <nav class="mobile-glass-nav" id="mobile-nav" aria-label="Quick navigation">
     <a href="./" data-nav="home" class="is-active"><span aria-hidden="true">⌂</span><small data-en="Home" data-ta="முகப்பு">Home</small></a>
@@ -97,9 +173,10 @@
     <button type="button" data-nav="categories"><span aria-hidden="true">☷</span><small data-en="Categories" data-ta="வகைகள்">Categories</small></button>
   </nav>
 
-  <script src="js/app.js?v=51tools" defer></script>
+  <script src="js/app.js?v=3.0.0" defer></script>
   <script src="js/view-toggle.js?v=redesign1" defer></script>
   <script src="js/launcher.js?v=51tools" defer></script>
-  <script src="js/pwa.js?v=7" defer></script>
+  <script src="js/pwa.js?v=3.0.0" defer></script>
+  <script src="js/settings.js?v=1" defer></script>
 </body>
 </html>

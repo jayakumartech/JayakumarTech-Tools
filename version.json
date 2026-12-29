@@ -1,7 +1,7 @@
 {
-  "version": "2.5.1",
-  "build": 63,
+  "version": "3.0.0",
+  "build": 64,
   "date": "2026-12-29",
   "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
-  "notes": "Added manual Check Update button, native Android top-bar notifications & unconditional update checks."
+  "notes": "v3.0.0 Colorful Redesign: vibrant logo-matched warm orange/teal/cream palette, colorful category badges, and full in-app Settings drawer with updates, theme, language, layout & cache controls."
 }
