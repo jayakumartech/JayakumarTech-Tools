@@ -75,7 +75,8 @@
     busyEl.className = 'jt-busy-overlay';
     busyEl.setAttribute('role', 'dialog');
     busyEl.setAttribute('aria-live', 'polite');
-    busyEl.setAttribute('aria-busy', 'true');
+    busyEl.setAttribute('aria-busy', 'false');
+    busyEl.setAttribute('aria-hidden', 'true');
     busyEl.innerHTML =
       '<div class="jt-busy-card">' +
         '<div class="jt-busy-ring" aria-hidden="true"></div>' +
@@ -103,6 +104,8 @@
         bar.style.width = '42%';
         metaEl.textContent = meta || '';
       }
+      el.setAttribute('aria-busy', 'true');
+      el.setAttribute('aria-hidden', 'false');
       el.classList.add('is-open');
     },
     progress(current, total, label = 'Processing…') {
@@ -112,10 +115,14 @@
       busy.show(label, pct, `${c} / ${t} (${pct}%)`);
     },
     hide() {
-      if (!busyEl) return;
-      busyEl.classList.remove('is-open');
+      document.querySelectorAll('.jt-busy-overlay').forEach(el => {
+        el.classList.remove('is-open', 'is-indeterminate');
+        el.setAttribute('aria-busy', 'false');
+        el.setAttribute('aria-hidden', 'true');
+      });
     }
   };
+  window.addEventListener('pageshow', () => busy.hide());
 
   window.JK = Object.assign(window.JK || {}, {
     toast,

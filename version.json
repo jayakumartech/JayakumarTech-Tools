@@ -1,7 +1,7 @@
 {
-  "version": "3.1.0",
-  "build": 65,
+  "version": "3.1.1",
+  "build": 66,
   "date": "2026-12-29",
   "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
-  "notes": "v3.1.0 Skill-Pack Polish: Plus Jakarta Sans + Noto Sans Tamil typography, inline SVG icons across Settings & Mobile Nav, WCAG 2.2 skip-link & high-contrast focus rings, robots.txt, sitemap.xml (52 URLs), Open Graph/Twitter meta & WebApplication JSON-LD."
+  "notes": "v3.1.1 Bugfix: Fixed responsive UI overflow in Universal File Compressor & Split ZIP (long, Tamil & 200-char filenames wrap cleanly; Download button full-width 44px touch target on narrow/landscape screens; busy overlay hide hardening; bottom nav clearance)."
 }

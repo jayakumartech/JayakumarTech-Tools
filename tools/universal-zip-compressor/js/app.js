@@ -3,6 +3,17 @@
   const $ = id => document.getElementById(id);
   let files = [];
   let mode = 'compress';
+  let resultUrls = [];
+
+  function revokeResultUrls() {
+    while (resultUrls.length) {
+      try { URL.revokeObjectURL(resultUrls.pop()); } catch {}
+    }
+  }
+  function clearResults() {
+    revokeResultUrls();
+    $('resultBox').innerHTML = '';
+  }
 
   const fmtBytes = b => {
     if (!b || b <= 0) return '0 B';
@@ -27,9 +38,30 @@
 
   function addResultItem(label, meta, blob, filename) {
     const url = URL.createObjectURL(blob);
+    resultUrls.push(url);
     const div = document.createElement('div');
     div.className = 'uz-part';
-    div.innerHTML = `<span class="uz-file-name" title="${esc(label)}">${esc(label)}<br><small style="opacity:.75">${esc(meta)}</small></span><a href="${url}" download="${esc(filename)}">Download ↓</a>`;
+    const info = document.createElement('div');
+    info.className = 'uz-part-info';
+    const nameEl = document.createElement('span');
+    nameEl.className = 'uz-part-name';
+    nameEl.title = String(label || '');
+    nameEl.textContent = String(label || '');
+    const metaEl = document.createElement('small');
+    metaEl.className = 'uz-part-meta';
+    metaEl.textContent = String(meta || '');
+    info.appendChild(nameEl);
+    info.appendChild(metaEl);
+
+    const link = document.createElement('a');
+    link.className = 'uz-dl-btn';
+    link.href = url;
+    link.download = filename;
+    link.setAttribute('aria-label', `Download ${filename}`);
+    link.textContent = 'Download ↓';
+
+    div.appendChild(info);
+    div.appendChild(link);
     $('resultBox').appendChild(div);
   }
 
@@ -52,7 +84,7 @@
       $('zipName').placeholder = baseName(files[0].name) + '-JK.zip';
     }
     $('fileList').innerHTML = files.map((f, i) =>
-      `<div class="uz-file"><span class="uz-file-name" title="${esc(f.name)}">${esc(f.name)}</span><span class="uz-file-size">${fmtBytes(f.size)}</span><button type="button" class="uz-del" data-i="${i}" aria-label="Remove">×</button></div>`
+      `<div class="uz-file"><span class="uz-file-name" title="${esc(f.name)}">${esc(f.name)}</span><span class="uz-file-meta"><span class="uz-file-size">${fmtBytes(f.size)}</span><button type="button" class="uz-del" data-i="${i}" aria-label="Remove ${esc(f.name)}">×</button></span></div>`
     ).join('');
     $('fileList').querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => {
       files.splice(Number(b.dataset.i), 1);
@@ -63,7 +95,7 @@
   function clearAll() {
     files = [];
     $('fileInput').value = '';
-    $('resultBox').innerHTML = '';
+    clearResults();
     $('newOut').textContent = '—';
     $('savedOut').textContent = '—';
     updateSummary();
@@ -84,7 +116,7 @@
     $('panelCompress').hidden = mode !== 'compress';
     $('panelSplit').hidden = mode !== 'split';
     $('panelExtract').hidden = mode !== 'extract';
-    $('resultBox').innerHTML = '';
+    clearResults();
     updateSummary();
   }));
 
@@ -120,6 +152,7 @@
       const cv = document.createElement('canvas');
       cv.width = cw; cv.height = ch;
       cv.getContext('2d').drawImage(bmp, 0, 0, cw, ch);
+      if (typeof bmp.close === 'function') bmp.close();
       const outType = file.type === 'image/png' ? 'image/webp' : file.type;
       const blob = await new Promise(r => cv.toBlob(r, outType, q));
       if (blob && blob.size < file.size) {
@@ -134,9 +167,10 @@
   $('compressBtn').addEventListener('click', async () => {
     if (!files.length) return window.JK?.toast?.('Please add at least one file', 'error');
     if (!window.JSZip) return window.JK?.toast?.('ZIP engine still loading — check connection', 'error');
-    $('resultBox').innerHTML = '';
+    clearResults();
     const level = Number($('levelRange').value);
     const origTotal = files.reduce((s, f) => s + f.size, 0);
+    let busyDone = false;
     window.JK?.busy?.show?.('Compressing files into ZIP…', 5);
     try {
       const zip = new window.JSZip();
@@ -153,7 +187,7 @@
         compression: level === 0 ? 'STORE' : 'DEFLATE',
         compressionOptions: { level: level || 1 }
       }, meta => {
-        window.JK?.busy?.show?.('Generating ZIP archive…', Math.round(meta.percent));
+        if (!busyDone) window.JK?.busy?.show?.('Generating ZIP archive…', Math.round(meta.percent));
       });
       const rawName = $('zipName').value.trim();
       const outName = rawName
@@ -163,11 +197,14 @@
       $('newOut').textContent = fmtBytes(blob.size);
       $('savedOut').textContent = savedPct >= 0 ? `${savedPct.toFixed(1)}% smaller` : `+${Math.abs(savedPct).toFixed(1)}% (ZIP header)`;
       addResultItem(outName, `${fmtBytes(blob.size)} · ${files.length} file(s)`, blob, outName);
+      busyDone = true;
+      window.JK?.busy?.hide?.();
       downloadBlob(blob, outName);
       window.JK?.toast?.('ZIP ready & downloaded!', 'success');
     } catch (e) {
       window.JK?.toast?.('Compression failed: ' + (e?.message || e), 'error');
     } finally {
+      busyDone = true;
       window.JK?.busy?.hide?.();
     }
   });
@@ -180,7 +217,7 @@
     const chunkBytes = getChunkBytes();
     const totalParts = Math.ceil(file.size / chunkBytes);
     if (totalParts > 50) return window.JK?.toast?.(`Too many parts (${totalParts}). Increase part size.`, 'error');
-    $('resultBox').innerHTML = '';
+    clearResults();
     const level = Number($('splitLevel').value);
     const bname = baseName(file.name);
     let outTotal = 0;
@@ -229,7 +266,7 @@
   $('extractBtn').addEventListener('click', async () => {
     if (!files.length) return window.JK?.toast?.('Upload split .zip parts or a .zip file', 'error');
     if (!window.JSZip) return window.JK?.toast?.('ZIP engine still loading', 'error');
-    $('resultBox').innerHTML = '';
+    clearResults();
     window.JK?.busy?.show?.('Reading ZIP archive(s)…', 10);
     try {
       // Check if these are JK split-zip parts
