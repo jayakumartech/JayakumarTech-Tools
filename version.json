@@ -1,7 +1,7 @@
 {
-  "version": "3.1.1",
-  "build": 66,
-  "date": "2026-12-29",
+  "version": "4.0.0",
+  "build": 67,
+  "date": "2027-01-01",
   "apkUrl": "https://github.com/jayakumartech/JayakumarTech-Tools/actions/workflows/build-android-apk.yml",
-  "notes": "v3.1.1 Bugfix: Fixed responsive UI overflow in Universal File Compressor & Split ZIP (long, Tamil & 200-char filenames wrap cleanly; Download button full-width 44px touch target on narrow/landscape screens; busy overlay hide hardening; bottom nav clearance)."
+  "notes": "v4.0.0 Full Skill-Pack Redesign (unslop, impeccable, taste-skill, ui-ux-pro-max, frontend-design, accessibility, seo): quiet neutral graphite & warm cream surfaces, single logo orange accent, removed gradient text & colored glows, sentence-case copy, tighter above-the-fold layout, disciplined 400/500/600 typography, SVG icons, and calm hover states."
 }

@@ -1805,4 +1805,199 @@ body.palette-open {
   color: transparent;
 }
 
+/* ===== v4.0.0 Unslop · Impeccable · Taste-Skill Craft Layer =====
+   Direction:
+   - Product: 51 local browser utilities in English and Tamil
+   - Character: calm, exact, warm-edged
+   - World: precision workbench / Swiss pocket tool (neutral graphite + logo orange)
+   - Quiet chrome: neutral surfaces, subtle hairlines, one accent (#ea580c / #f97316)
+   - Signature: subtle keycaps + tabular counts + instant search
+*/
+:root,
+:root[data-theme="dark"] {
+  --bg: #0e1014;
+  --surface: #15181e;
+  --surface-2: #1c2028;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #f3f4f6;
+  --text-soft: #9ca3af;
+  --muted: #8b93a1;
+  --accent: #f97316;
+  --accent-soft: rgba(249, 115, 22, 0.12);
+}
+
+:root[data-theme="light"] {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f3eee6;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --text: #111827;
+  --text-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #c2410c;
+  --accent-soft: rgba(194, 65, 12, 0.09);
+}
+
+:root[data-theme="grey"] {
+  --bg: #1e2128;
+  --surface: #252932;
+  --surface-2: #2d323d;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --accent: #fb923c;
+  --accent-soft: rgba(251, 146, 60, 0.14);
+}
+
+/* Remove AI-slop gradient text & compact hero so tools appear above the fold */
+.hero {
+  padding: 28px 0 20px !important;
+}
+#hero-title {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--text);
+}
+#hero-title em,
+#hero-title .hero-subline {
+  font-style: normal;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--text-soft) !important;
+}
+.eyebrow,
+.section-kicker,
+.brand-copy small,
+.tool-count small {
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  font-weight: 500 !important;
+  color: var(--muted);
+}
+.hero-stats strong,
+.tool-count strong {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* Quiet, disciplined active states — no colored glows or neon shadows */
+.filter {
+  border-radius: 8px !important;
+  font-weight: 500;
+  transition: background-color 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.filter.active {
+  background: var(--text) !important;
+  color: var(--bg) !important;
+  border-color: var(--text) !important;
+  box-shadow: none !important;
+}
+.filter:hover:not(.active) {
+  border-color: var(--border-strong) !important;
+  background: var(--surface-2);
+}
+
+/* Quiet tool cards with consistent 12px radius, hairline border & calm category dot accent */
+.tool-card,
+.quick-card {
+  border-radius: 12px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tool-card:hover,
+.quick-card:hover {
+  transform: none !important;
+  border-color: var(--border-strong) !important;
+  background: var(--surface-2) !important;
+  box-shadow: none !important;
+}
+.tool-card[data-category] .tool-icon,
+.quick-card[data-category] .tool-icon {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 9px !important;
+  color: var(--text-soft) !important;
+}
+.tool-card[data-category]:hover .tool-icon,
+.quick-card[data-category]:hover .tool-icon {
+  color: var(--accent) !important;
+  border-color: var(--border-strong) !important;
+}
+
+/* Quiet Settings modal & buttons without glowing orange shadows */
+.settings-dialog {
+  border-radius: 16px !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32) !important;
+}
+.settings-pill {
+  border-radius: 9px !important;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.settings-pill.is-active {
+  background: var(--text) !important;
+  color: var(--bg) !important;
+  border-color: var(--text) !important;
+  box-shadow: none !important;
+}
+.settings-action-btn {
+  border-radius: 10px !important;
+  font-weight: 500;
+}
+.settings-action-btn.primary {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.settings-toggle input:checked {
+  background: var(--accent) !important;
+}
+.settings-ver-badge {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-strong) !important;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.principle-card {
+  border-radius: 12px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+.principle-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  color: var(--accent);
+}
+@media(max-width:700px) {
+  .hero { padding: 16px 0 12px !important; }
+  .settings-dialog { border-radius: 20px 20px 0 0 !important; }
+}
+@media(max-width:360px) {
+  .topbar { padding-left: 10px !important; padding-right: 10px !important; gap: 6px !important; }
+  .brand { gap: 7px !important; min-width: 0; }
+  .brand-copy small { display: none !important; }
+  .top-actions { gap: 5px !important; flex-shrink: 0; }
+  .top-actions .text-button,
+  .top-actions .theme-button { padding: 0 8px !important; font-size: 12px !important; }
+  .settings-trigger { min-width: 34px !important; padding: 0 8px !important; }
+  .tool-controls { gap: 6px !important; min-width: 0; }
+  .searchbar { min-width: 0 !important; flex: 1 1 auto !important; }
+  .view-switch { flex: 0 0 auto !important; }
+  .view-switch button { padding: 0 7px !important; }
+}
+
+
 
